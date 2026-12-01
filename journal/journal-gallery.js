@@ -1,0 +1,96 @@
+const galleryTemplate = document.createElement('template');
+galleryTemplate.innerHTML = `
+  <div class="journal-gallery-stage">
+    <button type="button" class="journal-gallery-zoom"></button>
+    <button type="button" class="journal-gallery-arrow journal-gallery-previous" aria-label="前の写真" hidden>‹</button>
+    <button type="button" class="journal-gallery-arrow journal-gallery-next" aria-label="次の写真" hidden>›</button>
+  </div>
+  <dialog class="journal-gallery-dialog" aria-label="写真の拡大表示">
+    <form method="dialog">
+      <button class="journal-gallery-close" autofocus>閉じる</button>
+    </form>
+    <div class="journal-gallery-enlargement"></div>
+  </dialog>
+  <figcaption>
+    <div class="journal-gallery-caption" aria-live="polite">
+      <span class="journal-gallery-name"></span>
+      <span class="journal-gallery-count" hidden></span>
+    </div>
+    <div class="journal-gallery-thumbnails" role="group" aria-label="表示する写真" hidden></div>
+  </figcaption>
+`;
+
+function setUpJournalGallery(gallery) {
+  const photos = Array.from(gallery.querySelectorAll(':scope > .journal-photo'));
+  if (photos.length === 0) return;
+
+  const controls = galleryTemplate.content.cloneNode(true);
+  const stage = controls.querySelector('.journal-gallery-stage');
+  const zoom = controls.querySelector('.journal-gallery-zoom');
+  const previous = controls.querySelector('.journal-gallery-previous');
+  const next = controls.querySelector('.journal-gallery-next');
+  const dialog = controls.querySelector('dialog');
+  const enlargement = controls.querySelector('.journal-gallery-enlargement');
+  const name = controls.querySelector('.journal-gallery-name');
+  const count = controls.querySelector('.journal-gallery-count');
+  const rail = controls.querySelector('.journal-gallery-thumbnails');
+  const captions = photos.map(photo => photo.dataset.caption || photo.alt);
+  const thumbnails = [];
+  let active = 0;
+
+  function showPhoto(index) {
+    active = (index + photos.length) % photos.length;
+    zoom.replaceChildren(photos[active]);
+    zoom.setAttribute('aria-label', captions[active] + 'を拡大');
+    name.textContent = captions[active];
+    name.title = captions[active];
+    count.textContent = (active + 1) + ' / ' + photos.length;
+
+    if (thumbnails.length === 0) return;
+    thumbnails.forEach((button, position) => {
+      button.setAttribute('aria-pressed', position === active);
+    });
+    const selected = thumbnails[active];
+    const left = selected.offsetLeft;
+    const right = left + selected.offsetWidth;
+    if (left < rail.scrollLeft) rail.scrollLeft = left;
+    if (right > rail.scrollLeft + rail.clientWidth) rail.scrollLeft = right - rail.clientWidth;
+  }
+
+  if (photos.length > 1) {
+    stage.classList.add('has-navigation');
+    [previous, next, count, rail].forEach(control => { control.hidden = false; });
+    previous.addEventListener('click', () => showPhoto(active - 1));
+    next.addEventListener('click', () => showPhoto(active + 1));
+    photos.forEach((photo, index) => {
+      const thumbnail = document.createElement('button');
+      const image = document.createElement('img');
+      thumbnail.type = 'button';
+      thumbnail.setAttribute('aria-label', captions[index]);
+      image.alt = '';
+      image.loading = 'lazy';
+      image.src = photo.dataset.thumbnail || photo.src;
+      thumbnail.append(image);
+      thumbnail.addEventListener('click', () => showPhoto(index));
+      rail.append(thumbnail);
+      thumbnails.push(thumbnail);
+    });
+  }
+
+  zoom.addEventListener('click', () => {
+    const photo = photos[active];
+    const image = document.createElement('img');
+    image.src = photo.currentSrc || photo.src;
+    image.alt = photo.alt;
+    enlargement.replaceChildren(image);
+    dialog.showModal();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  gallery.replaceChildren(controls);
+  showPhoto(0);
+}
+
+document.querySelectorAll('.journal-gallery').forEach(setUpJournalGallery);
