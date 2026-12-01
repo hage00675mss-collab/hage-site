@@ -337,19 +337,10 @@
   .journal-gallery-next { right: 0; }
 }
 
-.journal-home {
-  background: #0f0f18;
-  border-block: 1px solid #30233d;
-}
-
-.journal-home-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-}
-
 .journal-home .journal-row {
   max-width: 560px;
   margin-top: 16px;
+  border-bottom: 0;
 }
 
 .journal-more {
