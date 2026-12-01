@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
+  <script src="/journal/journal-gallery.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -28,7 +29,9 @@
       <a class="journal-back" href="/journal/">← 記録一覧へ</a>
       <h1>大鳥大社</h1>
       <p class="journal-date">参拝日 <time datetime="2026-02-15">2026.02.15</time></p>
-      <img class="journal-photo" src="/images/journal/otori-taisha.webp" width="900" height="1200" alt="大鳥大社の御朱印">
+      <figure class="journal-gallery" aria-label="記事の写真">
+        <img class="journal-photo" src="/images/journal/otori-taisha.webp" width="900" height="1200" alt="大鳥大社の御朱印" data-caption="御朱印" data-thumbnail="/images/journal/otori-taisha-thumb.webp">
+      </figure>
     </article>
   </main>
 </body>
