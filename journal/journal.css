@@ -177,7 +177,7 @@
 
 .journal-gallery {
   width: min(100%, 520px);
-  margin: 0 0 24px;
+  margin: 0 auto 24px;
 }
 
 .journal-gallery-stage {
@@ -357,6 +357,17 @@
   border: 1px solid #513172;
   border-radius: 5px;
   background: #1a1125;
+}
+
+@media (min-width: 1024px) {
+  .journal-gallery {
+    width: 100%;
+  }
+
+  .journal-gallery-stage,
+  .journal-gallery > .journal-photo {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 @media (max-width: 480px) {
