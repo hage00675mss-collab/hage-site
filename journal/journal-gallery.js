@@ -10,6 +10,11 @@ galleryTemplate.innerHTML = `
       <button class="journal-gallery-close" autofocus>閉じる</button>
     </form>
     <div class="journal-gallery-enlargement"></div>
+    <div class="journal-gallery-dialog-navigation" role="group" aria-label="拡大写真の切り替え" hidden>
+      <button type="button" class="journal-gallery-dialog-previous" aria-label="前の写真">‹</button>
+      <span class="journal-gallery-dialog-count" aria-live="polite"></span>
+      <button type="button" class="journal-gallery-dialog-next" aria-label="次の写真">›</button>
+    </div>
   </dialog>
   <figcaption>
     <div class="journal-gallery-caption" aria-live="polite">
@@ -31,12 +36,25 @@ function setUpJournalGallery(gallery) {
   const next = controls.querySelector('.journal-gallery-next');
   const dialog = controls.querySelector('dialog');
   const enlargement = controls.querySelector('.journal-gallery-enlargement');
+  const dialogNavigation = controls.querySelector('.journal-gallery-dialog-navigation');
+  const dialogPrevious = controls.querySelector('.journal-gallery-dialog-previous');
+  const dialogNext = controls.querySelector('.journal-gallery-dialog-next');
+  const dialogCount = controls.querySelector('.journal-gallery-dialog-count');
   const name = controls.querySelector('.journal-gallery-name');
   const count = controls.querySelector('.journal-gallery-count');
   const rail = controls.querySelector('.journal-gallery-thumbnails');
   const captions = photos.map(photo => photo.dataset.caption || photo.alt);
   const thumbnails = [];
   let active = 0;
+
+  function updateEnlargement() {
+    const photo = photos[active];
+    const image = document.createElement('img');
+    image.src = photo.currentSrc || photo.src;
+    image.alt = photo.alt;
+    enlargement.replaceChildren(image);
+    dialogCount.textContent = (active + 1) + ' / ' + photos.length;
+  }
 
   function showPhoto(index) {
     active = (index + photos.length) % photos.length;
@@ -45,6 +63,8 @@ function setUpJournalGallery(gallery) {
     name.textContent = captions[active];
     name.title = captions[active];
     count.textContent = (active + 1) + ' / ' + photos.length;
+
+    if (dialog.open) updateEnlargement();
 
     if (thumbnails.length === 0) return;
     thumbnails.forEach((button, position) => {
@@ -59,9 +79,11 @@ function setUpJournalGallery(gallery) {
 
   if (photos.length > 1) {
     stage.classList.add('has-navigation');
-    [previous, next, count, rail].forEach(control => { control.hidden = false; });
+    [previous, next, count, rail, dialogNavigation].forEach(control => { control.hidden = false; });
     previous.addEventListener('click', () => showPhoto(active - 1));
     next.addEventListener('click', () => showPhoto(active + 1));
+    dialogPrevious.addEventListener('click', () => showPhoto(active - 1));
+    dialogNext.addEventListener('click', () => showPhoto(active + 1));
     photos.forEach((photo, index) => {
       const thumbnail = document.createElement('button');
       const image = document.createElement('img');
@@ -78,12 +100,13 @@ function setUpJournalGallery(gallery) {
   }
 
   zoom.addEventListener('click', () => {
-    const photo = photos[active];
-    const image = document.createElement('img');
-    image.src = photo.currentSrc || photo.src;
-    image.alt = photo.alt;
-    enlargement.replaceChildren(image);
+    updateEnlargement();
     dialog.showModal();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (photos.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    showPhoto(active + (event.key === 'ArrowLeft' ? -1 : 1));
   });
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();

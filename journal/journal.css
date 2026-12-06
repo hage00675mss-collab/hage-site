@@ -318,6 +318,32 @@
   object-fit: contain;
 }
 
+.journal-gallery-dialog-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.journal-gallery-dialog-navigation[hidden] {
+  display: none;
+}
+
+.journal-gallery-dialog-navigation button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #513172;
+  border-radius: 5px;
+  background: #1a1125;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.journal-gallery-dialog:has(.journal-gallery-dialog-navigation:not([hidden])) img {
+  max-height: calc(95dvh - 150px);
+}
+
 .journal-gallery-close {
   min-height: 44px;
   padding: 0 12px;
