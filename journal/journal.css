@@ -412,3 +412,230 @@
     grid-template-columns: 84px minmax(0, 1fr) auto;
   }
 }
+
+/* Shrine article reading sections */
+.journal-guide-lead {
+  max-width: 44em;
+  margin: 0 0 24px;
+  font-size: clamp(16px, 2vw, 19px);
+}
+
+.journal-guide-lead::before,
+.journal-guide-heading::after {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: #c084fc;
+  content: "";
+}
+
+.journal-guide-lead::before { margin-bottom: 12px; }
+
+.journal-guide {
+  --guide-muted: #d9d0e3;
+  --guide-accent: #d5adff;
+  --guide-rule: #493554;
+  --guide-panel: #1a1725;
+  color: var(--guide-muted);
+}
+
+.journal-guide-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 20px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--guide-rule);
+  font-size: 14px;
+}
+
+.journal-guide-nav a,
+.journal-guide-sources a {
+  color: var(--guide-accent);
+  text-underline-offset: .25em;
+}
+
+.journal-guide-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.journal-guide-section {
+  margin-top: clamp(26px, 5vw, 44px);
+  scroll-margin-top: 16px;
+}
+
+.journal-guide h2,
+.journal-guide h3 {
+  margin: 0;
+  color: #fff;
+  line-height: 1.45;
+}
+
+.journal-guide h2 {
+  margin-bottom: 16px;
+  font-size: clamp(19px, 3vw, 24px);
+}
+
+.journal-guide-heading span {
+  margin-right: 12px;
+  color: var(--guide-accent);
+  font: 700 .8em 'Space Grotesk', sans-serif;
+}
+
+.journal-guide-heading::after { margin-top: 8px; }
+
+.journal-guide p { margin: 0; }
+
+.journal-deities,
+.journal-visit-note,
+.journal-story:not(.journal-guide-columns) {
+  padding: clamp(14px, 3vw, 24px);
+  border-radius: 5px;
+  background: var(--guide-panel);
+}
+
+.journal-deity {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 10px 22px;
+}
+
+.journal-deity + .journal-deity {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--guide-rule);
+}
+
+.journal-deity h3 { font-size: clamp(18px, 3vw, 25px); }
+
+.journal-deity small {
+  display: block;
+  margin-top: 5px;
+  color: var(--guide-accent);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.journal-guide-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 26px;
+}
+
+.journal-timeline,
+.journal-route {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journal-timeline {
+  margin-left: 6px;
+  padding-left: 16px;
+  border-left: 1px solid var(--guide-rule);
+}
+
+.journal-timeline li { position: relative; }
+.journal-timeline li + li { margin-top: 10px; }
+
+.journal-timeline li::before {
+  position: absolute;
+  top: .55em;
+  left: -21px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--guide-accent);
+  content: "";
+}
+
+.journal-story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.journal-story h3 {
+  margin-bottom: 8px;
+  font-size: clamp(17px, 2.7vw, 22px);
+}
+
+.journal-guide .journal-guide-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #332543;
+  color: #efdfff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.journal-route li {
+  position: relative;
+  padding: 0 0 15px 40px;
+}
+
+.journal-route li:not(:last-child)::before {
+  position: absolute;
+  top: 12px;
+  bottom: -12px;
+  left: 12px;
+  border-left: 1px solid var(--guide-rule);
+  content: "";
+}
+
+.journal-route li:last-child { padding-bottom: 0; }
+.journal-route h3 { font-size: 16px; }
+
+.journal-route-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--guide-accent);
+  color: #20122c;
+  font: 700 12px 'Space Grotesk', sans-serif;
+}
+
+.journal-guide-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px solid var(--guide-rule);
+  font-size: 13px;
+}
+
+.journal-guide-sources ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 600px) {
+  .journal-deity,
+  .journal-guide-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journal-guide-nav {
+    justify-content: flex-start;
+    column-gap: 14px;
+  }
+}
