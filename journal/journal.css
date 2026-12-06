@@ -132,7 +132,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 4px;
   background: #0a0a0f;
 }
@@ -176,13 +176,13 @@
 }
 
 .journal-gallery {
-  --journal-photo-height: clamp(220px, 54vw, 415px);
+  width: min(100%, 520px);
   margin: 0 0 24px;
 }
 
 .journal-gallery-stage {
   position: relative;
-  height: var(--journal-photo-height);
+  aspect-ratio: 1;
 }
 
 .journal-gallery button {
@@ -202,7 +202,7 @@
 }
 
 .journal-gallery > .journal-photo {
-  height: var(--journal-photo-height);
+  aspect-ratio: 1;
 }
 
 .journal-gallery-zoom {
@@ -211,7 +211,7 @@
 }
 
 .journal-photo {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .journal-gallery-zoom .journal-photo {
@@ -271,7 +271,7 @@
 
 .journal-gallery-thumbnails button {
   flex: 0 0 72px;
-  height: 53px;
+  height: 72px;
   padding: 0;
   border: 2px solid #48335d;
   border-radius: 5px;
@@ -286,19 +286,26 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .journal-gallery-dialog {
   box-sizing: border-box;
-  width: fit-content;
+  width: min(95vw, 1200px);
+  height: 95dvh;
   max-width: 95vw;
   max-height: 95dvh;
+  overflow: hidden;
   padding: 12px;
   border: 1px solid #513172;
   border-radius: 8px;
   background: #09090e;
   color: #fff;
+}
+
+.journal-gallery-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
 .journal-gallery-dialog::backdrop {
@@ -310,11 +317,15 @@
   text-align: right;
 }
 
+.journal-gallery-enlargement {
+  min-width: 0;
+  min-height: 0;
+}
+
 .journal-gallery-dialog img {
   display: block;
-  max-width: 100%;
-  max-height: 80dvh;
-  margin: 0 auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -340,10 +351,6 @@
   line-height: 1;
 }
 
-.journal-gallery-dialog:has(.journal-gallery-dialog-navigation:not([hidden])) img {
-  max-height: calc(95dvh - 150px);
-}
-
 .journal-gallery-close {
   min-height: 44px;
   padding: 0 12px;
@@ -353,11 +360,6 @@
 }
 
 @media (max-width: 480px) {
-  .journal-gallery-stage.has-navigation {
-    box-sizing: border-box;
-    padding-inline: 40px;
-  }
-
   .journal-gallery .journal-gallery-arrow { width: 36px; }
   .journal-gallery-previous { left: 0; }
   .journal-gallery-next { right: 0; }
