@@ -5,6 +5,14 @@
 (() => {
   const source = [
     {
+      date: '2026.12.13',
+      title: 'ほろくら',
+      image: 'images/dj-history/2026-04-12-holokura.jpg',
+      links: [{ url: 'https://twipla.jp/events/751000', label: 'イベントページ' }],
+      detail: '2026.12.13 (Sun) 13:00〜　@ 日本橋Bar Guild',
+      thumbnailAction: 'disabled',
+    },
+    {
       date: '2026.11.07',
       title: 'VirtuaDive vol.73 #バーチャダイブ',
       image: 'images/dj-history/2026-11-07-virtuadive-vol-73.webp',
