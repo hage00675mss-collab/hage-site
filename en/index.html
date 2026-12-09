@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAGE – OTAKU CULTURE / MUSIC & EMOTION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #0f0f18;
+      --bg3: #13131f;
+      --purple: #8b2fc9;
+      --purple-light: #a855f7;
+      --purple-glow: #c084fc;
+      --accent: #7c3aed;
+      --white: #ffffff;
+      --gray: #a0a0b0;
+      --gray2: #6b6b80;
+      --card-bg: #0d0d1a;
+      --card-border: #1e1e30;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-ui: 'Space Grotesk', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(139, 47, 201, 0.15);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-shadow: 0 0 20px var(--purple), 0 0 40px var(--purple);
+      position: relative;
+    }
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--purple-glow));
+      box-shadow: 0 0 8px var(--purple);
+    }
+
+    nav { display: flex; gap: 32px; }
+    nav a {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray);
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav a:hover, nav a.active { color: var(--white); }
+    nav a.active { color: var(--purple-light); }
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--purple-light);
+      box-shadow: 0 0 6px var(--purple-light);
+    }
+
+    
+    #hero {
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('/images/hero-dj.webp') center center / cover no-repeat, var(--bg);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 10% 40%, rgba(139,47,201,0.45) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 60% at 65% 80%, rgba(100,20,180,0.18) 0%, transparent 60%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, rgba(168,85,247,0.07) 0%, transparent 40%),
+        linear-gradient(250deg, rgba(192,132,252,0.05) 0%, transparent 50%);
+    }
+
+    .hero-bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%);
+    }
+
+    .hero-neon-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--purple) 30%, var(--purple-glow) 60%, transparent 100%);
+      box-shadow: 0 0 24px var(--purple), 0 0 60px rgba(139,47,201,0.4);
+    }
+
+    
+    .hero-laser {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-laser::before,
+    .hero-laser::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 140%;
+      top: -20%;
+    }
+    .hero-laser::before {
+      left: 55%;
+      background: linear-gradient(to bottom, transparent, rgba(168,85,247,0.35), rgba(192,132,252,0.15), transparent);
+      transform: rotate(-25deg);
+      transform-origin: top center;
+      box-shadow: 0 0 12px rgba(168,85,247,0.3), 0 0 30px rgba(139,47,201,0.15);
+    }
+    .hero-laser::after {
+      left: 72%;
+      background: linear-gradient(to bottom, transparent, rgba(139,47,201,0.25), rgba(168,85,247,0.1), transparent);
+      transform: rotate(-18deg);
+      transform-origin: top center;
+      box-shadow: 0 0 10px rgba(139,47,201,0.2);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 88px 80px 40px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 9vw, 130px);
+      line-height: 0.88;
+      letter-spacing: 6px;
+      color: var(--white);
+      text-shadow:
+        0 0 20px rgba(255,255,255,0.9),
+        0 0 40px rgba(168,85,247,0.7),
+        0 0 80px rgba(139,47,201,0.5),
+        0 0 120px rgba(139,47,201,0.3);
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-family: var(--font-ui);
+      font-size: clamp(12px, 1.5vw, 16px);
+      font-weight: 700;
+      letter-spacing: 7px;
+      color: var(--purple-glow);
+      text-shadow:
+        0 0 10px var(--purple-light),
+        0 0 30px rgba(168,85,247,0.6);
+      line-height: 2;
+    }
+
+    
+    section {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .journal-home, #links { max-width: none; }
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-ui);
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--white);
+      margin-bottom: 24px;
+      text-shadow: 0 0 16px rgba(168,85,247,0.4);
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(192,132,252,.65), transparent);
+    }
+    .section-header .section-label { flex: 1; margin-bottom: 0; }
+    .section-header { gap: 24px; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .see-all {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--purple-glow);
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .see-all:hover { color: var(--purple-light); }
+
+    
+    #about {
+      background: var(--bg2);
+      max-width: 100%;
+      padding: 64px 0 72px;
+    }
+    #about .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-left {}
+
+    .about-headline {
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--white);
+      margin-bottom: 20px;
+      line-break: strict;
+      text-wrap: pretty;
+    }
+    .about-headline span { display: inline-block; }
+
+    .about-body {
+      font-size: 14px;
+      color: #c4c4d2;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .about-body p + p { margin-top: 8px; }
+
+    .about-meta {
+      display: flex;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+    }
+    .about-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--gray);
+    }
+    .about-meta-item svg { color: var(--purple-light); }
+    .about-meta-item span { color: var(--white); font-weight: 500; font-size: 12px; display: block; }
+    .about-meta-item small { color: var(--gray2); font-size: 11px; }
+
+    .about-social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .about-social-link {
+      min-height: 44px;
+      padding: 8px 12px;
+      gap: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13,13,26,0.86);
+      border: 1px solid rgba(192,132,252,.55);
+      border-radius: 5px;
+      color: #eee9f7;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .about-social-link:hover,
+    .about-social-link:focus-visible {
+      border-color: var(--purple);
+      color: var(--white);
+      outline: none;
+      box-shadow: 0 0 16px rgba(139,47,201,0.28);
+      transform: translateY(-2px);
+    }
+    .about-social-link svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+    .about-social-link .mixcloud-mark {
+      width: 30px;
+      height: auto;
+    }
+    .about-note-logo {
+      font-family: var(--font-ui);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .about-right {
+      border-left: 1px solid rgba(192,132,252,.3);
+      padding-left: 28px;
+    }
+
+    .about-right-title {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gray2);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .activity-list { display: flex; flex-direction: column; gap: 16px; }
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      transition: border-color 0.2s;
+    }
+    .activity-item:hover { border-color: rgba(139,47,201,0.4); }
+    .activity-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(139,47,201,0.15);
+      border: 1px solid rgba(139,47,201,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .activity-icon svg { color: var(--purple-light); width: 16px; height: 16px; }
+    .activity-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .activity-desc { font-size: 13px; color: #c4c4d2; line-height: 1.7; }
+
+    
+    .carousel-wrap { position: relative; }
+    .works-scroll.is-looping, .oshi-scroll.is-looping { scroll-snap-type: none; }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 44px;
+      border-radius: 5px;
+      border: 1px solid var(--purple-glow);
+      background: rgba(20,10,30,0.65);
+      color: var(--white);
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: opacity 0.2s, background 0.2s, color 0.2s;
+    }
+    .carousel-arrow:hover { background: var(--purple); color: #fff; }
+    .carousel-arrow.is-hidden { opacity: 0; pointer-events: none; }
+    .carousel-arrow-left { left: -38px; }
+    .carousel-arrow-right { right: -38px; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .carousel-dots .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--card-border);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .carousel-dots .dot.active {
+      background: var(--purple);
+      transform: scale(1.3);
+    }
+    @media (max-width: 768px) {
+      .carousel-arrow { width: 44px; top: auto; bottom: -44px; transform: none; font-size: 22px; }
+      .carousel-arrow-left { left: 0; }
+      .carousel-arrow-right { right: 0; }
+    }
+
+    
+    #works { background: var(--bg); }
+
+    .works-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-top: 8px;
+      padding-bottom: 16px;
+      scroll-snap-type: x mandatory;
+      touch-action: pan-y;
+      scrollbar-width: none;
+    }
+    .works-scroll::-webkit-scrollbar { display: none; }
+    .works-scroll .work-card {
+      width: 350px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+
+    .work-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .work-card.has-event-link {
+      cursor: pointer;
+    }
+    .work-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(139,47,201,0.2);
+    }
+
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+      position: relative;
+      overflow: hidden;
+      display: block;
+      cursor: default;
+    }
+    .work-thumb.is-disabled { cursor: default; }
+    .work-card.has-event-link .work-thumb { cursor: pointer; }
+    .work-card-link {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .work-card-link:focus-visible {
+      outline: 3px solid var(--purple-glow);
+      outline-offset: -3px;
+    }
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .work-card:hover .work-thumb img { transform: scale(1.05); }
+
+    .event-setlist-modal {
+      position: fixed;
+      inset: 0;
+      width: fit-content;
+      height: fit-content;
+      max-width: 92vw;
+      max-height: 92dvh;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .event-setlist-modal::backdrop { background: rgba(0, 0, 0, 0.78); }
+    .event-setlist-modal-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 92dvh;
+      border: 1px solid rgba(192, 132, 252, 0.7);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg2);
+      box-shadow: 0 0 36px rgba(139, 47, 201, 0.45);
+    }
+    .event-setlist-modal img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: calc(92vw - 2px);
+      max-height: calc(92dvh - 2px);
+      object-fit: contain;
+    }
+    .event-setlist-modal-close {
+      position: absolute;
+      top: clamp(8px, 1.5vw, 16px);
+      right: clamp(8px, 1.5vw, 16px);
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      background: rgba(10, 10, 15, 0.9);
+      color: var(--white);
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .event-setlist-modal-close:hover,
+    .event-setlist-modal-close:focus-visible {
+      background: var(--purple);
+      outline: none;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .work-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    .work-info { padding: 14px; }
+    .work-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.4;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .work-desc {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-icons {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .card-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 7px 12px;
+      gap: 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(192,132,252,.55);
+      background: rgba(139,47,201,0.08);
+      color: #eee9f7;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .card-icons a:hover {
+      border-color: var(--purple);
+      color: var(--purple-glow);
+      background: rgba(139,47,201,0.18);
+    }
+    .card-icons svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .event-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      pointer-events: none;
+    }
+    .event-link-note {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 7px 12px;
+      border: 1px solid rgba(192,132,252,.55);
+      border-radius: 5px;
+      color: #eee9f7;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      pointer-events: auto;
+    }
+    .setlist-action {
+      min-height: 44px;
+      padding: 5px 10px;
+      border: 1px solid rgba(192,132,252,.48);
+      border-radius: 5px;
+      background: rgba(139,47,201,.14);
+      color: var(--purple-glow);
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .9px;
+      transition: background .2s,border-color .2s,color .2s,transform .2s;
+      pointer-events: auto;
+    }
+    .setlist-action:hover,
+    .setlist-action:focus-visible {
+      border-color: var(--purple-glow);
+      background: rgba(139,47,201,.32);
+      color: var(--white);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .tags { display: flex; flex-wrap: nowrap; gap: 6px; min-height: 20px; overflow: hidden; }
+    .tag {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      color: var(--purple-glow);
+      background: rgba(139,47,201,0.12);
+      border: 1px solid rgba(139,47,201,0.3);
+      border-radius: 3px;
+      padding: 2px 7px;
+    }
+
+    
+    #oshi { background: var(--bg2); max-width: 100%; padding: 80px 0; }
+    #oshi .inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    .oshi-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-top: 8px;
+      padding-bottom: 16px;
+      scroll-snap-type: x mandatory;
+      touch-action: pan-y;
+      scrollbar-width: none;
+    }
+    .oshi-scroll::-webkit-scrollbar { display: none; }
+
+    .oshi-scroll .work-card {
+      width: 350px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+
+    
+    #dj { background: var(--bg2); max-width: 100%; padding: 80px 0; }
+    #dj .inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    .events-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-top: 8px;
+      padding-bottom: 16px;
+      scroll-snap-type: x mandatory;
+      touch-action: pan-y;
+      scrollbar-width: none;
+    }
+    .events-scroll::-webkit-scrollbar { display: none; }
+    .events-scroll .work-card {
+      width: 350px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+
+    
+    #links { background: var(--bg2); }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .learning-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      transition: border-color 0.2s;
+    }
+    .learning-card:hover { border-color: rgba(139,47,201,0.4); }
+    .learning-icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .learning-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .learning-desc { font-size: 11px; color: var(--gray); line-height: 1.6; }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 480px;
+    }
+
+    .link-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .link-item:hover {
+      border-color: var(--purple);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(139,47,201,0.2);
+    }
+    .link-icon { font-size: 22px; }
+    .link-label { font-family: var(--font-ui); font-size: 11px; color: var(--gray); letter-spacing: 0.5px; }
+
+    
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 100%;
+    }
+
+    footer p {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--gray2);
+    }
+
+    .footer-tagline {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--gray2);
+    }
+
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-right { border-left: 0; padding-left: 0; }
+    }
+    @media (max-width: 768px) {
+      header { padding: 14px 20px; }
+      nav { display: none; }
+      .side-sns { display: none; }
+      #hero { min-height: 320px; }
+      .hero-bg { background-position: 60% center; }
+      .hero-bg::after {
+        background:
+          linear-gradient(90deg, rgba(5,3,12,0.88) 0%, rgba(5,3,12,0.64) 44%, rgba(5,3,12,0.16) 76%, transparent 100%),
+          linear-gradient(115deg, rgba(168,85,247,0.07) 0%, transparent 40%),
+          linear-gradient(250deg, rgba(192,132,252,0.05) 0%, transparent 50%);
+      }
+      .hero-content { padding: 72px 24px 32px; }
+      .about-grid { gap: 32px; }
+      .about-headline { font-size: 24px; }
+      section { padding: 60px 20px; }
+      #about .inner, #dj .inner, #oshi .inner { padding: 0 20px; }
+      .works-scroll .work-card,
+      .oshi-scroll .work-card,
+      .events-scroll .work-card {
+        width: clamp(220px, 78vw, 300px);
+      }
+    }
+    @media (max-width: 480px) {
+      .about-social-link { flex: 1 1 calc(50% - 10px); }
+      .about-social-link svg { width: 19px; height: 19px; }
+      .about-social-link .mixcloud-mark { width: 27px; height: auto; }
+      .about-note-logo { font-size: 20px; }
+    }
+
+    
+    .event-link-note:hover { background: rgba(139,47,201,.3); }
+    .card-icons a:focus-visible, .event-link-note:focus-visible, .carousel-arrow:focus-visible, .see-all:focus-visible { outline: 2px solid var(--purple-glow); outline-offset: 3px; }
+    .see-all { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; }
+    @media (max-width: 768px) {
+      .section-header { flex-wrap: wrap; gap: 8px 16px; }
+      .section-label { gap: 12px; }
+      .carousel-dots { min-height: 44px; align-items: center; margin-top: 0; }
+    }
+  </style>
+  <link rel="stylesheet" href="/journal/journal.css">
+</head>
+<body>
+
+  
+  <header>
+    <div class="logo">HAGE</div>
+    <nav>
+      <a href="#hero" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#works">Favorite Works</a>
+      <a href="#oshi">Oshi List</a>
+      <a href="#dj">DJ / Events</a>
+      <a href="/en/journal/">Journal</a>
+      <a href="#links">Links</a>
+    </nav>
+    <a class="journal-mobile-link" href="/en/journal/">Journal</a>
+    <a class="language-switch" href="/" lang="ja" hreflang="ja" aria-label="日本語に切り替え">日本語</a>
+  </header>
+
+
+
+  
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-neon-line"></div>
+    <div class="hero-laser"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">HAGE</h1>
+      <div class="hero-sub">
+        OTAKU CULTURE<br>
+        MUSIC &amp; EMOTION
+      </div>
+    </div>
+  </section>
+
+  
+  <div id="about">
+    <div class="inner">
+      <div class="section-label">About</div>
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <h2 class="about-headline"><span>Otaku Anti-Aging</span><span>Spreading the word.</span></h2>
+          <div class="about-body">
+            <p>I started DJing in Kyoto in 2015 and came back after a break during the pandemic. Three things keep me going: music that makes me dance my heart out, romantic comedies that make my heart flutter, and great stories, whether in fiction or in how people live.</p>
+            <p>I call it Otaku Anti-Aging: a great rom-com keeps you young in body and spirit. Making friends along the way is what keeps me doing this. I am always up for meeting new people.</p>
+          </div>
+          <div class="about-meta">
+            <div class="about-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <span>Osaka, Japan</span>
+                <small>Based in</small>
+              </div>
+            </div>
+            <div class="about-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <div>
+                <span>1991.10.26</span>
+                <small>Birthday</small>
+              </div>
+            </div>
+            <div class="about-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <div>
+                <span>Bishoujo media / Rom-coms / VTubers</span>
+                <small>Favorites</small>
+              </div>
+            </div>
+          </div>
+          <div class="about-social-links" aria-label="External social and media links">
+            <a href="https://x.com/HAGE00675" target="_blank" rel="noopener" class="about-social-link" aria-label="Open X" title="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+            </a>
+            <a href="https://www.instagram.com/yusuke00675/" target="_blank" rel="noopener" class="about-social-link" aria-label="Open Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span>
+            </a>
+            <a href="https://www.mixcloud.com/HAGE00675/" target="_blank" rel="noopener" class="about-social-link" aria-label="Open Mixcloud" title="Mixcloud">
+              <svg class="mixcloud-mark" viewBox="0 0 68.6858 20" fill="currentColor" aria-hidden="true"><path d="M22.8578 19.7241H19.2953V3.50094L19.9581 1.18294H18.8088L14.7166 19.7241H8.16859L4.04884 1.18294H2.92731L3.56254 3.50094V19.7241H0V0.275862H7.04632L10.9726 18.8171H11.8851L15.8112 0.275862H22.8578V19.7241ZM68.6858 15.5448V19.6275L59.4269 12.978H58.4319L49.2005 19.6275V15.5441L57.0223 10L49.2005 4.45589V0.372493L58.4319 7.04945H59.4269L68.6858 0.372493V4.4553L60.8365 10L68.6858 15.5448ZM26.6283 11.7703H46.1653V8.22973H26.6283V11.7703Z"/></svg>
+            <span>Mixcloud</span>
+            </a>
+            <a href="https://note.com/hage_yusuke" target="_blank" rel="noopener" class="about-social-link" aria-label="Open note" title="note">
+              <span class="about-note-logo" aria-hidden="true">n</span>
+            <span>note</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-right reveal" style="transition-delay:0.15s">
+          <div class="about-right-title">What I Do</div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div>
+                <div class="activity-title">A-POP DJ</div>
+                <div class="activity-desc">I want to share what I feel through music from bishoujo media.</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div>
+                <div class="activity-title">Vtuber</div>
+                <div class="activity-desc">I just want to be a fly on the wall and watch my favorites shine.</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4v4l3 3"/></svg>
+              </div>
+              <div>
+                <div class="activity-title">Otaku Anti-Aging</div>
+                <div class="activity-desc">That heart-racing feeling you get from a rom-com is good for the mind and body.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <section id="works">
+    <div class="section-header">
+      <div class="section-label">Favorite Works</div>
+    </div>
+    <div class="carousel-wrap">
+      <button type="button" class="carousel-arrow carousel-arrow-left" aria-label="Previous">‹</button>
+      <div class="works-scroll" id="worksScroll">
+      
+      <div class="work-card reveal">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Kono Aozora ni Yakusoku o — article coming soon">
+            <img src="/images/work1.png" alt="Kono Aozora ni Yakusoku o">
+          </a>
+        <div class="work-info">
+          <div class="work-title">Kono Aozora ni Yakusoku o</div>
+          <div class="work-desc">Where it all began. Still the best.</div>
+          <div class="tags">
+            <span class="tag">#BishoujoGames</span>
+            <span class="tag">#FumiakiMaruto</span>
+          </div>
+          <div class="card-icons">
+            <a href="https://www.entergram.co.jp/aozora_refine/" target="_blank" rel="noopener" aria-label="Official site">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.1 8.1 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96a14.7 14.7 0 01-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.36 14H9.64a14.66 14.66 0 010-4h4.72a14.66 14.66 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.1 8.1 0 010 4h-3.38z"/></svg>
+            <span>Official site ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="work-card reveal" style="transition-delay:0.1s">
+        <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="The Moment You Fall in Love — article coming soon">
+          <img src="/images/work2.png" alt="The Moment You Fall in Love">
+        </a>
+        <div class="work-info">
+          <div class="work-title">The Moment You Fall in Love</div>
+          <div class="work-desc">Now this is anti-aging.</div>
+          <div class="tags">
+            <span class="tag">#Anime</span>
+            <span class="tag">#HoneyWorks</span>
+          </div>
+          <div class="card-icons">
+            <a href="https://www.honeyworks-movie.jp/2nd/" target="_blank" rel="noopener" aria-label="Official site">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.1 8.1 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96a14.7 14.7 0 01-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.36 14H9.64a14.66 14.66 0 010-4h4.72a14.66 14.66 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.1 8.1 0 010 4h-3.38z"/></svg>
+            <span>Official site ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="work-card reveal" style="transition-delay:0.2s">
+        <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Saekano: How to Raise a Boring Girlfriend — article coming soon">
+          <img src="/images/work3.png" alt="Saekano: How to Raise a Boring Girlfriend">
+        </a>
+        <div class="work-info">
+          <div class="work-title">Saekano: How to Raise a Boring Girlfriend</div>
+          <div class="work-desc">Difficult girls are cute.</div>
+          <div class="tags">
+            <span class="tag">#Anime</span>
+            <span class="tag">#LightNovels</span>
+            <span class="tag">#FumiakiMaruto</span>
+          </div>
+          <div class="card-icons">
+            <a href="https://promo.kadokawa.co.jp/fantasiabunko/sp/201211heroine/" target="_blank" rel="noopener" aria-label="Official site">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.1 8.1 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96a14.7 14.7 0 01-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.36 14H9.64a14.66 14.66 0 010-4h4.72a14.66 14.66 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.1 8.1 0 010 4h-3.38z"/></svg>
+            <span>Official site ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="work-card reveal" style="transition-delay:0.3s">
+        <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Gin'iro, Haruka — article coming soon">
+          <img src="/images/work4.png" alt="Gin'iro, Haruka">
+        </a>
+        <div class="work-info">
+          <div class="work-title">Gin'iro, Haruka</div>
+          <div class="work-desc">That would make you want to marry her, right?</div>
+          <div class="tags">
+            <span class="tag">#BishoujoGames</span>
+          </div>
+          <div class="card-icons">
+            <a href="https://toneworks.product.co.jp/ginharu/" target="_blank" rel="noopener" aria-label="Official site">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.1 8.1 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96a14.7 14.7 0 01-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.36 14H9.64a14.66 14.66 0 010-4h4.72a14.66 14.66 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.1 8.1 0 010 4h-3.38z"/></svg>
+            <span>Official site ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      </div>
+      <button type="button" class="carousel-arrow carousel-arrow-right" aria-label="Next">›</button>
+    </div>
+    <div class="carousel-dots" data-for="worksScroll"></div>
+  </section>
+
+  
+  <div id="oshi">
+    <div class="inner">
+      <div class="section-header">
+        <div class="section-label">Oshi List</div>
+      </div>
+      <div class="carousel-wrap">
+        <button type="button" class="carousel-arrow carousel-arrow-left" aria-label="Previous">‹</button>
+        <div class="oshi-scroll" id="oshiScroll">
+<div class="work-card reveal">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Momosuzu Nene — article coming soon">
+            <img src="/images/oshi1.png" alt="Momosuzu Nene">
+          </a>
+          <div class="work-info">
+            <div class="work-title">Momosuzu Nene</div>
+            <div class="work-desc">She keeps giving it her all through so much. I really admire that.</div>
+            <div class="tags"><span class="tag">hololive</span></div>
+            <div class="card-icons">
+              <a href="https://x.com/momosuzunene" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              <span>X ↗</span>
+            </a>
+              <a href="https://www.youtube.com/@MomosuzuNene" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.4c-.8-.9-1.8-.9-2.2-1C17.5 2.5 12 2.5 12 2.5h0s-5.5 0-8.4.3c-.4.1-1.4.1-2.2 1C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.4c.8.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s5.5 0 8.4-.3c.4-.1 1.4-.1 2.2-1 .7-.8.9-2.4.9-2.4s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.7 14.6V7.9l6.4 3.4-6.4 3.3z"/></svg>
+              <span>YouTube ↗</span>
+            </a>
+            </div>
+          </div>
+        </div>
+        <div class="work-card reveal" style="transition-delay:0.1s">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Lauren Iroas — article coming soon">
+            <img src="/images/oshi4.png" alt="Lauren Iroas">
+          </a>
+          <div class="work-info">
+            <div class="work-title">Lauren Iroas</div>
+            <div class="work-desc">Your gaming streams are the funniest, hands down.</div>
+            <div class="tags"><span class="tag">NIJISANJI</span></div>
+            <div class="card-icons">
+              <a href="https://x.com/Lauren_iroas" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              <span>X ↗</span>
+            </a>
+              <a href="https://www.youtube.com/@LaurenIroas" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.4c-.8-.9-1.8-.9-2.2-1C17.5 2.5 12 2.5 12 2.5h0s-5.5 0-8.4.3c-.4.1-1.4.1-2.2 1C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.4c.8.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s5.5 0 8.4-.3c.4-.1 1.4-.1 2.2-1 .7-.8.9-2.4.9-2.4s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.7 14.6V7.9l6.4 3.4-6.4 3.3z"/></svg>
+              <span>YouTube ↗</span>
+            </a>
+            </div>
+          </div>
+        </div>
+        <div class="work-card reveal" style="transition-delay:0.2s">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Isaki Riona — article coming soon">
+            <img src="/images/oshi2.png" alt="Isaki Riona">
+          </a>
+          <div class="work-info">
+            <div class="work-title">Isaki Riona</div>
+            <div class="work-desc">Her performances are ridiculously good.</div>
+            <div class="tags"><span class="tag">hololive</span></div>
+            <div class="card-icons">
+              <a href="https://x.com/isakiriona" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              <span>X ↗</span>
+            </a>
+              <a href="https://www.youtube.com/@IsakiRiona" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.4c-.8-.9-1.8-.9-2.2-1C17.5 2.5 12 2.5 12 2.5h0s-5.5 0-8.4.3c-.4.1-1.4.1-2.2 1C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.4c.8.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s5.5 0 8.4-.3c.4-.1 1.4-.1 2.2-1 .7-.8.9-2.4.9-2.4s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.7 14.6V7.9l6.4 3.4-6.4 3.3z"/></svg>
+              <span>YouTube ↗</span>
+            </a>
+            </div>
+          </div>
+        </div>
+        <div class="work-card reveal" style="transition-delay:0.3s">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Sakayori Soma — article coming soon">
+            <img src="/images/oshi5.png" alt="Sakayori Soma">
+          </a>
+          <div class="work-info">
+            <div class="work-title">Sakayori Soma</div>
+            <div class="work-desc">It never gets old.</div>
+            <div class="tags"><span class="tag">NIJISANJI</span></div>
+            <div class="card-icons">
+              <a href="https://x.com/sakayori_soma" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              <span>X ↗</span>
+            </a>
+              <a href="https://www.youtube.com/@SakayoriSoma" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.4c-.8-.9-1.8-.9-2.2-1C17.5 2.5 12 2.5 12 2.5h0s-5.5 0-8.4.3c-.4.1-1.4.1-2.2 1C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.4c.8.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s5.5 0 8.4-.3c.4-.1 1.4-.1 2.2-1 .7-.8.9-2.4.9-2.4s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.7 14.6V7.9l6.4 3.4-6.4 3.3z"/></svg>
+              <span>YouTube ↗</span>
+            </a>
+            </div>
+          </div>
+        </div>
+        <div class="work-card reveal" style="transition-delay:0.4s">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Tokoyami Towa — article coming soon">
+            <img src="/images/oshi3.png" alt="Tokoyami Towa">
+          </a>
+          <div class="work-info">
+            <div class="work-title">Tokoyami Towa</div>
+            <div class="work-desc">I want to see Towa-sama take the win.</div>
+            <div class="tags"><span class="tag">hololive</span></div>
+            <div class="card-icons">
+              <a href="https://x.com/tokoyamitowa" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              <span>X ↗</span>
+            </a>
+              <a href="https://www.youtube.com/@TokoyamiTowa" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.4c-.8-.9-1.8-.9-2.2-1C17.5 2.5 12 2.5 12 2.5h0s-5.5 0-8.4.3c-.4.1-1.4.1-2.2 1C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.4c.8.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s5.5 0 8.4-.3c.4-.1 1.4-.1 2.2-1 .7-.8.9-2.4.9-2.4s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.7 14.6V7.9l6.4 3.4-6.4 3.3z"/></svg>
+              <span>YouTube ↗</span>
+            </a>
+            </div>
+          </div>
+        </div>
+        <div class="work-card reveal" style="transition-delay:0.5s">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Nanase Suzuna — article coming soon">
+            <img src="/images/oshi6.png" alt="Nanase Suzuna">
+          </a>
+          <div class="work-info">
+            <div class="work-title">Nanase Suzuna</div>
+            <div class="work-desc">Queen of the morning and the bright spot in my weekdays.</div>
+            <div class="tags"><span class="tag">NIJISANJI</span></div>
+            <div class="card-icons">
+              <a href="https://x.com/Suzuna_Nanase" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              <span>X ↗</span>
+            </a>
+              <a href="https://www.youtube.com/@NanaseSuzuna" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.4c-.8-.9-1.8-.9-2.2-1C17.5 2.5 12 2.5 12 2.5h0s-5.5 0-8.4.3c-.4.1-1.4.1-2.2 1C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.4c.8.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s5.5 0 8.4-.3c.4-.1 1.4-.1 2.2-1 .7-.8.9-2.4.9-2.4s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.7 14.6V7.9l6.4 3.4-6.4 3.3z"/></svg>
+              <span>YouTube ↗</span>
+            </a>
+            </div>
+          </div>
+        </div>
+        <div class="work-card reveal" style="transition-delay:0.6s">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Konkon Aria — article coming soon">
+            <img src="/images/oshi7.png" alt="Konkon Aria">
+          </a>
+          <div class="work-info">
+            <div class="work-title">Konkon Aria</div>
+            <div class="work-desc">Come eat chicken in bed with me.</div>
+            <div class="tags"><span class="tag">Neo-Porte</span></div>
+            <div class="card-icons">
+              <a href="https://x.com/Aria_Konkon" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              <span>X ↗</span>
+            </a>
+              <a href="https://www.youtube.com/channel/UCo6mwsozDGMW0UNGowBJGhg" target="_blank" rel="noopener" aria-label="YouTube">
+                <svg viewBox="0 0 24 24"><path d="M23.5 6.2s-.2-1.6-.9-2.4c-.8-.9-1.8-.9-2.2-1C17.5 2.5 12 2.5 12 2.5h0s-5.5 0-8.4.3c-.4.1-1.4.1-2.2 1C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.4c.8.9 2 .9 2.5 1 1.8.2 7.6.3 7.6.3s5.5 0 8.4-.3c.4-.1 1.4-.1 2.2-1 .7-.8.9-2.4.9-2.4s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.7 14.6V7.9l6.4 3.4-6.4 3.3z"/></svg>
+              <span>YouTube ↗</span>
+            </a>
+            </div>
+          </div>
+        </div>
+        </div>
+        <button type="button" class="carousel-arrow carousel-arrow-right" aria-label="Next">›</button>
+      </div>
+      <div class="carousel-dots" data-for="oshiScroll"></div>
+    </div>
+  </div>
+
+  <div id="dj">
+    <div class="inner">
+      <div class="section-header">
+        <div class="section-label">DJ / Events</div>
+        <a href="/en/dj-history/" class="see-all">DJ appearance archive →</a>
+      </div>
+      <div class="carousel-wrap">
+        <button type="button" class="carousel-arrow carousel-arrow-left" aria-label="Previous">‹</button>
+        <div class="events-scroll" id="eventsScroll">
+<div class="work-card reveal">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="BSJ (Bishoujo Appreciation Club) 5th — article coming soon">
+            <img src="/images/event2.jpg" alt="BSJ (Bishoujo Appreciation Club) 5th">
+          </a>
+          <div class="work-info">
+            <div class="work-title">BSJ (Bishoujo Appreciation Club) 5th</div>
+            <div class="work-desc">2026.08.30 (Sun) 13:00–　@ Bar Guild, Nipponbashi</div>
+            <div class="tags"><span class="tag">DJ appearance</span></div>
+            <div class="card-icons">
+              <a href="https://twipla.jp/events/691547" target="_blank" rel="noopener" aria-label="Event page">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.1 8.1 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96a14.7 14.7 0 01-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.36 14H9.64a14.66 14.66 0 010-4h4.72a14.66 14.66 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.1 8.1 0 010 4h-3.38z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="work-card reveal" style="transition-delay:0.1s">
+          <button type="button" class="work-thumb work-thumb-popup" data-modal-open="horokura-setlist-modal" aria-label="Holokura — view DJ setlist">
+            <img src="/images/event1.jpg" alt="Holokura">
+          </button>
+          <div class="work-info">
+            <div class="work-title">Holokura</div>
+            <div class="work-desc">2026.08.09 (Sun) 13:00–　@ Bar Guild, Nipponbashi</div>
+            <div class="tags"><span class="tag">DJ appearance</span></div>
+            <div class="card-icons">
+              <a href="https://twipla.jp/events/730679/" target="_blank" rel="noopener" aria-label="Event page">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.1 8.1 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96a14.7 14.7 0 01-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.36 14H9.64a14.66 14.66 0 010-4h4.72a14.66 14.66 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.1 8.1 0 010 4h-3.38z"/></svg>
+              </a>
+              <a href="https://x.com/holokurav" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="work-card reveal" style="transition-delay:0.2s">
+          <a class="work-thumb is-disabled" href="#" onclick="return false;" aria-label="Mimimyu: MEET MEAL MUSIC — article coming soon">
+            <img src="/images/event3.jpg" alt="Mimimyu: MEET MEAL MUSIC">
+          </a>
+          <div class="work-info">
+            <div class="work-title">Mimimyu: MEET MEAL MUSIC</div>
+            <div class="work-desc">2026.04.04 (Sat) 12:30–　@ Tugboat Taisho</div>
+            <div class="tags"><span class="tag">DJ appearance</span></div>
+            <div class="card-icons">
+              <a href="https://x.com/meetmealmusic" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-7-6.2 7H1.3l7.7-8.8L1 2h7l4.9 6.4L18.9 2zm-2.4 18h1.9L7.6 4H5.6l10.9 16z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/meetmealmusic" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2 0 1.9.2 2.4.4.6.2 1 .5 1.4 1 .4.4.7.8 1 1.4.2.5.4 1.2.4 2.4.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c0 1.2-.2 1.9-.4 2.4-.2.6-.5 1-1 1.4-.4.4-.8.7-1.4 1-.5.2-1.2.4-2.4.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2 0-1.9-.2-2.4-.4-.6-.2-1-.5-1.4-1-.4-.4-.7-.8-1-1.4-.2-.5-.4-1.2-.4-2.4C2 15.6 2 15.2 2 12s0-3.6.1-4.8c0-1.2.2-1.9.4-2.4.2-.6.5-1 1-1.4.4-.4.8-.7 1.4-1 .5-.2 1.2-.4 2.4-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1 0-1.5.2-1.9.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.4-.3.9-.3 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1 .2 1.5.3 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.4.1.9.3 1.9.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1 0 1.5-.2 1.9-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.4.3-.9.3-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1-.2-1.5-.3-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.4-.1-.9-.3-1.9-.3-1.2-.1-1.6-.1-4.7-.1zm0 3.5a5.5 5.5 0 110 11 5.5 5.5 0 010-11zm0 1.8a3.7 3.7 0 100 7.4 3.7 3.7 0 000-7.4zm5.7-3.3a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        </div>
+        <button type="button" class="carousel-arrow carousel-arrow-right" aria-label="Next">›</button>
+      </div>
+      <div class="carousel-dots" data-for="eventsScroll"></div>
+    </div>
+  </div>
+  
+
+  <dialog id="event-setlist-modal" class="event-setlist-modal" aria-labelledby="event-setlist-title">
+    <div class="event-setlist-modal-content">
+      <h2 id="event-setlist-title" class="sr-only"></h2>
+      <button type="button" class="event-setlist-modal-close" aria-label="Close setlist" autofocus>×</button>
+      <img alt="">
+    </div>
+  </dialog>
+
+  <section class="journal-home" aria-labelledby="journal-home-title">
+    <div class="section-inner">
+      <h2 id="journal-home-title" class="section-label">Journal: Hobbies and Travel</h2>
+      <a class="journal-row" href="/en/journal/ise-jingu-naiku/">
+        <img src="/images/journal/ise-jingu-naiku/cover-thumb.webp" width="180" height="240" alt="" loading="lazy">
+        <span class="journal-row-copy">
+          <span class="journal-meta">Shrines and Goshuin <span aria-hidden="true">·</span> <time datetime="2026-11-29">2026.11.29</time></span>
+          <strong>Ise Jingu: Naiku (Inner Shrine)</strong>
+        </span>
+        <span class="journal-chevron" aria-hidden="true">›</span>
+      </a>
+      <a class="journal-more" href="/en/journal/">Browse the journal →</a>
+    </div>
+  </section>
+
+  <section id="links" aria-labelledby="links-title">
+    <div class="section-inner">
+      <h2 id="links-title" class="section-label">Links</h2>
+      <div class="links-grid reveal">
+        <a href="https://x.com/HAGE00675" target="_blank" rel="noopener" class="link-item">
+          <div class="link-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+          <span class="link-label">X</span>
+        </a>
+        <a href="https://www.instagram.com/yusuke00675/" target="_blank" rel="noopener" class="link-item">
+          <div class="link-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <span class="link-label">Instagram</span>
+        </a>
+        <a href="https://www.mixcloud.com/HAGE00675/" target="_blank" rel="noopener" class="link-item">
+          <div class="link-icon">
+            <svg width="30" height="10" viewBox="0 0 68.6858 20" fill="currentColor" aria-hidden="true"><path d="M22.8578 19.7241H19.2953V3.50094L19.9581 1.18294H18.8088L14.7166 19.7241H8.16859L4.04884 1.18294H2.92731L3.56254 3.50094V19.7241H0V0.275862H7.04632L10.9726 18.8171H11.8851L15.8112 0.275862H22.8578V19.7241ZM68.6858 15.5448V19.6275L59.4269 12.978H58.4319L49.2005 19.6275V15.5441L57.0223 10L49.2005 4.45589V0.372493L58.4319 7.04945H59.4269L68.6858 0.372493V4.4553L60.8365 10L68.6858 15.5448ZM26.6283 11.7703H46.1653V8.22973H26.6283V11.7703Z"/></svg>
+          </div>
+          <span class="link-label">Mixcloud</span>
+        </a>
+        <a href="https://note.com/hage_yusuke" target="_blank" rel="noopener" class="link-item">
+          <div class="link-icon" aria-hidden="true">n</div>
+          <span class="link-label">note</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer>
+    <p>© HAGE</p>
+    <p class="footer-tagline">A place to document otaku culture, music, and the feelings they stir.</p>
+    <p>Built with ♥</p>
+  </footer>
+
+  
+  <script src="/en/dj-events.js"></script>
+  <script>
+
+    const escapeEventHtml = (value) => value.replace(/[&<>'"]/g, (character) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' })[character]);
+    const currentEvents = [...window.DJ_EVENTS]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 3);
+    const eventsScroll = document.getElementById('eventsScroll');
+    eventsScroll.innerHTML = currentEvents.map((event, index) => {
+      const title = escapeEventHtml(event.title);
+      const eventLink = event.links[0];
+      const eventLinkOverlay = eventLink
+        ? `<a class="work-card-link" href="${escapeEventHtml(eventLink.url)}" target="_blank" rel="noopener" aria-label="${title} — open event page in a new tab"></a>`
+        : '';
+      const setlistAction = event.setlistImage
+        ? `<button type="button" class="setlist-action" data-modal-open="event-setlist-modal" data-setlist-image="${escapeEventHtml("/" + event.setlistImage)}" data-setlist-title="${title}" aria-label="${title} — view DJ setlist">♪ SETLIST</button>`
+        : '';
+      const actions = eventLink || setlistAction
+        ? `<div class="event-actions">${eventLink ? `<a class="event-link-note" href="${escapeEventHtml(eventLink.url)}" target="_blank" rel="noopener" aria-label="${title} — event details">Event details ↗</a>` : ''}${setlistAction}</div>`
+        : '';
+      const detail = escapeEventHtml(event.detail || event.date);
+      return `<div class="work-card reveal${eventLink ? ' has-event-link' : ''}" style="transition-delay:${index * 0.1}s">${eventLinkOverlay}<div class="work-thumb is-disabled"><img src="/${event.image}" alt="${title}"></div><div class="work-info"><div class="work-title">${title}</div><div class="work-desc">${detail}</div><div class="tags"><span class="tag">DJ appearance</span></div>${actions}</div></div>`;
+    }).join('');
+
+    const historyLink = document.querySelector('#dj .see-all');
+    if (location.protocol === 'file:') {
+      historyLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        location.href = new URL('dj-history/index.html', location.href);
+      });
+    }
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.works-scroll, .oshi-scroll, .events-scroll').forEach(el => {
+      let isDown = false, startX, scrollLeft;
+      el.addEventListener('mousedown', e => {
+        isDown = true;
+        el.style.cursor = 'grabbing';
+        startX = e.pageX - el.offsetLeft;
+        scrollLeft = el.scrollLeft;
+      });
+      el.addEventListener('mouseleave', () => { isDown = false; el.style.cursor = 'grab'; });
+      el.addEventListener('mouseup', () => { isDown = false; el.style.cursor = 'grab'; });
+      el.addEventListener('mousemove', e => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - el.offsetLeft;
+        el.scrollLeft = scrollLeft - (x - startX);
+      });
+      el.style.cursor = 'grab';
+
+
+      let touchStartX = 0, touchStartY = 0, touchScrollLeft = 0, touchDirection = null;
+      el.addEventListener('touchstart', e => {
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        touchScrollLeft = el.scrollLeft;
+        touchDirection = null;
+      }, { passive: true });
+      el.addEventListener('touchmove', e => {
+        const t = e.touches[0];
+        const deltaX = t.clientX - touchStartX;
+        const deltaY = t.clientY - touchStartY;
+        if (touchDirection === null && (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8)) {
+          touchDirection = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
+        }
+        if (touchDirection === 'horizontal') {
+          e.preventDefault();
+          el.scrollLeft = touchScrollLeft - deltaX;
+        }
+
+      }, { passive: false });
+    });
+
+    function setupCarouselLoop(scrollEl, wrap, cards) {
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const canHover = matchMedia('(hover: hover)');
+      const copies = [...cards, cards[0]].map(card => {
+        const copy = card.cloneNode(true);
+        copy.classList.add('visible');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+        return copy;
+      });
+      scrollEl.append(...copies);
+      scrollEl.classList.add('is-looping');
+
+      let period = 0;
+      let inView = false;
+      let touching = false;
+      let resumeTimer = 0;
+      let frame = 0;
+      let previousTime;
+      let remainder = 0;
+
+      function position(left) {
+        return ((left % period) + period) % period;
+      }
+
+      function animate(time) {
+        if (previousTime !== undefined) {
+
+          remainder += Math.min(time - previousTime, 50) * 0.032;
+          const pixels = Math.floor(remainder);
+          if (pixels) {
+            remainder -= pixels;
+            scrollEl.scrollLeft = position(scrollEl.scrollLeft + pixels);
+          }
+        }
+        previousTime = time;
+        frame = requestAnimationFrame(animate);
+      }
+
+      function updatePlayback() {
+        const playing = period > scrollEl.clientWidth && inView && !reducedMotion.matches &&
+          !touching && !resumeTimer && !(canHover.matches && wrap.matches(':hover')) &&
+          !wrap.querySelector(':focus-visible');
+        if (playing && !frame) frame = requestAnimationFrame(animate);
+        if (!playing && frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          previousTime = undefined;
+        }
+      }
+
+      function pauseBriefly() {
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => {
+          resumeTimer = 0;
+          updatePlayback();
+        }, 1300);
+        updatePlayback();
+      }
+
+      function measure() {
+
+        period = copies[0].offsetLeft - cards[0].offsetLeft;
+        updatePlayback();
+      }
+
+      let revealed = false;
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && !revealed) {
+          revealed = true;
+          cards.forEach(card => card.classList.add('visible'));
+          pauseBriefly();
+        }
+        updatePlayback();
+      }).observe(scrollEl);
+      new ResizeObserver(measure).observe(scrollEl);
+      measure();
+      reducedMotion.addEventListener('change', updatePlayback);
+      ['pointerenter', 'pointerleave', 'focusin'].forEach(event => {
+        wrap.addEventListener(event, updatePlayback);
+      });
+      wrap.addEventListener('focusout', () => queueMicrotask(updatePlayback));
+      scrollEl.addEventListener('touchstart', () => {
+        touching = true;
+        updatePlayback();
+      }, { passive: true });
+      ['touchend', 'touchcancel'].forEach(event => {
+        scrollEl.addEventListener(event, e => {
+          touching = e.targetTouches.length > 0;
+          pauseBriefly();
+        });
+      });
+
+      return {
+        position: () => position(scrollEl.scrollLeft),
+        stepWidth: () => period / cards.length,
+        move(direction) {
+          pauseBriefly();
+          const step = period / cards.length;
+          let left = position(scrollEl.scrollLeft);
+          if (direction < 0 && left < step) left += period;
+          scrollEl.scrollLeft = left;
+          scrollEl.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        }
+      };
+    }
+
+    function setupCarousel(scrollId, autoplay = false) {
+      const scrollEl = document.getElementById(scrollId);
+      if (!scrollEl) return;
+      const wrap = scrollEl.closest('.carousel-wrap');
+      const leftBtn = wrap ? wrap.querySelector('.carousel-arrow-left') : null;
+      const rightBtn = wrap ? wrap.querySelector('.carousel-arrow-right') : null;
+      const dotsEl = document.querySelector('.carousel-dots[data-for="' + scrollId + '"]');
+      const cards = [...scrollEl.querySelectorAll('.work-card')];
+      const loop = autoplay && cards.length > 1 ? setupCarouselLoop(scrollEl, wrap, cards) : null;
+
+      function stepWidth() {
+        const card = cards[0];
+        const gap = parseInt(getComputedStyle(scrollEl).gap, 10) || 16;
+        return card ? card.offsetWidth + gap : scrollEl.clientWidth;
+      }
+
+      let activeDot;
+
+      function buildDots() {
+        if (!dotsEl) return;
+        dotsEl.innerHTML = '';
+        activeDot = undefined;
+        const count = Math.max(1, cards.length);
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          dotsEl.appendChild(dot);
+        }
+      }
+
+      function updateDots() {
+        if (!dotsEl) return;
+        const count = dotsEl.children.length;
+        let index;
+        if (loop) {
+          index = Math.round(loop.position() / loop.stepWidth()) % count;
+        } else {
+          const maxScroll = scrollEl.scrollWidth - scrollEl.clientWidth;
+          index = scrollEl.scrollLeft >= maxScroll - 4
+            ? count - 1
+            : Math.max(0, Math.min(count - 1, Math.round(scrollEl.scrollLeft / stepWidth())));
+        }
+        const dot = dotsEl.children[index];
+        if (dot === activeDot) return;
+        activeDot?.classList.remove('active');
+        dot?.classList.add('active');
+        activeDot = dot;
+      }
+
+      function updateArrows() {
+        if (loop) return;
+        const maxScroll = scrollEl.scrollWidth - scrollEl.clientWidth;
+        if (leftBtn) leftBtn.classList.toggle('is-hidden', scrollEl.scrollLeft <= 4);
+        if (rightBtn) rightBtn.classList.toggle('is-hidden', scrollEl.scrollLeft >= maxScroll - 4);
+      }
+
+      function move(direction) {
+        if (loop) {
+          loop.move(direction);
+        } else {
+          scrollEl.scrollBy({ left: direction * stepWidth(), behavior: 'smooth' });
+        }
+      }
+
+      if (leftBtn) leftBtn.addEventListener('click', () => move(-1));
+      if (rightBtn) rightBtn.addEventListener('click', () => move(1));
+
+      let ticking = false;
+      scrollEl.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateDots();
+          updateArrows();
+          ticking = false;
+        });
+      });
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { buildDots(); updateDots(); updateArrows(); }, 150);
+      });
+
+      buildDots();
+      updateDots();
+      updateArrows();
+    }
+    setupCarousel('worksScroll', true);
+    setupCarousel('oshiScroll', true);
+    setupCarousel('eventsScroll');
+
+    const setlistModal = document.getElementById('event-setlist-modal');
+    const setlistModalTitle = setlistModal.querySelector('.sr-only');
+    const setlistModalImage = setlistModal.querySelector('img');
+    const setlistModalClose = setlistModal.querySelector('.event-setlist-modal-close');
+    let setlistRequestId = 0;
+
+    const openSetlistModal = (title, image) => {
+      const requestId = ++setlistRequestId;
+      if (setlistModal.open) setlistModal.close();
+
+      setlistModalTitle.textContent = '';
+      setlistModalImage.alt = '';
+      setlistModalImage.removeAttribute('src');
+
+      const preloadedImage = new Image();
+      preloadedImage.onload = () => {
+        if (requestId !== setlistRequestId) return;
+        setlistModalTitle.textContent = `${title} DJ setlist`;
+        setlistModalImage.src = preloadedImage.src;
+        setlistModalImage.alt = `${title} DJ setlist`;
+        setlistModal.showModal();
+      };
+      preloadedImage.onerror = () => {
+        if (requestId !== setlistRequestId) return;
+        setlistModalImage.removeAttribute('src');
+      };
+      preloadedImage.src = image;
+    };
+
+    eventsScroll.addEventListener('click', (event) => {
+      const trigger = event.target.closest('.setlist-action[data-modal-open="event-setlist-modal"]');
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+
+      const title = trigger.dataset.setlistTitle || '';
+      const image = trigger.dataset.setlistImage || '';
+      if (!image) return;
+
+      openSetlistModal(title, image);
+    });
+
+    setlistModalClose.addEventListener('click', () => setlistModal.close());
+    setlistModal.addEventListener('click', event => {
+      if (event.target === setlistModal) setlistModal.close();
+    });
+
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('nav a');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => navObserver.observe(s));
+  </script>
+
+</body>
+</html>

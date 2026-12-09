@@ -58,11 +58,15 @@
     @media (max-width:760px) { .page { width:min(100% - 40px,600px); padding-top:28px; } .eyebrow { margin-top:45px; } h1 { margin-bottom:32px; } .tabs { margin-right:-20px; padding-right:20px; } .year-tab { min-width:84px; padding:9px 14px; } .event-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .event-info { min-height:108px; padding:13px; } .event-title { font-size:14px; } }
     @media (max-width:540px) { .event-grid { grid-template-columns:1fr; } .event-image { aspect-ratio:16 / 10; } .event-info { min-height:0; } }
   </style>
+  <link rel="stylesheet" href="/journal/journal.css">
   <script src="../dj-events.js"></script>
 </head>
 <body>
   <main class="page">
-    <a class="top-link" href="../">← トップ</a>
+    <header class="dj-history-language-bar">
+      <a class="top-link" href="../">← トップ</a>
+      <a class="language-switch" href="/en/dj-history/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+    </header>
     <p class="eyebrow">DJ HAGE / ARCHIVE</p>
     <h1>DJ HISTORY</h1>
     <div class="tabs" id="year-tabs" role="tablist" aria-label="出演年"></div>

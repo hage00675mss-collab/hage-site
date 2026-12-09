@@ -639,3 +639,46 @@
     column-gap: 14px;
   }
 }
+
+/* Shared language switch */
+header:has(> .language-switch) {
+  gap: clamp(12px, 2vw, 24px);
+}
+
+header:has(> .language-switch) > nav {
+  margin-inline-start: auto;
+  gap: clamp(12px, 2vw, 32px);
+}
+
+header:has(> .language-switch) > .journal-mobile-link {
+  margin-inline-start: auto;
+}
+
+.language-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid #9060bd;
+  border-radius: 5px;
+  color: #fff;
+  font: 700 13px/1.3 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.language-switch:hover,
+.language-switch:focus-visible {
+  border-color: #c084fc;
+  background: #271837;
+  outline-offset: 3px;
+}
+
+.dj-history-language-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
