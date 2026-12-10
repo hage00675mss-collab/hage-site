@@ -175,6 +175,121 @@
   margin: 12px 0 24px;
 }
 
+.journal-diary-body {
+  max-width: 680px;
+  margin: clamp(28px, 5vw, 50px) auto 0;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+
+.journal-diary-body > p {
+  margin: 0 0 1.4em;
+}
+
+.journal-diary-body hr {
+  margin: clamp(25px, 5vw, 44px) 0;
+  border: 0;
+  border-top: 1px solid #30233d;
+}
+
+.journal-diary-photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.journal-diary-photo a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.journal-diary-photo img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 600px;
+  margin-inline: auto;
+  border-radius: 8px;
+}
+
+.journal-diary-cover img {
+  width: 100%;
+}
+
+.journal-diary-photo figcaption {
+  margin-top: 5px;
+  color: #c5bacf;
+  font-size: .875rem;
+  text-align: center;
+}
+
+.journal-diary-photos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 1.5em 0;
+}
+
+.journal-diary-embed {
+  margin: 1.5em 0;
+}
+
+.journal-diary-embed iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+}
+
+.journal-diary-embed a {
+  color: #e4cdfa;
+}
+
+.journal-diary-zoom {
+  max-width: calc(100% - 32px);
+  padding: 10px;
+  border: 1px solid #765296;
+  border-radius: 8px;
+  background: #0a0a0f;
+  color: inherit;
+}
+
+.journal-diary-zoom::backdrop {
+  background: rgb(0 0 0 / 86%);
+}
+
+.journal-diary-zoom form {
+  margin-bottom: 8px;
+  text-align: right;
+}
+
+.journal-diary-zoom button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #765296;
+  border-radius: 6px;
+  background: #0a0a0f;
+  color: #fff;
+  cursor: pointer;
+}
+
+.journal-diary-zoom img {
+  display: block;
+  max-width: 100%;
+  max-height: 76dvh;
+  min-width: 0;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .journal-diary-photos {
+    grid-auto-flow: row;
+  }
+}
+
 .journal-gallery {
   width: min(100%, 520px);
   margin: 0 auto 24px;

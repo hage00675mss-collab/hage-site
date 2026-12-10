@@ -29,6 +29,8 @@
     <div class="journal-filters" role="group" aria-label="Filter by topic" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="goshuin" aria-pressed="false">Shrines and Goshuin</button>
+      <button type="button" data-filter="travel" aria-pressed="false">Travel</button>
+      <button type="button" data-filter="fandom" aria-pressed="false">Fandom</button>
     </div>
     <ul class="journal-list">
       <li data-category="goshuin">
@@ -57,6 +59,16 @@
           <span class="journal-row-copy">
             <span class="journal-meta">Shrines and Goshuin <span aria-hidden="true">·</span> <time datetime="2026-08-22">2026.08.22</time></span>
             <strong>Sumiyoshi Taisha</strong>
+          </span>
+          <span class="journal-chevron" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li data-category="travel fandom">
+        <a class="journal-row" href="/en/journal/tokyo-nene-first-live/">
+          <img src="/images/journal/tokyo-nene-first-live/cover-thumb.webp" width="360" height="188" alt="" loading="lazy">
+          <span class="journal-row-copy">
+            <span class="journal-meta">Travel · Fandom <span aria-hidden="true">·</span> <time datetime="2026-07-29">2026.07.29</time>–<time datetime="2026-07-30">07.30</time></span>
+            <strong>2026.07.29–07.30 Momosuzu Nene's First Solo Concert & Tokyo Trip Diary</strong>
           </span>
           <span class="journal-chevron" aria-hidden="true">›</span>
         </a>
@@ -155,7 +167,7 @@
         const category = selected.dataset.filter;
         buttons.forEach((button) => button.setAttribute('aria-pressed', button === selected));
         entries.forEach((entry) => {
-          entry.hidden = category !== 'all' && entry.dataset.category !== category;
+          entry.hidden = category !== 'all' && !entry.dataset.category.split(/\s+/).includes(category);
         });
       });
     </script>
