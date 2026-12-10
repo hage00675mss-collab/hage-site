@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -50,26 +51,75 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Emperor Meiji</h3>
-              <p>Japan's 122nd emperor is enshrined here. His reign saw the modernization of Japan during the Meiji era.</p>
+              <div>
+                <h3>Emperor Meiji<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Emperor Meiji">Details</button></h3>
+              </div>
+              <p>The 122nd emperor of Japan, who took the throne during the transition from the Edo to the Meiji period.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Emperor Meiji</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The 122nd emperor of Japan, who took the throne during the transition from the Edo to the Meiji period.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Revered for helping lay the foundations of modern Japan, he is honored in prayers for the nation’s well-being and peace in daily life.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>In 1868 he promulgated the Charter Oath, which set out the new government’s guiding principles.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>Empress Shoken</h3>
-              <p>Emperor Meiji's consort supported girls' education and charitable work. She is enshrined alongside him.</p>
+              <div>
+                <h3>Empress Shoken<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="Details about Empress Shoken">Details</button></h3>
+              </div>
+              <p>The consort of Emperor Meiji, she supported education and charitable work.</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">Empress Shoken</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The consort of Emperor Meiji, she supported education and charitable work.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Revered for her contributions to women’s education and social welfare, she is honored by visitors who remember her work.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>Her 1912 gift to the International Red Cross became the basis of the Empress Shoken Fund, which supports relief work worldwide.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>After Emperor Meiji and Empress Shoken died, public calls for a shrine honoring them led to its founding in Yoyogi in 1920, in an area associated with them.</p>
+            <div class="journal-history-detail">
+              <p>After Emperor Meiji and Empress Shoken died, public calls for a shrine honoring them led to its founding in Yoyogi in 1920, in an area associated with them.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>The shrine was founded on November 1, 1920.</dd>
+                  <dt>Origins</dt>
+                  <dd>After the deaths of the two enshrined figures, public calls to honor their spirits led to construction at Yoyogi, a place associated with them.</dd>
+                  <dt>Key events</dt>
+                  <dd>Donated trees were planted to create the sacred forest. The principal shrine buildings lost in wartime were rebuilt in 1958.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Public support grows for enshrining the imperial couple</li>
               <li>Founded in 1920</li>
@@ -78,7 +128,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/meiji-jingu/img-0434.webp" width="1200" height="1600" alt="Tree-lined approach at Meiji Jingu" loading="lazy" decoding="async">
             <div>
@@ -90,22 +140,40 @@
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">A suggested route from the Harajuku entrance</p>
+          <p class="journal-guide-tag">A precinct route based on the shrine’s official guide</p>
+          <p class="journal-route-intro">Start at Harajuku and worship at the main shrine with two bows, two claps and one bow. Continue to the garden and other stops afterward. Other entrances are available, and opening days and hours apply to facilities such as the Inner Garden.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>Torii gate on the south approach</h3>
-              <p>Enter the grounds from the Harajuku Station side.</p>
+              <h3>Harajuku entrance and South Approach torii</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>Great Torii</h3>
-              <p>Go through the torii gate near the junction of the south and north approaches.</p>
+              <h3>South Approach, sake and wine barrels</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>Shrine buildings</h3>
-              <p>Go through the south gate to the worship hall.</p>
+              <h3>Great Torii</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>Third torii, purification pavilion and South Gate</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Main shrine and paired camphor trees</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Kaguraden and Nagadono</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>Inner Garden, Kiyomasa’s Well and iris garden</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>Treasure Museum grounds and North Approach exit</h3>
             </li>
           </ol>
         </section>
@@ -118,6 +186,8 @@
           <ul>
             <li><a href="https://www.meijijingu.or.jp/about/">About Meiji Jingu</a></li>
             <li><a href="https://www.meijijingu.or.jp/guide/">Grounds map</a></li>
+            <li><a href="https://www.meijijingu.or.jp/faq/?ca=2">The enshrined figures</a></li>
+            <li><a href="https://www.meijijingu.or.jp/faq/?ca=1">History of Meiji Jingu</a></li>
           </ul>
         </footer>
       </div>

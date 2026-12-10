@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -47,26 +48,115 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Sumiyoshi Okami</h3>
-              <p>Sokotsutsunoo, Nakatsutsunoo, and Uwatsutsunoo are said to have emerged from the sea when Izanagi performed ritual purification.</p>
+              <div>
+                <h3>Sokotsutsu-no-o-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Sokotsutsu-no-o-no-Mikoto">Details</button></h3>
+              </div>
+              <p>The deity of the First Main Shrine and one of the three Sumiyoshi gods.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Sokotsutsu-no-o-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The deity of the First Main Shrine and one of the three Sumiyoshi gods.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>With the other Sumiyoshi gods, he is revered for maritime safety and ritual purification.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>He is said to have emerged at the bottom of the sea when Izanagi performed purification.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>Empress Jingu</h3>
-              <p>The empress associated with the founding of Sumiyoshi Taisha, enshrined in the fourth main sanctuary.</p>
+              <div>
+                <h3>Nakatsutsu-no-o-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="Details about Nakatsutsu-no-o-no-Mikoto">Details</button></h3>
+              </div>
+              <p>The deity of the Second Main Shrine and one of the three Sumiyoshi gods.</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">Nakatsutsu-no-o-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The deity of the Second Main Shrine and one of the three Sumiyoshi gods.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>With the other Sumiyoshi gods, he is a guardian of voyages and overseas trade.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>He is said to have emerged in the middle depths when Izanagi performed purification.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Uwatsutsu-no-o-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="Details about Uwatsutsu-no-o-no-Mikoto">Details</button></h3>
+              </div>
+              <p>The deity of the Third Main Shrine and one of the three Sumiyoshi gods.</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">Uwatsutsu-no-o-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The deity of the Third Main Shrine and one of the three Sumiyoshi gods.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>With the other Sumiyoshi gods, he is revered for safe passage at sea and for waka poetry.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>He is said to have emerged at the surface of the sea when Izanagi performed purification.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Empress Jingu<button class="journal-detail-button" type="button" data-journal-dialog="deity-4-details" aria-haspopup="dialog" aria-controls="deity-4-details" aria-label="Details about Empress Jingu">Details</button></h3>
+              </div>
+              <p>Also known as Okinagatarashihime, she is enshrined in the Fourth Main Shrine.</p>
+              <dialog class="journal-detail-dialog" id="deity-4-details" aria-labelledby="deity-4-details-title">
+                <h2 id="deity-4-details-title">Empress Jingu</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>Also known as Okinagatarashihime, she is enshrined in the Fourth Main Shrine.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Traditions about her giving birth underpin prayers for safe childbirth.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>The Nihon Shoki and other traditions describe her as the mother of Emperor Ojin and tell of her receiving guidance from the Sumiyoshi gods.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>Tradition says Empress Jingu enshrined the Sumiyoshi deities here. Sumiyoshi was a gateway to the sea, and in the era of Japanese missions to Sui and Tang China, the deities were worshipped as protectors of seafarers.</p>
+            <div class="journal-history-detail">
+              <p>Tradition says Empress Jingu enshrined the Sumiyoshi deities here. Sumiyoshi was a gateway to the sea, and in the era of Japanese missions to Sui and Tang China, the deities were worshipped as protectors of seafarers.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>The shrine traditionally dates its establishment to the 11th year of Empress Jingu’s regency, 211 CE.</dd>
+                  <dt>Origins</dt>
+                  <dd>Tradition says Empress Jingu received an oracle and enshrined the three gods at Sumiyoshi to watch over passing ships.</dd>
+                  <dt>Key events</dt>
+                  <dd>Envoys to Sui and Tang China prayed here for safe voyages. The four existing main sanctuaries, built in 1810, are all National Treasures.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Empress Jingu and the Sumiyoshi deities</li>
               <li>Worship spreads among seafarers seeking protection</li>
@@ -75,7 +165,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/sumiyoshi-taisha/img-9668.webp" width="1600" height="1200" alt="Stone lanterns at Sumiyoshi Taisha" loading="lazy" decoding="async">
             <div>
@@ -87,22 +177,32 @@
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">The shrine's official formal worship route</p>
+          <p class="journal-guide-tag">Sumiyoshi Taisha’s formal worship course (about 20 minutes)</p>
+          <p class="journal-route-intro">Cross Sorihashi Bridge, purify your hands and mouth, then visit all four main shrines in any order. For the subsidiary shrines, follow the official precinct guide or one of the themed courses after worshipping at the main shrines.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
               <h3>Arched bridge</h3>
-              <p>Walk from the west entrance toward the bridge.</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
               <h3>Purification pavilion</h3>
-              <p>Rinse your hands and mouth before heading to the main sanctuaries.</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>First through fourth main sanctuaries</h3>
-              <p>You can visit the four main sanctuaries in any order.</p>
+              <h3>First Main Shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>Second Main Shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Third Main Shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Fourth Main Shrine</h3>
             </li>
           </ol>
         </section>

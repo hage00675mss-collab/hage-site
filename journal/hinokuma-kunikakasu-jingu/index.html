@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -39,26 +40,175 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>日前大神<small>ひのくまのおおかみ</small></h3>
-              <p>日前神宮の御祭神。日像鏡をご神体として祀ります。</p>
+              <div>
+                <h3>日前大神<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="日前大神の詳細">詳細</button><small>ひのくまのおおかみ</small></h3>
+              </div>
+              <p>日前神宮の主祭神。神社では天照大御神の別名と説明しています。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">日前大神</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>日前神宮の主祭神。神社では天照大御神の別名と説明しています。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>太陽の恵みや生活の活力を授け、良縁や家内安全を守る神とされます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天岩戸の神話にゆかりのある鏡のうち、日像鏡を御神体としています。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>國懸大神<small>くにかかすのおおかみ</small></h3>
-              <p>國懸神宮の御祭神。日矛鏡をご神体として祀ります。</p>
+              <div>
+                <h3>思兼命<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="思兼命の詳細">詳細</button><small>おもいかねのみこと</small></h3>
+              </div>
+              <p>日前神宮の相殿神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">思兼命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>日前神宮の相殿神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>神々の相談をまとめる知恵の神です。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天照大御神が天岩戸にこもったとき、神々に供え物を用意するよう提案したと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>石凝姥命<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="石凝姥命の詳細">詳細</button><small>いしこりどめのみこと</small></h3>
+              </div>
+              <p>日前神宮の相殿神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">石凝姥命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>日前神宮の相殿神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>鏡づくりや鋳造の技を担う神です。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天岩戸の神話で、天香山の銅を用いて鏡を鋳造したと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>國懸大神<button class="journal-detail-button" type="button" data-journal-dialog="deity-4-details" aria-haspopup="dialog" aria-controls="deity-4-details" aria-label="國懸大神の詳細">詳細</button><small>くにかかすのおおかみ</small></h3>
+              </div>
+              <p>國懸神宮の主祭神。神社では天照大御神の別名と説明しています。</p>
+              <dialog class="journal-detail-dialog" id="deity-4-details" aria-labelledby="deity-4-details-title">
+                <h2 id="deity-4-details-title">國懸大神</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>國懸神宮の主祭神。神社では天照大御神の別名と説明しています。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>日前大神とともに太陽の恵み、結婚、家内安全の神徳で信仰されています。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天岩戸の神話にゆかりのあるもう一つの鏡、日矛鏡を御神体としています。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>玉祖命<button class="journal-detail-button" type="button" data-journal-dialog="deity-5-details" aria-haspopup="dialog" aria-controls="deity-5-details" aria-label="玉祖命の詳細">詳細</button><small>たまおやのみこと</small></h3>
+              </div>
+              <p>國懸神宮の相殿神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-5-details" aria-labelledby="deity-5-details-title">
+                <h2 id="deity-5-details-title">玉祖命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>國懸神宮の相殿神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>勾玉などの玉を作る技にゆかりがあります。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天岩戸の神話で、神々が用いる勾玉を作ったと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>明立天御影命<button class="journal-detail-button" type="button" data-journal-dialog="deity-6-details" aria-haspopup="dialog" aria-controls="deity-6-details" aria-label="明立天御影命の詳細">詳細</button><small>あけたつあめのみかげのみこと</small></h3>
+              </div>
+              <p>國懸神宮に祀られる相殿神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-6-details" aria-labelledby="deity-6-details-title">
+                <h2 id="deity-6-details-title">明立天御影命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>國懸神宮に祀られる相殿神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>神宮の公式由緒では、両宮の神徳がまとめて紹介されています。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>公式由緒には相殿神として名が挙げられ、個別の逸話は記されていません。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>鈿女命<button class="journal-detail-button" type="button" data-journal-dialog="deity-7-details" aria-haspopup="dialog" aria-controls="deity-7-details" aria-label="鈿女命の詳細">詳細</button><small>うづめのみこと</small></h3>
+              </div>
+              <p>國懸神宮の相殿神で、天宇受売命とも呼ばれます。</p>
+              <dialog class="journal-detail-dialog" id="deity-7-details" aria-labelledby="deity-7-details-title">
+                <h2 id="deity-7-details-title">鈿女命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>國懸神宮の相殿神で、天宇受売命とも呼ばれます。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>舞や芸能にゆかりのある神です。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天岩戸の前で舞い、神々を笑わせて天照大御神が外をのぞくきっかけを作ったと伝えられます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>社伝では、両宮は濱ノ宮を経て現在の秋月に移ったとされます。代々、紀氏が祭祀を担い、紀伊国の一之宮として崇敬を集めました。</p>
+            <div class="journal-history-detail">
+              <p>社伝では、両宮は濱ノ宮を経て現在の秋月に移ったとされます。代々、紀氏が祭祀を担い、紀伊国の一之宮として崇敬を集めました。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>社伝は創建を神武天皇の時代にさかのぼるものとし、垂仁天皇16年に現在地へ移ったと伝えます。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>紀伊国造の祖とされる天道根命が、伝えられた二つの神鏡を紀伊の地で祀ったのが始まりとされます。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>戦国期に境内が荒廃し、紀州藩初代藩主の徳川頼宣が再興しました。現在の境内の姿は1926年に完了した改修によります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>濱ノ宮に鎮座と伝わる</li>
               <li>現在の秋月へ遷座</li>
@@ -67,33 +217,43 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story">
             <div>
-              <span class="journal-guide-tag">二つの鏡</span>
-              <h3>同じ境内に祀られる二つの鏡</h3>
-              <p>神社の由緒では、天照大御神にゆかりのある二つの鏡が両宮に伝わります。同じ境内にありながら、それぞれの御神体を祀る二つの神宮です。</p>
+              <span class="journal-guide-tag">一つの境内に二つの神宮</span>
+              <h3>参道の分岐から見る両宮</h3>
+              <p>共通の鳥居から参道を進むと、左が日前神宮、右が國懸神宮。両宮にはそれぞれ鳥居と社殿があり、一つの森の中に二つの神宮が向かい合うように並びます。</p>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">両宮を巡る一例</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">両宮と境内社を巡るルート</p>
+          <p class="journal-route-intro">参道の分岐から左右の神宮をそれぞれ参拝し、公式の神宮概略に載る摂社・末社を巡ります。両宮の順番はこの回り方の一例です。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>鳥居・参道</h3>
-              <p>共通の入口から境内に入ります。</p>
+              <h3>共通の鳥居・参道・手水舎</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
               <h3>日前神宮</h3>
-              <p>日前大神を祀る社にお参りします。</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
               <h3>國懸神宮</h3>
-              <p>同じ境内にあるもう一方の神宮へ。</p>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>天道根命を祀る摂社・中言神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>深草神社・邦安神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>市戎神社・松尾神社</h3>
             </li>
           </ol>
         </section>

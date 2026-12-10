@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -45,30 +46,95 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Onamuchi no Mikoto</h3>
-              <p>Known here as Daikoku, he is revered as a deity of nation-building and matchmaking.</p>
+              <div>
+                <h3>Onamuchi no Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Onamuchi-no-Mikoto">Details</button></h3>
+              </div>
+              <p>Also known as Okuninushi, he is affectionately called Daikoku at Kanda Myojin.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Onamuchi no Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>Also known as Okuninushi, he is affectionately called Daikoku at Kanda Myojin.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Revered for developing the land, marital harmony and matchmaking.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>In the Kojiki he tells the injured White Hare of Inaba how to treat its wounds.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>Sukunahikona no Mikoto</h3>
-              <p>Known here as Ebisu, he is said to have helped Onamuchi shape the land and is revered as a deity of trade and medicine.</p>
+              <div>
+                <h3>Sukunahikona no Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="Details about Sukunahikona-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A small deity who worked with Onamuchi to build the land.</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">Sukunahikona no Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A small deity who worked with Onamuchi to build the land.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Known as Ebisu at Kanda Myojin, he is revered for business prosperity and medicine.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>The Kojiki tells how he arrived from across the sea in a tiny boat, helped build the land, and eventually departed for Tokoyo.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>Taira no Masakado</h3>
-              <p>Taira no Masakado was a Heian-period warrior, enshrined here in the third sanctuary.</p>
+              <div>
+                <h3>Taira no Masakado<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="Details about Taira no Masakado">Details</button></h3>
+              </div>
+              <p>A Heian-period warrior of eastern Japan and the deity of the Third Shrine.</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">Taira no Masakado</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A Heian-period warrior of eastern Japan and the deity of the Third Shrine.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>At Kanda Myojin he is revered as a local guardian and prayed to for protection from misfortune.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>He rose against the imperial court in eastern Japan and proclaimed himself the new emperor before being defeated in battle in 940.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>Tradition dates its founding to 730, near present-day Otemachi. It moved here in the early Edo period, when the shogunate and townspeople revered it as the guardian shrine of Edo.</p>
+            <div class="journal-history-detail">
+              <p>Tradition dates its founding to 730, near present-day Otemachi. It moved here in the early Edo period, when the shogunate and townspeople revered it as the guardian shrine of Edo.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>Shrine tradition dates its founding near present-day Otemachi to 730.</dd>
+                  <dt>Origins</dt>
+                  <dd>According to tradition, a member of the Makanda clan, descended from an Izumo lineage, first enshrined Onamuchi.</dd>
+                  <dt>Key events</dt>
+                  <dd>After the expansion of Edo Castle the shrine moved here in 1616. The present sanctuary was rebuilt in 1934 after the Great Kanto Earthquake, and local neighborhoods continue the Kanda Festival.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Traditionally founded in 730</li>
               <li>Moved to the present site in 1616</li>
@@ -77,7 +143,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/kanda-jinja/img-9876.webp" width="1200" height="1600" alt="Vermilion shrine buildings at Kanda Myojin" loading="lazy" decoding="async">
             <div>
@@ -89,22 +155,44 @@
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">A suggested route from the main approach</p>
+          <p class="journal-guide-tag">A precinct route based on the shrine’s official guide</p>
+          <p class="journal-route-intro">Following shrine guidance, purify your hands and mouth before passing through the Zuijin Gate, then bow twice, clap twice and bow once at the main shrine. Continue to the subsidiary shrines and the statues of the deities.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>Torii gate</h3>
-              <p>Follow the main approach into the grounds.</p>
+              <h3>Main approach torii</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>Zuishinmon gate</h3>
-              <p>Pass through the vermilion gate.</p>
+              <h3>Purification pavilion</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
+              <h3>Zuishinmon gate</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
               <h3>Sanctuary</h3>
-              <p>Pay your respects at the worship hall straight ahead.</p>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Uogashi Suijin, Kobunacho Yakumo and Odenmacho Yakumo shrines</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Edo Jinja and Urayasu Inari Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>Mishuku Inari, Kotohira and Suehiro Inari shrines</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>Soreisha ancestral shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">09</span>
+              <h3>Statues of Okuninushi and Sukunahikona</h3>
             </li>
           </ol>
         </section>
@@ -116,6 +204,8 @@
           <p>Sources</p>
           <ul>
             <li><a href="https://www.kandamyoujin.or.jp/profile/">About Kanda Myojin</a></li>
+            <li><a href="https://www.kandamyoujin.or.jp/keidai/">Kanda Myojin precinct map</a></li>
+            <li><a href="https://www.kandamyoujin.or.jp/faq/">Kanda Myojin worship etiquette</a></li>
           </ul>
         </footer>
       </div>

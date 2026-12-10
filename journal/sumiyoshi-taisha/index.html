@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -47,26 +48,115 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>住吉大神<small>すみよしおおかみ</small></h3>
-              <p>底筒男命・中筒男命・表筒男命の三柱。伊弉諾尊が禊をした際に海から現れたと伝わります。</p>
+              <div>
+                <h3>底筒男命<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="底筒男命の詳細">詳細</button><small>そこつつのおのみこと</small></h3>
+              </div>
+              <p>第一本宮の祭神で、住吉三神の一柱です。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">底筒男命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>第一本宮の祭神で、住吉三神の一柱です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>三神として海上安全や禊祓を守護します。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>伊弉諾尊の禊の際、海の底で生まれたと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>神功皇后<small>じんぐうこうごう</small></h3>
-              <p>住吉大社の創建にゆかりのある皇后。第四本宮に祀られています。</p>
+              <div>
+                <h3>中筒男命<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="中筒男命の詳細">詳細</button><small>なかつつのおのみこと</small></h3>
+              </div>
+              <p>第二本宮の祭神で、住吉三神の一柱です。</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">中筒男命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>第二本宮の祭神で、住吉三神の一柱です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>三神として航海や海を越える交易を守る神とされます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>伊弉諾尊の禊の際、海の中ほどで生まれたと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>表筒男命<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="表筒男命の詳細">詳細</button><small>うわつつのおのみこと</small></h3>
+              </div>
+              <p>第三本宮の祭神で、住吉三神の一柱です。</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">表筒男命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>第三本宮の祭神で、住吉三神の一柱です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>三神として航海の安全を守り、和歌の神としても信仰されます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>伊弉諾尊の禊の際、海の表で生まれたと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>神功皇后<button class="journal-detail-button" type="button" data-journal-dialog="deity-4-details" aria-haspopup="dialog" aria-controls="deity-4-details" aria-label="神功皇后の詳細">詳細</button><small>じんぐうこうごう</small></h3>
+              </div>
+              <p>息長足姫命とも呼ばれ、第四本宮に祀られます。</p>
+              <dialog class="journal-detail-dialog" id="deity-4-details" aria-labelledby="deity-4-details-title">
+                <h2 id="deity-4-details-title">神功皇后</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>息長足姫命とも呼ばれ、第四本宮に祀られます。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>出産にまつわる伝承から、安産を願う信仰があります。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>『日本書紀』などでは、応神天皇の母で、住吉の神々の導きを受けたと伝えられます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>神功皇后が住吉の神々をこの地に祀ったと伝わります。住吉は海上への出入口でもあり、遣隋使や遣唐使の時代には航海の守り神として信仰されました。</p>
+            <div class="journal-history-detail">
+              <p>神功皇后が住吉の神々をこの地に祀ったと伝わります。住吉は海上への出入口でもあり、遣隋使や遣唐使の時代には航海の守り神として信仰されました。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>社伝では神功皇后の摂政11年（211年）に鎮座したとされます。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>神功皇后が神託を受け、船の往来を見守る地として住吉に三神を祀ったと伝わります。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>古代には遣隋使や遣唐使が航海の守護を祈りました。現在の四本宮の本殿は1810年に建てられ、いずれも国宝です。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>神功皇后と住吉の神々</li>
               <li>航海の守り神として信仰が広がる</li>
@@ -75,7 +165,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/sumiyoshi-taisha/img-9668.webp" width="1600" height="1200" alt="住吉大社の境内に並ぶ石灯籠" loading="lazy" decoding="async">
             <div>
@@ -86,23 +176,33 @@
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">神社公式の正式参拝コース</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">住吉大社公式の正式参拝コース（約20分）</p>
+          <p class="journal-route-intro">反橋を渡り、手水で清めてから四つの本宮すべてにお参りします。本宮どうしの順番に決まりはありません。摂末社まで巡る場合は、本宮の後に公式の境内案内や願い事別コースをたどれます。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
               <h3>反橋</h3>
-              <p>西側の入口から橋へ向かいます。</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
               <h3>手水舎</h3>
-              <p>手水を取ってから本宮へ。</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>第一本宮〜第四本宮</h3>
-              <p>四つの本宮の間に決まった参拝順はありません。</p>
+              <h3>第一本宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>第二本宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>第三本宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>第四本宮</h3>
             </li>
           </ol>
         </section>

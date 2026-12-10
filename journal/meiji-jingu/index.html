@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -50,26 +51,75 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>明治天皇<small>めいじてんのう</small></h3>
-              <p>第122代天皇。明治期の近代化を見届けた天皇として、その神霊が祀られています。</p>
+              <div>
+                <h3>明治天皇<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="明治天皇の詳細">詳細</button><small>めいじてんのう</small></h3>
+              </div>
+              <p>幕末から明治へ移る時期に即位した第122代天皇です。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">明治天皇</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>幕末から明治へ移る時期に即位した第122代天皇です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>近代日本の礎を築いた御祭神として仰がれ、神前では国の安泰や日々の平穏を祈ります。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>1868年に五箇条の御誓文を示し、新政府の基本方針を世に示しました。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>昭憲皇太后<small>しょうけんこうたいごう</small></h3>
-              <p>明治天皇の皇后。女子教育や慈善事業を支え、その神霊が明治天皇とともに祀られています。</p>
+              <div>
+                <h3>昭憲皇太后<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="昭憲皇太后の詳細">詳細</button><small>しょうけんこうたいごう</small></h3>
+              </div>
+              <p>明治天皇の皇后で、教育や慈善事業を支えました。</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">昭憲皇太后</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>明治天皇の皇后で、教育や慈善事業を支えました。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>女子教育や社会福祉への功績で敬われ、その遺徳をしのんで参拝されます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>1912年に国際赤十字へ寄せた資金は、世界の救護事業を支える昭憲皇太后基金のもとになりました。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>明治天皇と昭憲皇太后の逝去後、お二人を祀りたいという声が上がり、ゆかりのある代々木に1920年に創建されました。</p>
+            <div class="journal-history-detail">
+              <p>明治天皇と昭憲皇太后の逝去後、お二人を祀りたいという声が上がり、ゆかりのある代々木に1920年に創建されました。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>1920年11月1日に創建されました。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>両御祭神の没後、その神霊を祀りたいという声が広がり、二人にゆかりのある代々木に社殿が造られました。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>創建に合わせて献木で杜が造られました。戦災で焼失した主な社殿は、1958年に再建されました。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>御祭神の神霊を祀る機運が高まる</li>
               <li>1920年に創建</li>
@@ -78,7 +128,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/meiji-jingu/img-0434.webp" width="1200" height="1600" alt="木々に囲まれた明治神宮の参道" loading="lazy" decoding="async">
             <div>
@@ -89,23 +139,41 @@
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">原宿口から巡る一例</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">公式案内をもとにした境内の巡り方</p>
+          <p class="journal-route-intro">原宿口から御社殿へ進んで二拝二拍手一拝。その後、御苑などへ足を延ばします。出入口はほかにもあり、御苑などは開苑日・受付時間を確認しておくと回りやすくなります。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>南参道鳥居</h3>
-              <p>原宿駅側から境内に入ります。</p>
+              <h3>原宿口・南参道鳥居</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>大鳥居</h3>
-              <p>南参道と北参道が合流する付近の鳥居をくぐります。</p>
+              <h3>南参道・酒樽とワイン樽</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>御社殿</h3>
-              <p>南神門を通って拝殿へ。</p>
+              <h3>大鳥居</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>第三鳥居・手水舎・南神門</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>御社殿・夫婦楠</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>神楽殿・長殿</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>御苑・清正井・菖蒲田</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>宝物殿周辺・北参道口</h3>
             </li>
           </ol>
         </section>
@@ -118,6 +186,8 @@
           <ul>
             <li><a href="https://www.meijijingu.or.jp/about/">明治神宮とは</a></li>
             <li><a href="https://www.meijijingu.or.jp/guide/">境内地図</a></li>
+            <li><a href="https://www.meijijingu.or.jp/faq/?ca=2">御祭神の逸話</a></li>
+            <li><a href="https://www.meijijingu.or.jp/faq/?ca=1">明治神宮の歴史</a></li>
           </ul>
         </footer>
       </div>

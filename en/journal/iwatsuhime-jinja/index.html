@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -42,22 +43,55 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Iwatsuhime Okami</h3>
-              <p>Also called Misaki Myojin, this local deity has long been revered by sailors and fishers who pray for safe voyages and good catches.</p>
+              <div>
+                <h3>Iwatsuhime Okami<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Iwatsuhime Okami">Details</button></h3>
+              </div>
+              <p>The deity of Cape Ako, also known as Misaki Myojin.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Iwatsuhime Okami</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The deity of Cape Ako, also known as Misaki Myojin.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Sailors and fishers pray for safe voyages and good catches, and the local Himegami tradition includes prayers for finding a partner.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>One tradition identifies her with Toyouke-hime. Another connects her to the god Iwa Okami of Harima.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>The shrine appears in the Heian-period Engishiki register. Tradition says its deity was first enshrined on a rock offshore and moved here in 1683.</p>
+            <div class="journal-history-detail">
+              <p>The shrine appears in the Heian-period Engishiki register. Tradition says its deity was first enshrined on a rock offshore and moved here in 1683.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>The founding year is unknown. The shrine appears in the Heian-period Engishiki register.</dd>
+                  <dt>Origins</dt>
+                  <dd>Tradition places the earliest shrine to the cape’s deity on offshore Hatcho Rock. Details of its founding are unrecorded.</dd>
+                  <dt>Key events</dt>
+                  <dd>The shrine is said to have moved to its present site in 1683. During its annual festival, lion dancers and children’s floats enter the grounds after touring the neighborhood.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Originally enshrined on a rock offshore</li>
               <li>Listed in the Engishiki register of shrines</li>
@@ -66,7 +100,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/iwatsuhime-jinja/cover.webp" width="1600" height="1200" alt="Torii gate at Iwatsuhime Shrine overlooking the Seto Inland Sea" loading="lazy" decoding="async">
             <div>
@@ -79,21 +113,23 @@
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
           <p class="journal-guide-tag">The shrine's suggested route for independent visits</p>
+          <p class="journal-route-intro">Follow the approach to the purification pavilion. The shrine’s guide calls for a slight bow of about 15 degrees before and after worship at the hall.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>Purification pavilion</h3>
-              <p>Rinse your hands and mouth along the approach.</p>
+              <h3>Purify hands and mouth at the pavilion</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>Worship hall</h3>
-              <p>Make a slight bow, then bow twice, clap twice, and bow once more.</p>
+              <h3>Give a slight bow in front of the worship hall</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>After paying your respects</h3>
-              <p>Make a slight bow before leaving the front of the worship hall.</p>
+              <h3>Bow twice, clap twice, then bow once</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>Give a slight bow before stepping away</h3>
             </li>
           </ol>
         </section>
@@ -106,6 +142,7 @@
           <ul>
             <li><a href="https://iwatsuhimejinja.jp/">Iwatsuhime Shrine | Visiting information</a></li>
             <li><a href="https://www.city.ako.lg.jp/kensetsu/kankou/shisetsu/kanko/iwamiyakohibai.html">Ako City | Iwatsuhime Shrine</a></li>
+            <li><a href="https://www.hyogo-jinjacho.com/data/6321052.html">Hyogo Shrine Association’s history</a></li>
           </ul>
         </footer>
       </div>

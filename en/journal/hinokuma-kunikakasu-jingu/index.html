@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -39,26 +40,175 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Hinokuma no Okami</h3>
-              <p>The deity of Hinokuma Jingu, where the Higata Mirror is enshrined as the sacred object.</p>
+              <div>
+                <h3>Hinokuma no Okami<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Hinokuma Okami">Details</button></h3>
+              </div>
+              <p>The principal deity of Hinokuma Jingu, identified by the shrine as another name for Amaterasu.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Hinokuma no Okami</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The principal deity of Hinokuma Jingu, identified by the shrine as another name for Amaterasu.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Revered for the blessings of the sun, vitality in daily life, good relationships and household safety.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>The deity’s sacred object is the Higata Mirror, connected to the myth of the heavenly rock cave.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>Kunikakasu no Okami</h3>
-              <p>The deity of Kunikakasu Jingu, where the Hiboko Mirror is enshrined as the sacred object.</p>
+              <div>
+                <h3>Omoikane-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="Details about Omoikane-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A deity enshrined alongside Hinokuma Okami.</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">Omoikane-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A deity enshrined alongside Hinokuma Okami.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>A deity of wisdom who helps bring the gods to a decision.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>When Amaterasu retreated into the rock cave, he is said to have advised the gods to prepare offerings.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Ishikoridome-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="Details about Ishikoridome-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A deity enshrined alongside Hinokuma Okami.</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">Ishikoridome-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A deity enshrined alongside Hinokuma Okami.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>A deity associated with mirror making and metal casting.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>In the rock cave tradition, she cast a mirror using copper from Mount Kagu.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Kunikakasu no Okami<button class="journal-detail-button" type="button" data-journal-dialog="deity-4-details" aria-haspopup="dialog" aria-controls="deity-4-details" aria-label="Details about Kunikakasu Okami">Details</button></h3>
+              </div>
+              <p>The principal deity of Kunikakasu Jingu, identified by the shrine as another name for Amaterasu.</p>
+              <dialog class="journal-detail-dialog" id="deity-4-details" aria-labelledby="deity-4-details-title">
+                <h2 id="deity-4-details-title">Kunikakasu no Okami</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The principal deity of Kunikakasu Jingu, identified by the shrine as another name for Amaterasu.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Honored with Hinokuma Okami for the blessings of the sun, marriage and household safety.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>The deity’s sacred object is the Hiboko Mirror, the other mirror associated here with the rock cave myth.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Tamaoya-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-5-details" aria-haspopup="dialog" aria-controls="deity-5-details" aria-label="Details about Tamaoya-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A deity enshrined alongside Kunikakasu Okami.</p>
+              <dialog class="journal-detail-dialog" id="deity-5-details" aria-labelledby="deity-5-details-title">
+                <h2 id="deity-5-details-title">Tamaoya-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A deity enshrined alongside Kunikakasu Okami.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Associated with the craft of making beads and magatama jewels.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>In the rock cave myth, he is said to have made the jewels used by the gods.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Aketatsu Ame-no-Mikage-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-6-details" aria-haspopup="dialog" aria-controls="deity-6-details" aria-label="Details about Aketatsu Ame-no-Mikage-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A deity enshrined alongside Kunikakasu Okami.</p>
+              <dialog class="journal-detail-dialog" id="deity-6-details" aria-labelledby="deity-6-details-title">
+                <h2 id="deity-6-details-title">Aketatsu Ame-no-Mikage-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A deity enshrined alongside Kunikakasu Okami.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>The shrine’s official account describes the blessings of the two sanctuaries collectively.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>The official account lists this deity among the associated gods and records no separate episode.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Uzume-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-7-details" aria-haspopup="dialog" aria-controls="deity-7-details" aria-label="Details about Uzume-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A deity enshrined alongside Kunikakasu Okami, also known as Ame-no-Uzume.</p>
+              <dialog class="journal-detail-dialog" id="deity-7-details" aria-labelledby="deity-7-details-title">
+                <h2 id="deity-7-details-title">Uzume-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A deity enshrined alongside Kunikakasu Okami, also known as Ame-no-Uzume.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Associated with dance and the performing arts.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>She danced before the heavenly rock cave, making the gods laugh and prompting Amaterasu to look outside.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>According to shrine tradition, the two shrines moved via Hama-no-miya to present-day Akizuki. Generations of the Ki clan performed their rites, and the pair was revered as the foremost shrine of Kii Province.</p>
+            <div class="journal-history-detail">
+              <p>According to shrine tradition, the two shrines moved via Hama-no-miya to present-day Akizuki. Generations of the Ki clan performed their rites, and the pair was revered as the foremost shrine of Kii Province.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>Shrine tradition traces the founding to the reign of Emperor Jimmu and the move to this site to the 16th year of Emperor Suinin.</dd>
+                  <dt>Origins</dt>
+                  <dd>Tradition says it began when Ame-no-Michine, the ancestral governor of Kii, enshrined two sacred mirrors in the region.</dd>
+                  <dt>Key events</dt>
+                  <dd>The grounds fell into ruin during the Warring States period and were restored by Tokugawa Yorinobu, the first lord of Kishu. The present layout follows work completed in 1926.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Traditionally said to have stood at Hama-no-miya</li>
               <li>Moved to present-day Akizuki</li>
@@ -67,33 +217,43 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story">
             <div>
-              <span class="journal-guide-tag">Two mirrors</span>
-              <h3>Two sacred mirrors on shared grounds</h3>
-              <p>According to shrine tradition, the two shrines preserve mirrors associated with Amaterasu Omikami. Each shrine has its own sacred object within the shared grounds.</p>
+              <span class="journal-guide-tag">Two shrines in one precinct</span>
+              <h3>The two sanctuaries from the fork in the approach</h3>
+              <p>From the shared entrance, the approach forks left to Hinokuma Jingu and right to Kunikakasu Jingu. Each has its own torii and sanctuary within the same wooded grounds.</p>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">A suggested route for both shrines</p>
+          <p class="journal-guide-tag">A route through both main shrines and their subsidiary shrines</p>
+          <p class="journal-route-intro">Visit the shrines on both branches of the approach, then continue to the subsidiary shrines listed in the official shrine guide. The order of the two main shrines is suggested.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>Torii gate and approach</h3>
-              <p>Enter through the entrance shared by both shrines.</p>
+              <h3>Shared torii, approach and purification pavilion</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
               <h3>Hinokuma Jingu</h3>
-              <p>Pay your respects at the shrine dedicated to Hinokuma no Okami.</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
               <h3>Kunikakasu Jingu</h3>
-              <p>Continue to the other shrine on the same grounds.</p>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>Shrine to Ame-no-Michine and Nakagoto Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Fukakusa Jinja and Kuniyasu Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Ichiebisu Jinja and Matsuo Jinja</h3>
             </li>
           </ol>
         </section>

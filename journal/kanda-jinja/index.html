@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -45,30 +46,95 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>大己貴命<small>おおなむちのみこと</small></h3>
-              <p>だいこく様。国づくりや縁結びの神として信仰されています。</p>
+              <div>
+                <h3>大己貴命<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="大己貴命の詳細">詳細</button><small>おおなむちのみこと</small></h3>
+              </div>
+              <p>大国主命とも呼ばれ、神田明神ではだいこく様として親しまれます。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">大己貴命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>大国主命とも呼ばれ、神田明神ではだいこく様として親しまれます。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>国土開発、夫婦和合、縁結びの神として信仰されています。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>『古事記』では、傷を負った因幡の白兎に手当ての方法を教えます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>少彦名命<small>すくなひこなのみこと</small></h3>
-              <p>えびす様。大己貴命と国づくりをしたと伝わり、商売や医薬の神として親しまれます。</p>
+              <div>
+                <h3>少彦名命<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="少彦名命の詳細">詳細</button><small>すくなひこなのみこと</small></h3>
+              </div>
+              <p>大己貴命と力を合わせて国づくりをした小さな神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">少彦名命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>大己貴命と力を合わせて国づくりをした小さな神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>神田明神ではえびす様として祀られ、商売繁盛や医薬の守護で親しまれます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>『古事記』では、海の向こうから小さな舟でやって来て国づくりを助け、やがて常世の国へ渡ったといいます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>平将門命<small>たいらのまさかどのみこと</small></h3>
-              <p>平安時代の武将・平将門。神田明神では三之宮に祀られています。</p>
+              <div>
+                <h3>平将門命<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="平将門命の詳細">詳細</button><small>たいらのまさかどのみこと</small></h3>
+              </div>
+              <p>平安時代の関東の武将で、三之宮の祭神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">平将門命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>平安時代の関東の武将で、三之宮の祭神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>神田明神では郷土の守り神として敬われ、厄除けを願う信仰があります。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>関東で朝廷に対して兵を挙げ、自ら新皇と称しましたが、940年に戦いで敗れました。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>730年、現在の大手町付近に創建されたと伝わります。江戸時代初めに現在地へ移り、幕府や町の人々から江戸総鎮守として崇敬されました。</p>
+            <div class="journal-history-detail">
+              <p>730年、現在の大手町付近に創建されたと伝わります。江戸時代初めに現在地へ移り、幕府や町の人々から江戸総鎮守として崇敬されました。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>社伝では730年、現在の大手町付近に創建されました。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>出雲の氏族に連なる真神田臣が大己貴命を祀ったのが始まりとされます。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>江戸城の拡張を経て1616年に現在地へ。関東大震災後の1934年に社殿を再建し、現在も神田祭が地域の氏子町会に受け継がれています。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>730年に創建と伝わる</li>
               <li>1616年に現在地へ</li>
@@ -77,7 +143,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/kanda-jinja/img-9876.webp" width="1200" height="1600" alt="朱塗りの神田明神の社殿" loading="lazy" decoding="async">
             <div>
@@ -88,23 +154,45 @@
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">表参道から巡る一例</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">公式案内をもとにした境内の巡り方</p>
+          <p class="journal-route-intro">神社の案内に沿って隨神門の前に手水を取り、御神殿で二拝二拍手一拝。その後は境内社を巡り、境内にある祭神の像も見て回れます。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>鳥居</h3>
-              <p>表参道から境内へ向かいます。</p>
+              <h3>表参道鳥居</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>隨神門</h3>
-              <p>朱塗りの門をくぐります。</p>
+              <h3>手水舎</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
+              <h3>隨神門</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
               <h3>御神殿</h3>
-              <p>正面の拝殿でお参りします。</p>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>魚河岸水神社・小舟町八雲神社・大伝馬町八雲神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>江戸神社・浦安稲荷神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>三宿稲荷・金刀比羅神社・末廣稲荷神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>祖霊社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">09</span>
+              <h3>大国主尊像・少彦名尊像</h3>
             </li>
           </ol>
         </section>
@@ -116,6 +204,8 @@
           <p>出典</p>
           <ul>
             <li><a href="https://www.kandamyoujin.or.jp/profile/">神田明神とは</a></li>
+            <li><a href="https://www.kandamyoujin.or.jp/keidai/">神田明神の境内図</a></li>
+            <li><a href="https://www.kandamyoujin.or.jp/faq/">神田明神の参拝作法</a></li>
           </ul>
         </footer>
       </div>

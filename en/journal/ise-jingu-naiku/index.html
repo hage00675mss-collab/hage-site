@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -50,22 +51,55 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Amaterasu Omikami</h3>
-              <p>The sun deity who rules the realm of the gods. She is enshrined at Kotai Jingu, the Inner Shrine, as the ancestral deity of the imperial family.</p>
+              <div>
+                <h3>Amaterasu Omikami<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Amaterasu Omikami">Details</button></h3>
+              </div>
+              <p>The sun deity who rules the heavenly realm of Takamagahara and is revered as the ancestor of the imperial family.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Amaterasu Omikami</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The sun deity who rules the heavenly realm of Takamagahara and is revered as the ancestor of the imperial family.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Associated with sunlight and rice cultivation, she is honored at Ise with prayers of gratitude for daily blessings.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>In the myth of the heavenly rock cave, the world goes dark when she retreats inside, and light returns when the other deities draw her out.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>Tradition says Princess Yamatohime traveled through many provinces seeking a place to enshrine Amaterasu Omikami and built a shrine on the banks of the Isuzu River.</p>
+            <div class="journal-history-detail">
+              <p>Tradition says Princess Yamatohime traveled through many provinces seeking a place to enshrine Amaterasu Omikami and built a shrine on the banks of the Isuzu River.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>Ise Jingu traditionally dates the enshrinement to the 26th year of Emperor Suinin, 4 BCE.</dd>
+                  <dt>Origins</dt>
+                  <dd>Tradition says Princess Yamatohime searched for a permanent place to enshrine Amaterasu and chose the banks of the Isuzu River in response to an oracle.</dd>
+                  <dt>Key events</dt>
+                  <dd>The first Shikinen Sengu took place in 690. The rites renew the buildings and sacred treasures before transferring the deity to the new sanctuary.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Princess Yamatohime travels across the provinces</li>
               <li>Established beside the Isuzu River</li>
@@ -74,39 +108,92 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/ise-jingu-naiku/img-1232.webp" width="1200" height="1600" alt="Uji Bridge over the Isuzu River at the Inner Shrine" loading="lazy" decoding="async">
             <div>
-              <span class="journal-guide-tag">Shikinen Sengu</span>
-              <h3>Keeping traditions alive through rebuilding</h3>
-              <p>Every 20 years, Ise Jingu rebuilds structures including its shrine buildings and Uji Bridge. The deities are transferred to the new buildings, and traditional construction and craft skills pass to the next generation.</p>
+              <span class="journal-guide-tag">Uji Bridge and Shikinen Sengu</span>
+              <h3>The torii at both ends of Uji Bridge</h3>
+              <p>Look at the torii at either end of the bridge. Their timbers once supported the roof ridges of the Inner and Outer Shrine sanctuaries, a visible trace of Shikinen Sengu.</p>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">A suggested route through the grounds</p>
+          <p class="journal-guide-tag">Ise Jingu’s official 90-minute Inner Shrine course</p>
+          <p class="journal-route-intro">When visiting both shrines, custom is to start at the Outer Shrine. At the Inner Shrine, keep right and worship at the main sanctuary with two bows, two claps and one bow. Some stops are ceremonial buildings viewed from outside.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
               <h3>Uji Bridge</h3>
-              <p>Cross the Isuzu River into the sacred grounds.</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>Purification pavilion and Isuzu River purification area</h3>
-              <p>Along the shrine approach you will find a purification pavilion and a place to rinse your hands at the river.</p>
+              <h3>Sacred garden</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>Main sanctuary</h3>
-              <p>Continue to the main sanctuary dedicated to Amaterasu Omikami.</p>
+              <h3>Purification pavilion and Isuzu River purification area</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">04</span>
-              <h3>Aramatsuri-no-miya</h3>
-              <p>If you have time, visit the auxiliary shrine dedicated to the vigorous aspect of Amaterasu Omikami.</p>
+              <h3>Takimatsuri-no-kami</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Imibiyaden and purification ground</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Onie Chosha</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>Main sanctuary, Kotaijingu</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>Mishine-no-mikura</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">09</span>
+              <h3>Geheiden</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">10</span>
+              <h3>Aramatsuri-no-miya auxiliary shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">11</span>
+              <h3>Misakadono and Yuki-no-mikura</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">12</span>
+              <h3>Gojoden</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">13</span>
+              <h3>Miyano-meguri-no-kami</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">14</span>
+              <h3>Kazanomi-no-miya auxiliary shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">15</span>
+              <h3>Inner Shrine Kaguraden</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">16</span>
+              <h3>Sacred stable</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">17</span>
+              <h3>Sanshuden rest hall</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">18</span>
+              <h3>Oyamatsumi Jinja and Koyasu Jinja</h3>
             </li>
           </ol>
         </section>
@@ -121,6 +208,9 @@
             <li><a href="https://www.isejingu.or.jp/visit/map/">Inner Shrine map</a></li>
             <li><a href="https://www.isejingu.or.jp/">Shikinen Sengu</a></li>
             <li><a href="https://www.isejingu.or.jp/qa/index.html">Visiting FAQ</a></li>
+            <li><a href="https://www.isejingu.or.jp/visit/course/naiku.html">Inner Shrine course</a></li>
+            <li><a href="https://www.isejingu.or.jp/about/mythology/index.html">Myths of Ise Jingu</a></li>
+            <li><a href="https://www.isejingu.or.jp/about/history/">History of Ise Jingu</a></li>
           </ul>
         </footer>
       </div>

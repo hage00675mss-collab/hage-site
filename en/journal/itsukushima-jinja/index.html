@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -54,22 +55,95 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Ichikishimahime, Tagorihime, and Tagitsuhime</h3>
-              <p>The three goddesses of the main shrine have long been worshipped as guardians of the sea and seafarers.</p>
+              <div>
+                <h3>Ichikishimahime-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Ichikishimahime-no-Mikoto">Details</button></h3>
+              </div>
+              <p>One of the three Munakata goddesses.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Ichikishimahime-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>One of the three Munakata goddesses.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>With her sisters she protects travelers at sea. She has also been associated with Benzaiten.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>She was born during the oath ritual of Amaterasu and Susanoo and is enshrined at Hetsu-miya in Munakata.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Tagorihime-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="Details about Tagorihime-no-Mikoto">Details</button></h3>
+              </div>
+              <p>Also called Takiribime, she is one of the three Munakata goddesses.</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">Tagorihime-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>Also called Takiribime, she is one of the three Munakata goddesses.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>With her sisters she is revered as a guardian of passage by sea.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>Born during the oath ritual of Amaterasu and Susanoo, she is enshrined at Okitsu-miya on Okinoshima.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Tagitsuhime-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="Details about Tagitsuhime-no-Mikoto">Details</button></h3>
+              </div>
+              <p>Also called Tagitsubime, she is one of the three Munakata goddesses.</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">Tagitsuhime-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>Also called Tagitsubime, she is one of the three Munakata goddesses.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>With her sisters she is honored in prayers for safe voyages.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>Born during the oath ritual of Amaterasu and Susanoo, she is enshrined at Nakatsu-miya on Oshima.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>Tradition dates the shrine to 593. Taira no Kiyomori helped develop the shrine buildings in the late Heian period, and their design extending over the sea survives today.</p>
+            <div class="journal-history-detail">
+              <p>Tradition dates the shrine to 593. Taira no Kiyomori helped develop the shrine buildings in the late Heian period, and their design extending over the sea survives today.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>Shrine tradition dates the enshrinement to 593, the year Empress Suiko took the throne.</dd>
+                  <dt>Origins</dt>
+                  <dd>Tradition says Saeki no Kuramoto followed a sacred crow and chose this tidal site to enshrine the three goddesses.</dd>
+                  <dt>Key events</dt>
+                  <dd>In 1168 Taira no Kiyomori remodeled the shrine in the shinden-zukuri style. Retired Emperor Go-Shirakawa visited in 1174. The shrine became a World Heritage Site in 1996.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Traditionally founded in 593</li>
               <li>Taira no Kiyomori develops the shrine in the late Heian period</li>
@@ -78,7 +152,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/itsukushima-jinja/img-9971.webp" width="1600" height="1200" alt="Great Torii at Itsukushima Shrine at low tide" loading="lazy" decoding="async">
             <div>
@@ -90,27 +164,100 @@
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">The shrine's recommended route through the buildings (main stops)</p>
+          <p class="journal-guide-tag">Itsukushima Jinja’s official route through the shrine</p>
+          <p class="journal-route-intro">Enter at the admission desk and pass Marodo Shrine on the way to the main shrine. From the open platform, continue past the western buildings and view the Great Torii from the West Pine Grove after exiting. Access on foot to the torii depends on the tide.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>Entrance and admission desk</h3>
-              <p>Enter the corridor through the admission desk.</p>
+              <h3>Entrance</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>Marodo Shrine and east corridor</h3>
-              <p>Go past Marodo Shrine and continue to the main shrine.</p>
+              <h3>Admission desk</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>Main shrine and open platform</h3>
-              <p>Pay your respects at the main shrine, then continue to the open platform facing the sea.</p>
+              <h3>Marodo Shrine</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">04</span>
-              <h3>West corridor and exit</h3>
-              <p>Head for the exit past the arched bridge and Noh stage.</p>
+              <h3>View from Asazaya</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Asazaya</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>East Corridor</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>Masugata</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>Main shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">09</span>
+              <h3>Raised stage</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">10</span>
+              <h3>Open platform (viewpoint 1)</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">11</span>
+              <h3>Open platform (viewpoint 2)</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">12</span>
+              <h3>Open platform (viewpoint 3)</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">13</span>
+              <h3>Open platform (viewpoint 4)</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">14</span>
+              <h3>Daikoku Shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">15</span>
+              <h3>Long Bridge</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">16</span>
+              <h3>Tenjin Shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">17</span>
+              <h3>West Corridor</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">18</span>
+              <h3>Arched bridge</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">19</span>
+              <h3>Noh stage</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">20</span>
+              <h3>Exit approach</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">21</span>
+              <h3>Exit</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">22</span>
+              <h3>View from the West Pine Grove</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">23</span>
+              <h3>Great Torii</h3>
             </li>
           </ol>
         </section>
@@ -123,6 +270,8 @@
           <ul>
             <li><a href="https://www.itsukushimajinja.jp/jp-sp/admission.html">Itsukushima Shrine | Shrine history</a></li>
             <li><a href="https://www.itsukushimajinja.jp/jp/route.html?mapid=150">Route through the shrine buildings</a></li>
+            <li><a href="https://www.itsukushimajinja.jp/jp-sp/history.html">History of Itsukushima Jinja</a></li>
+            <li><a href="https://www.city.munakata.lg.jp/kanko/kiji0032491/index.html">The three Munakata goddesses</a></li>
           </ul>
         </footer>
       </div>

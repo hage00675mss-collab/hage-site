@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -45,22 +46,55 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>豊受大御神<small>とようけのおおみかみ</small></h3>
-              <p>天照大御神の食事をつかさどる御饌都神。衣食住や産業の守り神としても親しまれています。</p>
+              <div>
+                <h3>豊受大御神<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="豊受大御神の詳細">詳細</button><small>とようけのおおみかみ</small></h3>
+              </div>
+              <p>天照大御神の食事を受け持つ御饌都神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">豊受大御神</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>天照大御神の食事を受け持つ御饌都神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>穀物や食を司り、衣食住や産業の守護神としても信仰されています。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>『止由気宮儀式帳』では、天照大御神が雄略天皇の夢に現れ、自分の食事を司る神として豊受大御神を求めたと伝えます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>内宮が鎮座してから約500年後、天照大御神の御饌都神として豊受大御神を丹波から迎えたと伝わります。外宮の正式名称は豊受大神宮です。</p>
+            <div class="journal-history-detail">
+              <p>内宮が鎮座してから約500年後、天照大御神の御饌都神として豊受大御神を丹波から迎えたと伝わります。外宮の正式名称は豊受大神宮です。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>神宮は雄略天皇22年（478年）に鎮座したと伝えています。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>天照大御神の食事を司る神を祀るため、丹波から豊受大御神を迎え、高倉山の麓に祀ったと伝わります。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>御饌殿では朝夕に神々へ食事を供える祭りが続き、外宮でも内宮とともに式年遷宮が行われます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>丹波から豊受大御神を迎える</li>
               <li>高倉山の麓に鎮座</li>
@@ -69,34 +103,92 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/ise-jingu-geku/img-1205.webp" width="1200" height="1600" alt="外宮の森に囲まれた参道" loading="lazy" decoding="async">
             <div>
-              <span class="journal-guide-tag">神さまの食事</span>
-              <h3>朝と夕に続く、神々へのお供え</h3>
-              <p>日別朝夕大御饌祭では、御饌殿で天照大御神をはじめとする神々に食事を供えます。この祭りは外宮の役割を今に伝えています。</p>
+              <span class="journal-guide-tag">御敷地</span>
+              <h3>御敷地から見る正宮</h3>
+              <p>正宮の隣にある御敷地は、前回まで社殿が立ち、次の式年遷宮で再び社殿が建つ場所。今の正宮と並べて見ると、二つの敷地を交互に使う仕組みがわかります。</p>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">境内を巡る一例</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">伊勢神宮公式の外宮60分コース</p>
+          <p class="journal-route-intro">表参道から入り、参道の左側を通ります。正宮では二拝二拍手一拝。せんぐう館の入館やご祈祷には別に時間を見ておくと回りやすくなります。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
               <h3>表参道火除橋</h3>
-              <p>表参道から神域に入ります。</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>正宮</h3>
-              <p>豊受大御神を祀る正宮へ。</p>
+              <h3>清盛楠</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>多賀宮</h3>
-              <p>足を延ばすなら、石段の先にある外宮第一の別宮へ。</p>
+              <h3>手水舎</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>せんぐう館</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>まがたま池</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>正宮 豊受大神宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>御敷地</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>三ツ石</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">09</span>
+              <h3>別宮 多賀宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">10</span>
+              <h3>別宮 土宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">11</span>
+              <h3>下御井神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">12</span>
+              <h3>別宮 風宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">13</span>
+              <h3>四至神</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">14</span>
+              <h3>五丈殿・九丈殿</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">15</span>
+              <h3>外宮神楽殿</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">16</span>
+              <h3>北御門</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">17</span>
+              <h3>御厩</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">18</span>
+              <h3>度会国御神社・大津神社</h3>
             </li>
           </ol>
         </section>
@@ -110,6 +202,8 @@
             <li><a href="https://www.isejingu.or.jp/about/geku/shogu.html">伊勢神宮｜外宮の正宮</a></li>
             <li><a href="https://www.isejingu.or.jp/visit/map/geku.html">外宮の域内マップ</a></li>
             <li><a href="https://www.isejingu.or.jp/qa/index.html">参拝のよくある質問</a></li>
+            <li><a href="https://www.isejingu.or.jp/visit/course/geku.html">外宮60分コース</a></li>
+            <li><a href="https://www.isejingu.or.jp/about/history/">神宮の歴史</a></li>
           </ul>
         </footer>
       </div>

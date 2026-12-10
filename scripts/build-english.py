@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DICTIONARY = Path(__file__).with_name("english-copy.tsv")
 JAPANESE = re.compile(r"[\u3041-\u30ff\u3400-\u9fff]")
 ROUTE = re.compile(r'href="(/(?:journal(?:/[a-z0-9-]+)?/?|dj-history/?|(?=[#"])))(?=[#"])')
+HOME_JOURNAL = re.compile(r'(?<=<!-- Latest journal entries -->\n)[\s\S]*?(?=        <!-- End latest journal entries -->)')
+JOURNAL_ROW = re.compile(r'        <a class="journal-row"[\s\S]*?        </a>')
 SWITCH = re.compile(r'^ *<a class="language-switch".*?</a>\n', re.M)
 
 
@@ -33,6 +35,9 @@ def generate(root, check):
                    if not any(part.startswith(".") for part in path.relative_to(root).parts)
                    and path.relative_to(root).parts[0] != "en")
     routes = {"/" + path.relative_to(root).as_posix().removesuffix("index.html") for path in pages}
+    journal_rows = JOURNAL_ROW.findall((root / "journal/index.html").read_text())
+    journal_rows.sort(key=lambda row: re.search(r'<time datetime="([\d-]+)">', row)[1], reverse=True)
+    latest_journal = "\n".join(f'        <li>\n{row}\n        </li>' for row in journal_rows[:3]) + "\n"
     expected = {}
     missing = False
 
@@ -46,8 +51,12 @@ def generate(root, check):
         relative = path.relative_to(root)
         route = "/" + relative.as_posix().removesuffix("index.html")
         source = SWITCH.sub("", path.read_text())
+        if relative == Path("index.html"):
+            source, updated = HOME_JOURNAL.subn(lambda _: latest_journal, source)
+            if updated != 1:
+                raise ValueError("Missing or duplicate latest journal entry markers")
         translated = re.sub(r"<!--.*?-->|/\*.*?\*/|^\s*//[^\n]*", "", source, flags=re.S | re.M)
-        translated = re.sub(r"(<h3>[^<]+)<small>[^<]+</small>(</h3>)", r"\1\2", translated)
+        translated = re.sub(r"(<h3>[^\n]+)<small>[^<]+</small>(</h3>)", r"\1\2", translated)
         translated = translate(translated).replace('lang="ja"', 'lang="en"', 1)
         translated = ROUTE.sub(relink, translated)
         translated = translated.replace('href="../"', 'href="/en/"')
