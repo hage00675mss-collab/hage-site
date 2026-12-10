@@ -9,6 +9,7 @@ JAPANESE = re.compile(r"[\u3041-\u30ff\u3400-\u9fff]")
 ROUTE = re.compile(r'href="(/(?:journal(?:/[a-z0-9-]+)?/?|dj-history/?|(?=[#"])))(?=[#"])')
 HOME_JOURNAL = re.compile(r'(?<=<!-- Latest journal entries -->\n)[\s\S]*?(?=        <!-- End latest journal entries -->)')
 JOURNAL_ROW = re.compile(r'        <a class="journal-row"[\s\S]*?        </a>')
+VISIT_DATE = re.compile(r'<time datetime="(\d{4}-\d{2}-\d{2})">')
 SWITCH = re.compile(r'^ *<a class="language-switch".*?</a>\n', re.M)
 
 
@@ -36,8 +37,15 @@ def generate(root, check):
                    and path.relative_to(root).parts[0] != "en")
     routes = {"/" + path.relative_to(root).as_posix().removesuffix("index.html") for path in pages}
     journal_rows = JOURNAL_ROW.findall((root / "journal/index.html").read_text())
-    journal_rows.sort(key=lambda row: re.search(r'<time datetime="([\d-]+)">', row)[1], reverse=True)
-    latest_journal = "\n".join(f'        <li>\n{row}\n        </li>' for row in journal_rows[:3]) + "\n"
+    dated_rows = []
+    for row in journal_rows:
+        if 'data-visit-status="planned"' in row.partition(">")[0]:
+            continue
+        date = VISIT_DATE.search(row)
+        if date:
+            dated_rows.append((date[1], row))
+    dated_rows.sort(key=lambda entry: entry[0], reverse=True)
+    latest_journal = "\n".join(f'        <li>\n{row}\n        </li>' for _, row in dated_rows[:3]) + "\n"
     expected = {}
     missing = False
 

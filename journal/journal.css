@@ -722,7 +722,35 @@ header:has(> .language-switch) > .journal-mobile-link {
   border-radius: 8px;
   background: var(--guide-panel);
   color: var(--guide-muted);
-  overflow: auto;
+  overflow: hidden;
+}
+
+.journal-detail-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.journal-detail-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--guide-rule);
+}
+
+.journal-guide .journal-detail-header h2 {
+  margin: 4px 0 0;
+}
+
+.journal-detail-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 3px;
+}
+
+.journal-detail-body:focus-visible {
+  outline-offset: -2px;
 }
 
 .journal-detail-dialog::backdrop {
@@ -730,9 +758,8 @@ header:has(> .language-switch) > .journal-mobile-link {
 }
 
 .journal-detail-dialog form {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 20px;
+  flex: none;
+  margin: 0;
 }
 
 .journal-detail-dialog form button {
@@ -742,6 +769,8 @@ header:has(> .language-switch) > .journal-mobile-link {
 }
 
 .journal-detail-dialog dl { margin: 0; }
+
+.journal-detail-dialog dd p + p { margin-top: 10px; }
 
 .journal-detail-dialog dt {
   margin-top: 14px;
