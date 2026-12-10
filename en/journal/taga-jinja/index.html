@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -43,22 +44,115 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Izanagi and Izanami</h3>
-              <p>The divine couple is said to have brought forth the Japanese islands and many deities. They are worshipped for longevity and matchmaking.</p>
+              <div>
+                <h3>Izanagi-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Izanagi-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A creator deity who, with Izanami, is said to have brought forth the land and other gods.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Izanagi-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A creator deity who, with Izanami, is said to have brought forth the land and other gods.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Together with Izanami, he is honored in prayers for longevity, matchmaking and protection from misfortune.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>In the Kojiki, his purification after returning from the land of the dead brings forth Amaterasu and other deities.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Izanami-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="Details about Izanami-no-Mikoto">Details</button></h3>
+              </div>
+              <p>The goddess who brought forth the land and the gods with Izanagi.</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">Izanami-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The goddess who brought forth the land and the gods with Izanagi.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Revered with Izanagi as a parent of life, she receives prayers for safe childbirth, matchmaking and longevity.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>In the Kojiki, she dies after giving birth to the fire deity and goes to the land of the dead.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Okuninushi-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="Details about Okuninushi-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A deity enshrined in the main sanctuary and known for building the land of Izumo.</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">Okuninushi-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A deity enshrined in the main sanctuary and known for building the land of Izumo.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Associated with developing the land and bringing people together.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>The Kojiki records that he worked with Sukunahikona to build the land.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Ukanomitama-no-Kami<button class="journal-detail-button" type="button" data-journal-dialog="deity-4-details" aria-haspopup="dialog" aria-controls="deity-4-details" aria-label="Details about Ukanomitama-no-Kami">Details</button></h3>
+              </div>
+              <p>A deity enshrined in the main sanctuary and also worshipped as Inari at Tenmei Inari Jinja on the grounds.</p>
+              <dialog class="journal-detail-dialog" id="deity-4-details" aria-labelledby="deity-4-details-title">
+                <h2 id="deity-4-details-title">Ukanomitama-no-Kami</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A deity enshrined in the main sanctuary and also worshipped as Inari at Tenmei Inari Jinja on the grounds.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Associated with grain and food, and honored in Inari worship with prayers for business prosperity.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>In one version of the Nihon Shoki, the deity was born when Izanagi and Izanami grew hungry.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>Tradition dates the shrine to the arrival of its deity in 1824. Shrine buildings were completed here in 1890, destroyed in the air raid on Wakayama, and rebuilt after the war.</p>
+            <div class="journal-history-detail">
+              <p>Tradition dates the shrine to the arrival of its deity in 1824. Shrine buildings were completed here in 1890, destroyed in the air raid on Wakayama, and rebuilt after the war.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>The shrine traces its beginnings to an invitation to the deities in 1824. Its establishment was approved in 1877, and buildings were completed on the current site in 1890.</dd>
+                  <dt>Origins</dt>
+                  <dd>As Taga worship spread in Kishu, the deities were invited from Taga Taisha in Omi and enshrined here.</dd>
+                  <dt>Key events</dt>
+                  <dd>The 1945 air raid on Wakayama destroyed the shrine buildings but spared the torii. Members’ registers were saved by burying them, and the sanctuary was rebuilt in 1954.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>The deity of Taga was brought here in 1824</li>
               <li>Shrine buildings erected at the present site in 1890</li>
@@ -67,7 +161,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/taga-jinja/img-9752.webp" width="1600" height="1200" alt="Approach to Taga Shrine in Wakayama" loading="lazy" decoding="async">
             <div>
@@ -79,22 +173,40 @@
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">A suggested route through the grounds</p>
+          <p class="journal-guide-tag">A precinct route based on the shrine’s official guide</p>
+          <p class="journal-route-intro">Enter through the torii, purify your hands and mouth, and worship at the main sanctuary. Then visit the three subsidiary shrines and two sacred stone sites on the precinct map.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
               <h3>Torii gate</h3>
-              <p>Enter through the torii gate that survived the war.</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>Main sanctuary</h3>
-              <p>Pay your respects at the shrine dedicated to Izanagi and Izanami.</p>
+              <h3>Purification pavilion</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>Shrines on the grounds</h3>
-              <p>If you have time, continue to Suitengu Shrine or Tenmei Inari Shrine.</p>
+              <h3>Main sanctuary</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>Konpira Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Suitengu Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Tenmei Inari Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>Dosojin stones</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>Sacred stone deity</h3>
             </li>
           </ol>
         </section>

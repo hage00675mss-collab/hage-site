@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -50,22 +51,55 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>天照大御神<small>あまてらすおおみかみ</small></h3>
-              <p>神々の世界を治める日の神。皇室の祖神として、皇大神宮（内宮）に祀られています。</p>
+              <div>
+                <h3>天照大御神<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="天照大御神の詳細">詳細</button><small>あまてらすおおみかみ</small></h3>
+              </div>
+              <p>高天原を治める日の神で、皇室の祖神とされます。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">天照大御神</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>高天原を治める日の神で、皇室の祖神とされます。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>太陽の光や稲作にゆかりがあり、神宮では日々の恵みへの感謝を捧げます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天岩戸にこもると世界が暗くなり、神々の働きかけで姿を現すと再び光が戻ったと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>倭姫命が天照大御神を祀る場所を求めて諸国を巡り、五十鈴川のほとりに宮を建てたと伝わります。</p>
+            <div class="journal-history-detail">
+              <p>倭姫命が天照大御神を祀る場所を求めて諸国を巡り、五十鈴川のほとりに宮を建てたと伝わります。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>神宮は垂仁天皇26年（紀元前4年）に鎮座したと伝えています。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>倭姫命が天照大御神を永く祀る場所を探し、神託に従って五十鈴川のほとりを選んだとされます。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>最初の式年遷宮は690年。社殿や御装束神宝を新しくし、神を新宮へ遷す祭儀が受け継がれています。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>倭姫命が各地を巡る</li>
               <li>五十鈴川のほとりに鎮座</li>
@@ -74,39 +108,92 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/ise-jingu-naiku/img-1232.webp" width="1200" height="1600" alt="五十鈴川に架かる内宮の宇治橋" loading="lazy" decoding="async">
             <div>
-              <span class="journal-guide-tag">式年遷宮</span>
-              <h3>造り替えながら、受け継ぐ</h3>
-              <p>伊勢神宮では20年に一度、社殿や宇治橋などを造り替えます。神様に新しい社殿へお遷りいただくとともに、建築や工芸の技も次の世代へつないでいます。</p>
+              <span class="journal-guide-tag">宇治橋と式年遷宮</span>
+              <h3>宇治橋の両端に立つ大鳥居</h3>
+              <p>橋を渡る前に、両端の大鳥居に注目。かつて内宮・外宮の正殿の棟持柱だった木材が再利用され、式年遷宮の痕跡を参道の入口で見られます。</p>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">境内を巡る一例</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">伊勢神宮公式の内宮90分コース</p>
+          <p class="journal-route-intro">両宮を訪れるなら外宮からお参りするのがならわしです。内宮は参道の右側を通り、正宮では二拝二拍手一拝。途中には外から見る祭祀施設も含みます。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
               <h3>宇治橋</h3>
-              <p>五十鈴川を渡って神域へ入ります。</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>手水舎・五十鈴川御手洗場</h3>
-              <p>参道を進むと、手水舎と川辺の御手洗場があります。</p>
+              <h3>神苑</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>正宮</h3>
-              <p>天照大御神を祀る正宮へ。</p>
+              <h3>手水舎・五十鈴川御手洗場</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">04</span>
-              <h3>荒祭宮</h3>
-              <p>足を延ばすなら、天照大御神の荒御魂を祀る別宮へ。</p>
+              <h3>瀧祭神</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>忌火屋殿・祓所</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>御贄調舎</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>正宮 皇大神宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>御稲御倉</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">09</span>
+              <h3>外幣殿</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">10</span>
+              <h3>別宮 荒祭宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">11</span>
+              <h3>御酒殿・由貴御倉</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">12</span>
+              <h3>五丈殿</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">13</span>
+              <h3>四至神</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">14</span>
+              <h3>別宮 風日祈宮</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">15</span>
+              <h3>内宮神楽殿</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">16</span>
+              <h3>御厩</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">17</span>
+              <h3>参集殿</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">18</span>
+              <h3>大山祇神社・子安神社</h3>
             </li>
           </ol>
         </section>
@@ -121,6 +208,9 @@
             <li><a href="https://www.isejingu.or.jp/visit/map/">内宮の域内マップ</a></li>
             <li><a href="https://www.isejingu.or.jp/">式年遷宮</a></li>
             <li><a href="https://www.isejingu.or.jp/qa/index.html">参拝のよくある質問</a></li>
+            <li><a href="https://www.isejingu.or.jp/visit/course/naiku.html">内宮90分コース</a></li>
+            <li><a href="https://www.isejingu.or.jp/about/mythology/index.html">神宮の神話</a></li>
+            <li><a href="https://www.isejingu.or.jp/about/history/">神宮の歴史</a></li>
           </ul>
         </footer>
       </div>

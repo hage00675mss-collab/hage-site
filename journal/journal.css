@@ -682,3 +682,82 @@ header:has(> .language-switch) > .journal-mobile-link {
   align-items: center;
   justify-content: space-between;
 }
+
+.journal-home-entries {
+  border-top: 0;
+}
+
+.journal-detail-button {
+  display: inline-block;
+  min-height: 34px;
+  margin-inline-start: .5rem;
+  padding: 0 .65em;
+  border: 1px solid var(--guide-rule);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--guide-accent);
+  cursor: pointer;
+  line-height: 1.2;
+  font-family: inherit;
+  font-size: max(11px, .5em);
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.journal-detail-button:hover {
+  background: #332543;
+}
+
+.journal-history-detail .journal-detail-button {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.journal-detail-dialog {
+  box-sizing: border-box;
+  width: min(36rem, calc(100% - 2rem));
+  max-height: 85dvh;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid var(--guide-rule);
+  border-radius: 8px;
+  background: var(--guide-panel);
+  color: var(--guide-muted);
+  overflow: auto;
+}
+
+.journal-detail-dialog::backdrop {
+  background: rgb(12 8 18 / 78%);
+}
+
+.journal-detail-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.journal-detail-dialog form button {
+  margin: 0;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.journal-detail-dialog dl { margin: 0; }
+
+.journal-detail-dialog dt {
+  margin-top: 14px;
+  color: var(--guide-accent);
+  font-weight: 700;
+}
+
+.journal-detail-dialog dd {
+  margin: 3px 0 0;
+  line-height: 1.65;
+}
+
+.journal-guide .journal-route-intro {
+  margin-bottom: 16px;
+}
+
+@media (pointer: coarse) {
+  .journal-detail-button { min-height: 44px; }
+}

@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -54,22 +55,95 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>市杵島姫命・田心姫命・湍津姫命<small>いちきしまひめのみこと・たごりひめのみこと・たぎつひめのみこと</small></h3>
-              <p>御本社に祀られる三女神。海や航海の守り神として信仰されてきました。</p>
+              <div>
+                <h3>市杵島姫命<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="市杵島姫命の詳細">詳細</button><small>いちきしまひめのみこと</small></h3>
+              </div>
+              <p>宗像三女神の一柱です。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">市杵島姫命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>宗像三女神の一柱です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>三女神として海上安全を守ります。弁才天と重ねて信仰されることもあります。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天照大御神と素盞鳴尊の誓約で生まれたとされ、宗像大社では辺津宮に祀られます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>田心姫命<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="田心姫命の詳細">詳細</button><small>たごりひめのみこと</small></h3>
+              </div>
+              <p>別名を多紀理毘売命といい、宗像三女神に数えられます。</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">田心姫命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>別名を多紀理毘売命といい、宗像三女神に数えられます。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>三女神として海上の往来を守護する神とされています。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天照大御神と素盞鳴尊の誓約で生まれた女神。宗像大社では沖ノ島の沖津宮に祀られます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>湍津姫命<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="湍津姫命の詳細">詳細</button><small>たぎつひめのみこと</small></h3>
+              </div>
+              <p>別名を田寸津比売命といい、宗像三女神に数えられます。</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">湍津姫命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>別名を田寸津比売命といい、宗像三女神に数えられます。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>三女神として航海の安全を願う信仰を集めます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>天照大御神と素盞鳴尊の誓約で生まれた女神。宗像大社では大島の中津宮に祀られます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>593年に鎮座したと伝わります。平安時代末期には平清盛の支援で社殿が整えられ、海に張り出す建築が現在に受け継がれています。</p>
+            <div class="journal-history-detail">
+              <p>593年に鎮座したと伝わります。平安時代末期には平清盛の支援で社殿が整えられ、海に張り出す建築が現在に受け継がれています。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>社伝では推古天皇が即位した593年に鎮座したとされます。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>伝承では、佐伯鞍職が神の使いのカラスに導かれ、三女神を祀る場所として潮が差し引きする現在地を選びました。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>1168年に平清盛が寝殿造を取り入れた社殿を整え、1174年には後白河法皇が参詣。1996年に世界文化遺産に登録されました。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>593年に鎮座と伝わる</li>
               <li>平安時代の末に平清盛が社殿を整える</li>
@@ -78,7 +152,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/itsukushima-jinja/img-9971.webp" width="1600" height="1200" alt="潮が引いた嚴島神社の大鳥居" loading="lazy" decoding="async">
             <div>
@@ -89,28 +163,101 @@
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">神社公式の社殿参拝順路（主な地点）</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">嚴島神社公式の社殿参拝順路</p>
+          <p class="journal-route-intro">受付から回廊に入り、客神社を経て御本社へ。平舞台から西側の社殿を巡り、出口の先では西松原から大鳥居を眺められます。大鳥居まで歩けるかは潮位によります。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>入口・昇殿受付</h3>
-              <p>受付を通って回廊に入ります。</p>
+              <h3>入口</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>客神社・東廻廊</h3>
-              <p>客神社の前を通り、御本社へ進みます。</p>
+              <h3>昇殿受付</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>御本社・平舞台</h3>
-              <p>御本社を参拝し、海に面した平舞台へ。</p>
+              <h3>客神社</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">04</span>
-              <h3>西廻廊・出口</h3>
-              <p>反橋や能舞台の近くを通って出口に向かいます。</p>
+              <h3>朝座屋からの眺め</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>朝座屋</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>東廻廊</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>枡形</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>御本社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">09</span>
+              <h3>高舞台</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">10</span>
+              <h3>平舞台（視点1）</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">11</span>
+              <h3>平舞台（視点2）</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">12</span>
+              <h3>平舞台（視点3）</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">13</span>
+              <h3>平舞台（視点4）</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">14</span>
+              <h3>大国神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">15</span>
+              <h3>長橋</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">16</span>
+              <h3>天神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">17</span>
+              <h3>西廻廊</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">18</span>
+              <h3>反橋</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">19</span>
+              <h3>能舞台</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">20</span>
+              <h3>出口付近</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">21</span>
+              <h3>出口</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">22</span>
+              <h3>西松原からの眺め</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">23</span>
+              <h3>大鳥居</h3>
             </li>
           </ol>
         </section>
@@ -123,6 +270,8 @@
           <ul>
             <li><a href="https://www.itsukushimajinja.jp/jp-sp/admission.html">嚴島神社｜御由緒</a></li>
             <li><a href="https://www.itsukushimajinja.jp/jp/route.html?mapid=150">社殿参拝順路</a></li>
+            <li><a href="https://www.itsukushimajinja.jp/jp-sp/history.html">嚴島神社の御由緒</a></li>
+            <li><a href="https://www.city.munakata.lg.jp/kanko/kiji0032491/index.html">宗像三女神</a></li>
           </ul>
         </footer>
       </div>

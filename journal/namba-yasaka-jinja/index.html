@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -43,26 +44,95 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>素盞嗚尊<small>すさのをのみこと</small></h3>
-              <p>八岐大蛇を退治した神として伝わり、その故事が綱引神事と結び付いています。</p>
+              <div>
+                <h3>素盞嗚尊<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="素盞嗚尊の詳細">詳細</button><small>すさのをのみこと</small></h3>
+              </div>
+              <p>天照大御神の弟神で、出雲の八岐大蛇退治で知られます。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">素盞嗚尊</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>天照大御神の弟神で、出雲の八岐大蛇退治で知られます。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>災いを退け、疫病や厄から守る神として信仰されます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>八岐大蛇を酒で酔わせて退治し、尾から草薙剣を見つけたと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>奇稲田姫命・八柱御子命<small>くしいなだひめのみこと・やはしらみこのみこと</small></h3>
-              <p>奇稲田姫命は素盞嗚尊の后。八柱御子命とともに祀られています。</p>
+              <div>
+                <h3>奇稲田姫命<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="奇稲田姫命の詳細">詳細</button><small>くしいなだひめのみこと</small></h3>
+              </div>
+              <p>出雲神話に登場する素盞嗚尊の后です。</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">奇稲田姫命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>出雲神話に登場する素盞嗚尊の后です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>素盞嗚尊との夫婦の伝承から、良縁や夫婦円満を願う信仰があります。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>八岐大蛇に差し出されるところを素盞嗚尊に救われました。『古事記』では退治の間、櫛に姿を変えたと語られます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>八柱御子命<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="八柱御子命の詳細">詳細</button><small>やはしらみこのみこと</small></h3>
+              </div>
+              <p>八柱の御子神をまとめた呼び名です。</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">八柱御子命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>八柱の御子神をまとめた呼び名です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>この神社では素盞嗚尊・奇稲田姫命とともに祀られ、家族の安泰を願う信仰につながっています。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>祇園信仰では八王子と呼ばれる御子神の伝承があり、八柱の神を一組として敬います。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>創建年は分かっていません。社伝では「難波下の宮」と呼ばれ、難波一帯を守る産土神として信仰されてきました。</p>
+            <div class="journal-history-detail">
+              <p>創建年は分かっていません。社伝では「難波下の宮」と呼ばれ、難波一帯を守る産土神として信仰されてきました。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>創建年は不詳です。社伝では11世紀後半には祇園牛頭天王を祀る古社として知られていました。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>難波一帯の産土神を祀る社として、「難波下の宮」の名で親しまれてきました。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>明治の神仏分離を経て、1974年に現在の本殿と獅子殿が完成。綱引神事は2001年に大阪市の無形民俗文化財に指定されました。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>「難波下の宮」として信仰される</li>
               <li>明治期に神仏分離</li>
@@ -71,7 +141,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/namba-yasaka-jinja/img-9910.webp" width="1600" height="1200" alt="難波八阪神社の獅子殿と境内" loading="lazy" decoding="async">
             <div>
@@ -82,23 +152,41 @@
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">境内を巡る一例</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">公式案内をもとにした境内の巡り方</p>
+          <p class="journal-route-intro">手水の後、拝殿でお参りし、獅子殿と公式案内に載る摂末社五社を巡ります。摂末社の並びは掲載順です。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>鳥居</h3>
-              <p>境内に入ります。</p>
+              <h3>鳥居・手水舎</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
               <h3>拝殿</h3>
-              <p>まずお参りをします。</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
               <h3>獅子殿</h3>
-              <p>大きな口が舞台になっている獅子を見上げます。</p>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>篠山神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>稲荷神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>三宝荒神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>市杵島姫神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>皇大神社</h3>
             </li>
           </ol>
         </section>
@@ -112,6 +200,7 @@
             <li><a href="https://nambayasaka.jp/">難波八阪神社｜由緒</a></li>
             <li><a href="https://nambayasaka.jp/?page_id=6">御祭神</a></li>
             <li><a href="https://nambayasaka.jp/?page_id=19">獅子殿</a></li>
+            <li><a href="https://nambayasaka.jp/?page_id=275">難波八阪神社の境内案内</a></li>
           </ul>
         </footer>
       </div>

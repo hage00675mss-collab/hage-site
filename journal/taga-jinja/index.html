@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -43,22 +44,115 @@
           <a href="#overview">この神社について</a>
           <a href="#deities">祀られている神様</a>
           <a href="#history">由来と歴史</a>
-          <a href="#story">知ると面白い話</a>
-          <a href="#visit">参拝のしかた</a>
+          <a href="#story">参拝時の見どころ</a>
+          <a href="#visit">参拝の仕方</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>祀られている神様</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>伊邪那岐命・伊邪那美命<small>いざなぎのみこと・いざなみのみこと</small></h3>
-              <p>日本の国土や神々を生んだと伝わる夫婦神。延命長寿や縁結びの神として信仰されています。</p>
+              <div>
+                <h3>伊邪那岐命<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="伊邪那岐命の詳細">詳細</button><small>いざなぎのみこと</small></h3>
+              </div>
+              <p>伊邪那美命と国土や神々を生んだと伝わる神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">伊邪那岐命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>伊邪那美命と国土や神々を生んだと伝わる神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>夫婦神として延命長寿、縁結び、厄除けを願う信仰があります。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>『古事記』では黄泉の国から戻って禊を行い、天照大御神などが生まれます。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>伊邪那美命<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="伊邪那美命の詳細">詳細</button><small>いざなみのみこと</small></h3>
+              </div>
+              <p>伊邪那岐命とともに国土と神々を生んだ女神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">伊邪那美命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>伊邪那岐命とともに国土と神々を生んだ女神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>命の親神として伊邪那岐命とともに敬われ、安産や縁結び、長寿が祈願されます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>『古事記』では火の神を生んだ後に亡くなり、黄泉の国へ行ったと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>大国主命<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="大国主命の詳細">詳細</button><small>おおくにぬしのみこと</small></h3>
+              </div>
+              <p>本殿の配祀神で、出雲の国づくりの神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">大国主命</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>本殿の配祀神で、出雲の国づくりの神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>国づくりや縁結びにゆかりのある神です。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>『古事記』では少彦名命と力を合わせて国を整えたと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>倉稲魂神<button class="journal-detail-button" type="button" data-journal-dialog="deity-4-details" aria-haspopup="dialog" aria-controls="deity-4-details" aria-label="倉稲魂神の詳細">詳細</button><small>うかのみたまのかみ</small></h3>
+              </div>
+              <p>本殿の配祀神で、境内の天明稲荷神社にも祀られる稲荷の神です。</p>
+              <dialog class="journal-detail-dialog" id="deity-4-details" aria-labelledby="deity-4-details-title">
+                <h2 id="deity-4-details-title">倉稲魂神</h2>
+                <dl>
+                  <dt>概要</dt>
+                  <dd>本殿の配祀神で、境内の天明稲荷神社にも祀られる稲荷の神です。</dd>
+                  <dt>神徳・ご利益</dt>
+                  <dd>穀物や食を司り、稲荷信仰では商売繁盛も祈願されます。</dd>
+                  <dt>神話・逸話</dt>
+                  <dd>『日本書紀』の異伝では、伊邪那岐命と伊邪那美命が空腹になったときに生まれたと伝わります。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>由来と歴史</h2>
           <div class="journal-guide-columns">
-            <p>1824年の勧請が始まりと伝わり、1890年に現在地に社殿が整いました。和歌山大空襲で社殿を失い、戦後に再建されています。</p>
+            <div class="journal-history-detail">
+              <p>1824年の勧請が始まりと伝わり、1890年に現在地に社殿が整いました。和歌山大空襲で社殿を失い、戦後に再建されています。</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="由来と歴史の詳細">詳細</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">由来と歴史</h2>
+                <dl>
+                  <dt>創建・鎮座</dt>
+                  <dd>1824年の勧請が始まりです。神社設立は1877年に認可され、1890年に現在地に社殿が整いました。</dd>
+                  <dt>創建のいわれ</dt>
+                  <dd>紀州に広がった多賀信仰を背景に、近江の多賀大社から神を迎えて祀りました。</dd>
+                  <dt>主な出来事</dt>
+                  <dd>1945年の和歌山大空襲で鳥居を残して社殿が焼失しました。講員名簿は地中に埋めて守られ、1954年に社殿が再建されました。</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>閉じる</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>1824年に多賀の神を勧請</li>
               <li>1890年に現在地に社殿を建立</li>
@@ -67,7 +161,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>知ると面白い話</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>参拝時の見どころ</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/taga-jinja/img-9752.webp" width="1600" height="1200" alt="和歌山の多賀神社の参道" loading="lazy" decoding="async">
             <div>
@@ -78,23 +172,41 @@
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝のしかた</h2>
-          <p class="journal-guide-tag">境内を巡る一例</p>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>参拝の仕方</h2>
+          <p class="journal-guide-tag">公式案内をもとにした境内の巡り方</p>
+          <p class="journal-route-intro">鳥居をくぐり、手水で清めて本殿へ。お参りの後は境内図にある三つの境内社と二つの石の神様を巡ります。</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
               <h3>鳥居</h3>
-              <p>戦火をくぐった鳥居から境内へ。</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>本殿</h3>
-              <p>伊邪那岐命と伊邪那美命を祀る社にお参りします。</p>
+              <h3>手水舎</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>境内社</h3>
-              <p>足を延ばすなら水天宮神社や天明稲荷神社へ。</p>
+              <h3>本殿前</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>金比羅神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>水天宮神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>天明稲荷神社</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>道祖神</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>石神様</h3>
             </li>
           </ol>
         </section>

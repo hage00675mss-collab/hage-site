@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -45,22 +46,55 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Toyouke Omikami</h3>
-              <p>The deity who provides food for Amaterasu Omikami, also revered as a guardian of food, clothing, shelter, and industry.</p>
+              <div>
+                <h3>Toyouke Omikami<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Toyouke Omikami">Details</button></h3>
+              </div>
+              <p>The deity responsible for the sacred meals of Amaterasu Omikami.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Toyouke Omikami</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The deity responsible for the sacred meals of Amaterasu Omikami.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Associated with grain and food, and revered as a guardian of clothing, food, shelter and industry.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>The Toyukegu Gishikicho records that Amaterasu appeared in Emperor Yuryaku’s dream and asked for Toyouke to attend to her meals.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>Tradition says Toyouke Omikami was brought from Tanba to provide food for Amaterasu Omikami about 500 years after the Inner Shrine was established. The Outer Shrine's formal name is Toyouke Daijingu.</p>
+            <div class="journal-history-detail">
+              <p>Tradition says Toyouke Omikami was brought from Tanba to provide food for Amaterasu Omikami about 500 years after the Inner Shrine was established. The Outer Shrine's formal name is Toyouke Daijingu.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>Ise Jingu traditionally dates the enshrinement to the 22nd year of Emperor Yuryaku, 478 CE.</dd>
+                  <dt>Origins</dt>
+                  <dd>Tradition says Toyouke was brought from Tanba and enshrined at the foot of Mount Takakura to oversee Amaterasu’s meals.</dd>
+                  <dt>Key events</dt>
+                  <dd>Sacred meals continue to be offered morning and evening at the Mikeden, and the Outer Shrine renews its sanctuaries through Shikinen Sengu alongside the Inner Shrine.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Toyouke Omikami is welcomed from Tanba</li>
               <li>Established at the foot of Mount Takakura</li>
@@ -69,34 +103,92 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/ise-jingu-geku/img-1205.webp" width="1200" height="1600" alt="Forested approach to the Outer Shrine" loading="lazy" decoding="async">
             <div>
-              <span class="journal-guide-tag">Food for the deities</span>
-              <h3>Offerings to the deities, morning and evening</h3>
-              <p>In the daily morning and evening rites, food is offered to Amaterasu Omikami and other deities in the Mikeden hall. The practice carries on the role of the Outer Shrine.</p>
+              <span class="journal-guide-tag">Former sanctuary site</span>
+              <h3>The main sanctuary from the former sanctuary site</h3>
+              <p>Beside the main sanctuary is the plot that held the previous sanctuary and will hold the next one. Seen together, the plots show how Shikinen Sengu alternates between the two sites.</p>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">A suggested route through the grounds</p>
+          <p class="journal-guide-tag">Ise Jingu’s official 60-minute Outer Shrine course</p>
+          <p class="journal-route-intro">Enter from the main approach and keep left. At the main sanctuary, worship with two bows, two claps and one bow. Allow extra time for the Sengukan Museum or a prayer ceremony.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
               <h3>Firebreak bridge on the main approach</h3>
-              <p>Enter the sacred grounds along the main approach.</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
-              <h3>Main sanctuary</h3>
-              <p>Continue to the main sanctuary dedicated to Toyouke Omikami.</p>
+              <h3>Kiyomori camphor tree</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>Taga-no-miya</h3>
-              <p>If you have time, climb the stone steps to the most important auxiliary shrine of Geku.</p>
+              <h3>Purification pavilion</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>Sengukan Museum</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Magatama Pond</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Main sanctuary, Toyoukedaijingu</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>Former sanctuary site</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>Mitsuishi stones</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">09</span>
+              <h3>Taka-no-miya auxiliary shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">10</span>
+              <h3>Tsuchi-no-miya auxiliary shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">11</span>
+              <h3>Shimo-no-mii Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">12</span>
+              <h3>Kaze-no-miya auxiliary shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">13</span>
+              <h3>Miyano-meguri-no-kami</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">14</span>
+              <h3>Gojoden and Kujo-den</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">15</span>
+              <h3>Outer Shrine Kaguraden</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">16</span>
+              <h3>North Gate</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">17</span>
+              <h3>Sacred stable</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">18</span>
+              <h3>Watarai Kunimi Jinja and Otsu Jinja</h3>
             </li>
           </ol>
         </section>
@@ -110,6 +202,8 @@
             <li><a href="https://www.isejingu.or.jp/about/geku/shogu.html">Ise Jingu | Outer Shrine's main sanctuary</a></li>
             <li><a href="https://www.isejingu.or.jp/visit/map/geku.html">Outer Shrine map</a></li>
             <li><a href="https://www.isejingu.or.jp/qa/index.html">Visiting FAQ</a></li>
+            <li><a href="https://www.isejingu.or.jp/visit/course/geku.html">Outer Shrine course</a></li>
+            <li><a href="https://www.isejingu.or.jp/about/history/">History of Ise Jingu</a></li>
           </ul>
         </footer>
       </div>

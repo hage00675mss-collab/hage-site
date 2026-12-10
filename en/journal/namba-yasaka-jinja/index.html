@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -43,26 +44,95 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Susanoo no Mikoto</h3>
-              <p>He is said to have defeated the eight-headed serpent Yamata no Orochi, a story associated with the ritual tug-of-war.</p>
+              <div>
+                <h3>Susanoo no Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Susanoo-no-Mikoto">Details</button></h3>
+              </div>
+              <p>The younger brother of Amaterasu, known for defeating the serpent of Izumo.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Susanoo no Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The younger brother of Amaterasu, known for defeating the serpent of Izumo.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Worshipped for protection from misfortune, illness and calamity.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>He is said to have defeated the eight-headed serpent after intoxicating it with sake and found the Kusanagi sword in its tail.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>Kushiinadahime and Yahashira no Mikoto</h3>
-              <p>Kushiinadahime is Susanoo's consort and is enshrined alongside Yahashira no Mikoto.</p>
+              <div>
+                <h3>Kushinadahime-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="Details about Kushinadahime-no-Mikoto">Details</button></h3>
+              </div>
+              <p>The wife of Susanoo in the myths of Izumo.</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">Kushinadahime-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The wife of Susanoo in the myths of Izumo.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>Her marriage to Susanoo is associated with prayers for a good match and marital harmony.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>Susanoo rescued her from being offered to the serpent. In the Kojiki she takes the form of a comb while he fights it.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
+            <div class="journal-deity">
+              <div>
+                <h3>Yahashira-miko-no-Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-3-details" aria-haspopup="dialog" aria-controls="deity-3-details" aria-label="Details about Yahashira-miko-no-Mikoto">Details</button></h3>
+              </div>
+              <p>The collective name for eight divine children.</p>
+              <dialog class="journal-detail-dialog" id="deity-3-details" aria-labelledby="deity-3-details-title">
+                <h2 id="deity-3-details-title">Yahashira-miko-no-Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The collective name for eight divine children.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>They are enshrined here alongside Susanoo and Kushinadahime, in a tradition associated with prayers for family well-being.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>Gion worship also knows a tradition of eight divine children called the Eight Princes, honored as a group.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>The founding date is unknown. According to shrine tradition it was known as Namba Shimo-no-miya, and its deity was revered as the guardian of the Namba area.</p>
+            <div class="journal-history-detail">
+              <p>The founding date is unknown. According to shrine tradition it was known as Namba Shimo-no-miya, and its deity was revered as the guardian of the Namba area.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>The founding year is unknown. Shrine tradition says it was already known as an old shrine to Gion’s Gozu Tenno in the late 11th century.</dd>
+                  <dt>Origins</dt>
+                  <dd>Known as Namba Shimo-no-miya, it served as a shrine to the guardian deity of the Namba area.</dd>
+                  <dt>Key events</dt>
+                  <dd>After the Meiji-era separation of Shinto and Buddhism, the present sanctuary and lion stage were completed in 1974. Osaka designated the tug-of-war rite an intangible folk cultural property in 2001.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>Worshipped as Namba Shimo-no-miya</li>
               <li>Shinto and Buddhism were separated in the Meiji period</li>
@@ -71,7 +141,7 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story journal-guide-columns">
             <img src="/images/journal/namba-yasaka-jinja/img-9910.webp" width="1600" height="1200" alt="Lion Hall and grounds at Namba Yasaka Shrine" loading="lazy" decoding="async">
             <div>
@@ -83,22 +153,40 @@
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">A suggested route through the grounds</p>
+          <p class="journal-guide-tag">A precinct route based on the shrine’s official guide</p>
+          <p class="journal-route-intro">After purification, worship at the main hall, then visit the lion stage and the five subsidiary shrines in the order listed in the shrine’s official guide.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>Torii gate</h3>
-              <p>Enter the shrine grounds.</p>
+              <h3>Torii and purification pavilion</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
               <h3>Worship hall</h3>
-              <p>Pay your respects first.</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
               <h3>Lion Hall</h3>
-              <p>Look up at the lion, whose wide-open mouth serves as a stage.</p>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>Shinoyama Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Inari Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Sanpo Kojin Shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">07</span>
+              <h3>Ichikishimahime Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">08</span>
+              <h3>Kotai Jinja</h3>
             </li>
           </ol>
         </section>
@@ -112,6 +200,7 @@
             <li><a href="https://nambayasaka.jp/">Namba Yasaka Shrine | Shrine history</a></li>
             <li><a href="https://nambayasaka.jp/?page_id=6">Enshrined deities</a></li>
             <li><a href="https://nambayasaka.jp/?page_id=19">Lion Hall</a></li>
+            <li><a href="https://nambayasaka.jp/?page_id=275">Namba Yasaka precinct guide</a></li>
           </ul>
         </footer>
       </div>

@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/journal/journal.css">
   <script src="/en/journal/journal-gallery.js" defer></script>
+  <script src="/journal/journal-details.js" defer></script>
 </head>
 <body class="journal-page">
   <header class="journal-header">
@@ -39,26 +40,75 @@
           <a href="#overview">About the Shrine</a>
           <a href="#deities">Enshrined Deities</a>
           <a href="#history">Origins and History</a>
-          <a href="#story">Things to Look For</a>
+          <a href="#story">What to See</a>
           <a href="#visit">How to Visit</a>
         </nav>
         <section class="journal-guide-section" id="deities">
           <h2 class="journal-guide-heading"><span aria-hidden="true">01</span>Enshrined Deities</h2>
           <div class="journal-deities">
             <div class="journal-deity">
-              <h3>Yamato Takeru no Mikoto</h3>
-              <p>A legendary prince in the Kojiki and Nihon Shoki, known for tales of bravery on his travels east and west.</p>
+              <div>
+                <h3>Yamato Takeru no Mikoto<button class="journal-detail-button" type="button" data-journal-dialog="deity-1-details" aria-haspopup="dialog" aria-controls="deity-1-details" aria-label="Details about Yamato Takeru-no-Mikoto">Details</button></h3>
+              </div>
+              <p>A son of Emperor Keiko who appears in the Kojiki and Nihon Shoki.</p>
+              <dialog class="journal-detail-dialog" id="deity-1-details" aria-labelledby="deity-1-details-title">
+                <h2 id="deity-1-details-title">Yamato Takeru no Mikoto</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>A son of Emperor Keiko who appears in the Kojiki and Nihon Shoki.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>His exploits inspire prayers for accomplishment in learning and martial arts and for success in competition.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>On his way home from the eastern expedition he fell ill at Mount Ibuki, died at Nobono in Ise and is said to have flown away in spirit as a white bird.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
             <div class="journal-deity">
-              <h3>Otori no Muraji Oyagami</h3>
-              <p>The deified ancestor of the Otori clan, an ancient family that flourished in Izumi.</p>
+              <div>
+                <h3>Otori no Muraji Oyagami<button class="journal-detail-button" type="button" data-journal-dialog="deity-2-details" aria-haspopup="dialog" aria-controls="deity-2-details" aria-label="Details about Otori-no-Muraji Oyagami">Details</button></h3>
+              </div>
+              <p>The ancestral deity of the ancient Otori clan of Izumi.</p>
+              <dialog class="journal-detail-dialog" id="deity-2-details" aria-labelledby="deity-2-details-title">
+                <h2 id="deity-2-details-title">Otori no Muraji Oyagami</h2>
+                <dl>
+                  <dt>Overview</dt>
+                  <dd>The ancestral deity of the ancient Otori clan of Izumi.</dd>
+                  <dt>Role and blessings</dt>
+                  <dd>A guardian of the clan, honored at Otori Taisha with Yamato Takeru as a protector of learning and martial arts.</dd>
+                  <dt>Myths and stories</dt>
+                  <dd>The early Heian clan register Shinsen Shojiroku traces the Otori clan’s ancestry to Ame-no-Koyane.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="history">
           <h2 class="journal-guide-heading"><span aria-hidden="true">02</span>Origins and History</h2>
           <div class="journal-guide-columns">
-            <p>According to shrine tradition, Yamato Takeru's spirit descended here as a white bird, and a shrine was built to honor him. The Otori shrine also appears in the Heian-period Engishiki register.</p>
+            <div class="journal-history-detail">
+              <p>According to shrine tradition, Yamato Takeru's spirit descended here as a white bird, and a shrine was built to honor him. The Otori shrine also appears in the Heian-period Engishiki register.</p>
+              <button class="journal-detail-button" type="button" data-journal-dialog="history-details" aria-haspopup="dialog" aria-controls="history-details" aria-label="Details about the shrine’s origins and history">Details</button>
+              <dialog class="journal-detail-dialog" id="history-details" aria-labelledby="history-details-title">
+                <h2 id="history-details-title">Origins and History</h2>
+                <dl>
+                  <dt>Founding and enshrinement</dt>
+                  <dd>The foundation year is unknown. The Engishiki register, completed in 927, records it as a major shrine of Izumi.</dd>
+                  <dt>Origins</dt>
+                  <dd>Tradition says that a white bird embodying the spirit of Yamato Takeru descended here and a shrine was built to honor him.</dd>
+                  <dt>Key events</dt>
+                  <dd>Taira no Kiyomori is said to have prayed here on his way to Kumano. Lightning destroyed the sanctuary in 1905, and it was rebuilt in the Otori style in 1909.</dd>
+                </dl>
+                <form method="dialog">
+                  <button class="journal-detail-button" autofocus>Close</button>
+                </form>
+              </dialog>
+            </div>
             <ol class="journal-timeline" role="list">
               <li>A white bird is said to have descended here</li>
               <li>Listed in the Engishiki register of shrines</li>
@@ -67,33 +117,43 @@
           </div>
         </section>
         <section class="journal-guide-section" id="story">
-          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>Things to Look For</h2>
+          <h2 class="journal-guide-heading"><span aria-hidden="true">03</span>What to See</h2>
           <div class="journal-story">
             <div>
-              <span class="journal-guide-tag">Legend of the white bird</span>
-              <h3>Chigusa Forest, said to have grown overnight</h3>
-              <p>Legend says the trees grew into a forest overnight when the white bird landed. The sacred grove is called Chigusa Forest, and its name keeps the story alive.</p>
+              <span class="journal-guide-tag">Chigusa Forest</span>
+              <h3>The camphor tree with exposed roots near the east gate</h3>
+              <p>In Chigusa Forest, where the white bird is said to have landed, look for the giant camphor tree with exposed roots between the lotus pond by the east gate and the main sanctuary.</p>
             </div>
           </div>
         </section>
         <section class="journal-guide-section" id="visit">
           <h2 class="journal-guide-heading"><span aria-hidden="true">04</span>How to Visit</h2>
-          <p class="journal-guide-tag">A suggested route through the grounds</p>
+          <p class="journal-guide-tag">A precinct route based on the shrine’s official guide</p>
+          <p class="journal-route-intro">Worship at the main hall, then continue to the subsidiary shrines and the sights on the east side. The other four shrines that make up the historic Otori group stand outside these grounds and can be visited separately.</p>
           <ol class="journal-route" role="list">
             <li>
               <span class="journal-route-number" aria-hidden="true">01</span>
-              <h3>Torii gate and approach</h3>
-              <p>Follow the approach from the front torii gate.</p>
+              <h3>Front torii, approach and purification pavilion</h3>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">02</span>
               <h3>Worship hall</h3>
-              <p>Pay your respects to Yamato Takeru no Mikoto and Otori no Muraji Oyagami.</p>
             </li>
             <li>
               <span class="journal-route-number" aria-hidden="true">03</span>
-              <h3>Auxiliary shrines on the grounds</h3>
-              <p>If you have time, visit the other shrines on the grounds.</p>
+              <h3>Combined hall of four shrines</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">04</span>
+              <h3>Dragon deity shrine</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">05</span>
+              <h3>Otori Mihahi Jinja</h3>
+            </li>
+            <li>
+              <span class="journal-route-number" aria-hidden="true">06</span>
+              <h3>Lotus pond and camphor tree with exposed roots</h3>
             </li>
           </ol>
         </section>
@@ -105,6 +165,8 @@
           <p>Sources</p>
           <ul>
             <li><a href="https://www.ootoritaisha.jp/taisha/">Otori Taisha | History and deities</a></li>
+            <li><a href="https://www.ootoritaisha.jp/keidai/">Otori Taisha precinct guide</a></li>
+            <li><a href="https://www.ootoritaisha.jp/keidai/sessya/">Otori Taisha subsidiary shrines</a></li>
           </ul>
         </footer>
       </div>
