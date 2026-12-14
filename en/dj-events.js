@@ -7,7 +7,8 @@
       image: 'images/dj-history/2026-04-12-holokura.jpg',
       links: [{ url: 'https://twipla.jp/events/751000', label: 'Event page' }],
       detail: '2026.12.13 (Sun) 13:00–　@ Bar Guild, Nipponbashi',
-      thumbnailAction: 'disabled',
+      setlistImage: 'images/dj-history/2026-12-13-holokura-dj-setlist.png',
+      thumbnailAction: 'setlist',
     },
     {
       date: '2026.11.07',
