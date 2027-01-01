@@ -989,3 +989,14 @@ YouTubeで視聴する	Watch on YouTube
 那覇	Naha
 ソウル	Seoul
 北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県	Hokkaido Aomori Iwate Miyagi Akita Yamagata Fukushima Ibaraki Tochigi Gunma Saitama Chiba Tokyo Kanagawa Niigata Toyama Ishikawa Fukui Yamanashi Nagano Gifu Shizuoka Aichi Mie Shiga Kyoto Osaka Hyogo Nara Wakayama Tottori Shimane Okayama Hiroshima Yamaguchi Tokushima Kagawa Ehime Kochi Fukuoka Saga Nagasaki Kumamoto Oita Miyazaki Kagoshima Okinawa
+町丁・字の境界	Neighborhood boundaries
+鉄道・駅	Railways and stations
+水域	Water
+地図データ・出典	Map data and credits
+町丁・字の境界と水域は、総務省統計局「令和２年国勢調査 小地域境界データ」（	Neighborhoods and water areas are derived from the Statistics Bureau of Japan, 2020 Population Census small-area boundaries (
+、<a href="https://github.com/geolonia/e-stat-boundary-2020">	, <a href="https://github.com/geolonia/e-stat-boundary-2020">
+）を抽出・簡略化して作成。	), cropped and simplified.
+鉄道・駅は、国土交通省「国土数値情報（鉄道データ）」の路線（	Railways and stations adapted from Japan's MLIT National Land Numerical Information, railway sections (
+）と駅（	) and stations (
+）を加工して作成。	).
+'駅'	' Sta.'
