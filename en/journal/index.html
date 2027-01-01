@@ -25,13 +25,20 @@
     <a class="language-switch" href="/journal/" lang="ja" hreflang="ja" aria-label="日本語に切り替え">日本語</a>
   </header>
   <main class="journal-main">
-    <h1>Hobbies and Travel Journal</h1>
+    <div class="view-bar">
+      <h1>Hobbies and Travel Journal</h1>
+      <div class="view-switch" hidden>
+        <button aria-pressed="true">List</button><button aria-pressed="false">Map</button>
+      </div>
+    </div>
     <div class="journal-filters" role="group" aria-label="Filter by topic" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="goshuin" aria-pressed="false">Shrines and Goshuin</button>
       <button type="button" data-filter="travel" aria-pressed="false">Travel</button>
       <button type="button" data-filter="fandom" aria-pressed="false">Fandom</button>
     </div>
+    <section class="atlas" aria-label="Places visited" hidden></section>
+    <script defer src="/en/journal/map-loader.js"></script>
     <ul class="journal-list">
       <li data-category="goshuin">
         <a class="journal-row" href="/en/journal/kameyama-hachimangu/">

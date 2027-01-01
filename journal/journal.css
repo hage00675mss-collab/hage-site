@@ -905,3 +905,57 @@ header:has(> .language-switch) > .journal-mobile-link {
 @media (pointer: coarse) {
   .journal-detail-button { min-height: 44px; }
 }
+
+/* Journal map */
+.view-bar, .atlas-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px }
+.view-switch { display:flex; border:1px solid #9562bd; border-radius:8px; overflow:hidden }
+.view-switch[hidden], .atlas [hidden], .journal-list[hidden], .atlas[hidden] { display:none }
+.view-switch button, .atlas button, .atlas select { font:inherit; color:#f2ebff; background:#191727; border:0; cursor:pointer }
+.view-switch button { padding:8px 26px; min-height:44px }
+.view-switch [aria-pressed=true] { background:#c084fc; color:#130e1a }
+.journal-article .atlas { margin-top:36px; border-top:1px solid #403353; padding-top:20px }
+.atlas { color:#eeeaf8; font:15px/1.6 'Noto Sans JP',sans-serif; min-width:0 }
+.atlas-top { justify-content:flex-start; margin:0 0 14px }
+.atlas-top strong { font-size:19px }
+.atlas .stats { color:#d6b4ff }
+.atlas select { border:1px solid #574369; padding:6px; border-radius:6px; max-width:100%; min-height:40px; text-overflow:ellipsis }
+.atlas-top select { margin-left:auto }
+.atlas-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,31%); border:1px solid #463559; background:#181624; border-radius:12px; overflow:hidden }
+.terrain { position:relative; background:radial-gradient(ellipse at center,#191c37,#0c1022); min-height:430px; overflow:hidden; cursor:grab; user-select:none }
+.journal-article .terrain { min-height:310px }
+.terrain canvas { position:absolute; inset:0; width:100%; height:100% }
+.pins button { display:grid; place-items:center; position:absolute; width:36px; height:36px; transform:translate(-50%,-50%); border-radius:50%; background:#682497; border:1.5px solid #efdfff; font-weight:bold; box-shadow:0 2px 9px #080312aa }
+.pins svg { width:21px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.pins .current, .pins button:hover { background:#ae52db; box-shadow:0 0 0 4px #e09aff50,0 0 18px #cd70ff; z-index:1 }
+.zoom { position:absolute; right:10px; bottom:10px; display:flex; border:1px solid #75618d; border-radius:8px; z-index:2 }
+.zoom button { font:22px sans-serif; width:40px; height:40px; border-radius:6px }
+.zoom button:hover { background:#54376e }
+.place-info { min-width:0; padding:14px }
+.place-info select { width:100%; margin-bottom:12px }
+.place-card img { display:block; width:100%; height:155px; object-fit:cover; border-radius:6px; margin-bottom:12px }
+.place-card strong { display:block; font-size:20px; line-height:1.4; margin:4px 0 9px }
+.place-card small,.atlas a { color:#d3a5ff }
+.place-card a { display:block; padding:8px 0; text-underline-offset:4px; overflow-wrap:anywhere }
+.atlas > small { display:block; margin-top:8px; font-size:11px; color:#ada5c2 }
+.atlas > small a { color:inherit }
+.atlas-open { overflow:hidden }
+.atlas.expanded { position:fixed; inset:0; background:#100f1a; margin:0; padding:16px; z-index:99999; display:flex; flex-direction:column; overflow:auto }
+.expanded .atlas-grid { flex:1; min-height:300px }
+.expanded .terrain { min-height:0; touch-action:none }
+.expanded .place-info { overflow:auto }
+@media(max-width:720px) {
+  .view-switch { width:100% }
+  .view-switch button { flex:1 }
+  .atlas-grid { grid-template-columns:100%; grid-template-rows:minmax(285px,42svh) auto }
+  .atlas .terrain { min-height:0 }
+  .expanded .atlas-grid { grid-template-rows:minmax(200px,1fr) auto; min-height:410px }
+  .expanded .place-info { max-height:32vh }
+  .place-card { display:flex; gap:12px; font-size:14px }
+  .place-card strong { font-size:17px }
+  .place-card img { width:30%; height:100px; margin:0 }
+  .place-info { padding:10px }
+  .atlas-top { font-size:13px; gap:8px }
+  .atlas-top strong { font-size:16px }
+}
+.terrain { touch-action:pan-y }
+.pins span { position:absolute; pointer-events:none; transform:translateX(-50%); max-width:176px; padding:2px 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:white; background:#161324e6; border-radius:4px; font-size:13px }

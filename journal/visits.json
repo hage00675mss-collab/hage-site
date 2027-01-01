@@ -1,0 +1,313 @@
+{
+  "places": [
+    {
+      "id": "kameyama-hachimangu",
+      "icon": "shrine",
+      "pref": 35,
+      "lat": 33.95742,
+      "lon": 130.94503,
+      "visits": {
+        "kameyama-hachimangu": [
+          "2026-12-30"
+        ]
+      },
+      "name": "亀山八幡宮",
+      "photo": "/images/journal/kameyama-hachimangu/cover-thumb.webp"
+    },
+    {
+      "id": "ise-jingu-naiku",
+      "icon": "shrine",
+      "pref": 24,
+      "lat": 34.45516,
+      "lon": 136.72517,
+      "visits": {
+        "ise-jingu-naiku": [
+          "2026-11-29"
+        ]
+      },
+      "name": "伊勢神宮 内宮",
+      "photo": "/images/journal/ise-jingu-naiku/cover-thumb.webp"
+    },
+    {
+      "id": "ise-jingu-geku",
+      "icon": "shrine",
+      "pref": 24,
+      "lat": 34.48727,
+      "lon": 136.70288,
+      "visits": {
+        "ise-jingu-geku": [
+          "2026-11-28"
+        ]
+      },
+      "name": "伊勢神宮 外宮",
+      "photo": "/images/journal/ise-jingu-geku/cover-thumb.webp"
+    },
+    {
+      "id": "sumiyoshi-taisha",
+      "icon": "shrine",
+      "pref": 27,
+      "lat": 34.61262,
+      "lon": 135.49132,
+      "visits": {
+        "sumiyoshi-taisha": [
+          "2026-01-01",
+          "2026-08-22"
+        ]
+      },
+      "name": "住吉大社",
+      "photo": "/images/journal/sumiyoshi-taisha/cover-thumb.webp"
+    },
+    {
+      "id": "meiji-jingu",
+      "icon": "shrine",
+      "pref": 13,
+      "lat": 35.67624,
+      "lon": 139.69934,
+      "visits": {
+        "meiji-jingu": [
+          "2026-07-29"
+        ],
+        "tokyo-nene-first-live": [
+          "2026-07-29"
+        ]
+      },
+      "name": "明治神宮",
+      "photo": "/images/journal/meiji-jingu/cover-thumb.webp"
+    },
+    {
+      "id": "iwatsuhime-jinja",
+      "icon": "shrine",
+      "pref": 28,
+      "lat": 34.72742,
+      "lon": 134.40819,
+      "visits": {
+        "iwatsuhime-jinja": [
+          "2026-03-22"
+        ]
+      },
+      "name": "伊和都比売神社",
+      "photo": "/images/journal/iwatsuhime-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "itsukushima-jinja",
+      "icon": "shrine",
+      "pref": 34,
+      "lat": 34.29589,
+      "lon": 132.3199,
+      "visits": {
+        "itsukushima-jinja": [
+          "2026-03-21"
+        ]
+      },
+      "name": "嚴島神社",
+      "photo": "/images/journal/itsukushima-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "namba-yasaka-jinja",
+      "icon": "shrine",
+      "pref": 27,
+      "lat": 34.66139,
+      "lon": 135.49674,
+      "visits": {
+        "namba-yasaka-jinja": [
+          "2026-03-15"
+        ]
+      },
+      "name": "難波八阪神社",
+      "photo": "/images/journal/namba-yasaka-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "kanda-jinja",
+      "icon": "shrine",
+      "pref": 13,
+      "lat": 35.70199,
+      "lon": 139.76774,
+      "visits": {
+        "kanda-jinja": [
+          "2026-03-06"
+        ]
+      },
+      "name": "神田神社（神田明神）",
+      "photo": "/images/journal/kanda-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "otori-taisha",
+      "icon": "shrine",
+      "pref": 27,
+      "lat": 34.53686,
+      "lon": 135.46075,
+      "visits": {
+        "otori-taisha": [
+          "2026-02-15"
+        ]
+      },
+      "name": "大鳥大社",
+      "photo": "/images/journal/otori-taisha-thumb.webp"
+    },
+    {
+      "id": "hinokuma-kunikakasu-jingu",
+      "icon": "shrine",
+      "pref": 30,
+      "lat": 34.22787,
+      "lon": 135.20183,
+      "visits": {
+        "hinokuma-kunikakasu-jingu": [
+          "2026-02-08"
+        ]
+      },
+      "name": "日前神宮・國懸神宮",
+      "photo": "/images/journal/hinokuma-kunikakasu-jingu-thumb.webp"
+    },
+    {
+      "id": "taga-jinja",
+      "icon": "shrine",
+      "pref": 30,
+      "lat": 34.23073,
+      "lon": 135.17488,
+      "visits": {
+        "taga-jinja": [
+          "2026-02-07"
+        ]
+      },
+      "name": "多賀神社",
+      "photo": "/images/journal/taga-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "kix",
+      "pref": 27,
+      "lat": 34.4273,
+      "lon": 135.244,
+      "name": "関西国際空港",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-03.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29",
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "narita",
+      "pref": 12,
+      "lat": 35.76472,
+      "lon": 140.38639,
+      "name": "成田国際空港",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-05.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29",
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "meiji-park",
+      "pref": 13,
+      "lat": 35.67608,
+      "lon": 139.71347,
+      "name": "都立明治公園（TOTOPA）",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-13.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29"
+        ]
+      }
+    },
+    {
+      "id": "hope-ken",
+      "icon": "coffee",
+      "pref": 13,
+      "lat": 35.67659,
+      "lon": 139.71245,
+      "name": "ホープ軒 千駄ヶ谷",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-17.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29"
+        ]
+      }
+    },
+    {
+      "id": "garden-theater",
+      "icon": "music",
+      "pref": 13,
+      "lat": 35.63784,
+      "lon": 139.79206,
+      "name": "東京ガーデンシアター",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29"
+        ]
+      },
+      "photo": "/images/journal/tokyo-nene-first-live/cover-thumb.webp"
+    },
+    {
+      "id": "tsukiji",
+      "pref": 13,
+      "lat": 35.66502,
+      "lon": 139.76979,
+      "name": "築地場外市場",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-26.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "ambre",
+      "icon": "coffee",
+      "pref": 13,
+      "lat": 35.66794,
+      "lon": 139.76237,
+      "name": "カフェ・ド・ランブル",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-30.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "shibuya",
+      "pref": 13,
+      "lat": 35.66199,
+      "lon": 139.69895,
+      "name": "ポケモンセンターシブヤ",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-33.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "omokado",
+      "pref": 13,
+      "lat": 35.66871,
+      "lon": 139.70595,
+      "name": "ホロライブショップ 原宿",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-37.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-30"
+        ]
+      }
+    }
+  ],
+  "titles": {
+    "kameyama-hachimangu": "亀山八幡宮",
+    "ise-jingu-naiku": "伊勢神宮 内宮",
+    "ise-jingu-geku": "伊勢神宮 外宮",
+    "sumiyoshi-taisha": "住吉大社",
+    "tokyo-nene-first-live": "2026.07.29〜07.30 桃鈴ねね1st LIVE&東京観光ログ",
+    "meiji-jingu": "明治神宮",
+    "iwatsuhime-jinja": "伊和都比売神社",
+    "itsukushima-jinja": "嚴島神社",
+    "namba-yasaka-jinja": "難波八阪神社",
+    "kanda-jinja": "神田神社（神田明神）",
+    "otori-taisha": "大鳥大社",
+    "hinokuma-kunikakasu-jingu": "日前神宮・國懸神宮",
+    "taga-jinja": "多賀神社"
+  }
+}

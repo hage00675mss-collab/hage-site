@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import re
+import journal_map
 
 ROOT = Path(__file__).resolve().parents[1]
 DICTIONARY = Path(__file__).with_name("english-copy.tsv")
@@ -70,6 +71,7 @@ def generate(root, check):
         translated = translated.replace('href="../"', 'href="/en/"')
         translated = translated.replace('src="../dj-events.js"', 'src="/en/dj-events.js"')
         translated = translated.replace('src="dj-events.js"', 'src="/en/dj-events.js"')
+        translated = translated.replace('/journal/map-loader.js"', '/en/journal/map-loader.js"')
         translated = translated.replace('/journal/journal-gallery.js"', '/en/journal/journal-gallery.js"')
         translated = translated.replace('src="images/', 'src="/images/').replace("'images/", "'/images/")
         translated = translated.replace('${event.image}', '/${event.image}')
@@ -86,7 +88,8 @@ def generate(root, check):
         expected[path] = source
         expected[root / "en" / relative] = translated
 
-    for relative in ("dj-events.js", "journal/journal-gallery.js"):
+    journal_map.build(root, expected, journal_rows, translate)
+    for relative in ("dj-events.js", "journal/journal-gallery.js", "journal/map.js", "journal/map-loader.js"):
         source = (root / relative).read_text()
         source = re.sub(r"/\*.*?\*/|^\s*//[^\n]*", "", source, flags=re.S | re.M)
         translated = translate(source)

@@ -1,0 +1,313 @@
+{
+  "places": [
+    {
+      "id": "kameyama-hachimangu",
+      "icon": "shrine",
+      "pref": 35,
+      "lat": 33.95742,
+      "lon": 130.94503,
+      "visits": {
+        "kameyama-hachimangu": [
+          "2026-12-30"
+        ]
+      },
+      "name": "Kameyama Hachimangu Shrine",
+      "photo": "/images/journal/kameyama-hachimangu/cover-thumb.webp"
+    },
+    {
+      "id": "ise-jingu-naiku",
+      "icon": "shrine",
+      "pref": 24,
+      "lat": 34.45516,
+      "lon": 136.72517,
+      "visits": {
+        "ise-jingu-naiku": [
+          "2026-11-29"
+        ]
+      },
+      "name": "Ise Jingu: Naiku (Inner Shrine)",
+      "photo": "/images/journal/ise-jingu-naiku/cover-thumb.webp"
+    },
+    {
+      "id": "ise-jingu-geku",
+      "icon": "shrine",
+      "pref": 24,
+      "lat": 34.48727,
+      "lon": 136.70288,
+      "visits": {
+        "ise-jingu-geku": [
+          "2026-11-28"
+        ]
+      },
+      "name": "Ise Jingu: Geku (Outer Shrine)",
+      "photo": "/images/journal/ise-jingu-geku/cover-thumb.webp"
+    },
+    {
+      "id": "sumiyoshi-taisha",
+      "icon": "shrine",
+      "pref": 27,
+      "lat": 34.61262,
+      "lon": 135.49132,
+      "visits": {
+        "sumiyoshi-taisha": [
+          "2026-01-01",
+          "2026-08-22"
+        ]
+      },
+      "name": "Sumiyoshi Taisha",
+      "photo": "/images/journal/sumiyoshi-taisha/cover-thumb.webp"
+    },
+    {
+      "id": "meiji-jingu",
+      "icon": "shrine",
+      "pref": 13,
+      "lat": 35.67624,
+      "lon": 139.69934,
+      "visits": {
+        "meiji-jingu": [
+          "2026-07-29"
+        ],
+        "tokyo-nene-first-live": [
+          "2026-07-29"
+        ]
+      },
+      "name": "Meiji Jingu",
+      "photo": "/images/journal/meiji-jingu/cover-thumb.webp"
+    },
+    {
+      "id": "iwatsuhime-jinja",
+      "icon": "shrine",
+      "pref": 28,
+      "lat": 34.72742,
+      "lon": 134.40819,
+      "visits": {
+        "iwatsuhime-jinja": [
+          "2026-03-22"
+        ]
+      },
+      "name": "Iwatsuhime Shrine",
+      "photo": "/images/journal/iwatsuhime-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "itsukushima-jinja",
+      "icon": "shrine",
+      "pref": 34,
+      "lat": 34.29589,
+      "lon": 132.3199,
+      "visits": {
+        "itsukushima-jinja": [
+          "2026-03-21"
+        ]
+      },
+      "name": "Itsukushima Shrine",
+      "photo": "/images/journal/itsukushima-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "namba-yasaka-jinja",
+      "icon": "shrine",
+      "pref": 27,
+      "lat": 34.66139,
+      "lon": 135.49674,
+      "visits": {
+        "namba-yasaka-jinja": [
+          "2026-03-15"
+        ]
+      },
+      "name": "Namba Yasaka Shrine",
+      "photo": "/images/journal/namba-yasaka-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "kanda-jinja",
+      "icon": "shrine",
+      "pref": 13,
+      "lat": 35.70199,
+      "lon": 139.76774,
+      "visits": {
+        "kanda-jinja": [
+          "2026-03-06"
+        ]
+      },
+      "name": "Kanda Shrine (Kanda Myojin)",
+      "photo": "/images/journal/kanda-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "otori-taisha",
+      "icon": "shrine",
+      "pref": 27,
+      "lat": 34.53686,
+      "lon": 135.46075,
+      "visits": {
+        "otori-taisha": [
+          "2026-02-15"
+        ]
+      },
+      "name": "Otori Taisha",
+      "photo": "/images/journal/otori-taisha-thumb.webp"
+    },
+    {
+      "id": "hinokuma-kunikakasu-jingu",
+      "icon": "shrine",
+      "pref": 30,
+      "lat": 34.22787,
+      "lon": 135.20183,
+      "visits": {
+        "hinokuma-kunikakasu-jingu": [
+          "2026-02-08"
+        ]
+      },
+      "name": "Hinokuma Jingu and Kunikakasu Jingu",
+      "photo": "/images/journal/hinokuma-kunikakasu-jingu-thumb.webp"
+    },
+    {
+      "id": "taga-jinja",
+      "icon": "shrine",
+      "pref": 30,
+      "lat": 34.23073,
+      "lon": 135.17488,
+      "visits": {
+        "taga-jinja": [
+          "2026-02-07"
+        ]
+      },
+      "name": "Taga Shrine",
+      "photo": "/images/journal/taga-jinja/cover-thumb.webp"
+    },
+    {
+      "id": "kix",
+      "pref": 27,
+      "lat": 34.4273,
+      "lon": 135.244,
+      "name": "Kansai International Airport",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-03.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29",
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "narita",
+      "pref": 12,
+      "lat": 35.76472,
+      "lon": 140.38639,
+      "name": "Narita International Airport",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-05.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29",
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "meiji-park",
+      "pref": 13,
+      "lat": 35.67608,
+      "lon": 139.71347,
+      "name": "Meiji Park (TOTOPA)",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-13.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29"
+        ]
+      }
+    },
+    {
+      "id": "hope-ken",
+      "icon": "coffee",
+      "pref": 13,
+      "lat": 35.67659,
+      "lon": 139.71245,
+      "name": "Hope-ken, Sendagaya",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-17.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29"
+        ]
+      }
+    },
+    {
+      "id": "garden-theater",
+      "icon": "music",
+      "pref": 13,
+      "lat": 35.63784,
+      "lon": 139.79206,
+      "name": "Tokyo Garden Theater",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-29"
+        ]
+      },
+      "photo": "/images/journal/tokyo-nene-first-live/cover-thumb.webp"
+    },
+    {
+      "id": "tsukiji",
+      "pref": 13,
+      "lat": 35.66502,
+      "lon": 139.76979,
+      "name": "Tsukiji Outer Market",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-26.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "ambre",
+      "icon": "coffee",
+      "pref": 13,
+      "lat": 35.66794,
+      "lon": 139.76237,
+      "name": "Café de l'Ambre.",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-30.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "shibuya",
+      "pref": 13,
+      "lat": 35.66199,
+      "lon": 139.69895,
+      "name": "Pokémon Center Shibuya",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-33.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-30"
+        ]
+      }
+    },
+    {
+      "id": "omokado",
+      "pref": 13,
+      "lat": 35.66871,
+      "lon": 139.70595,
+      "name": "hololive official shop in Harajuku",
+      "photo": "/images/journal/tokyo-nene-first-live/photo-37.webp",
+      "visits": {
+        "tokyo-nene-first-live": [
+          "2026-07-30"
+        ]
+      }
+    }
+  ],
+  "titles": {
+    "kameyama-hachimangu": "Kameyama Hachimangu Shrine",
+    "ise-jingu-naiku": "Ise Jingu: Naiku (Inner Shrine)",
+    "ise-jingu-geku": "Ise Jingu: Geku (Outer Shrine)",
+    "sumiyoshi-taisha": "Sumiyoshi Taisha",
+    "tokyo-nene-first-live": "2026.07.29–07.30 Momosuzu Nene's First Solo Concert & Tokyo Trip Diary",
+    "meiji-jingu": "Meiji Jingu",
+    "iwatsuhime-jinja": "Iwatsuhime Shrine",
+    "itsukushima-jinja": "Itsukushima Shrine",
+    "namba-yasaka-jinja": "Namba Yasaka Shrine",
+    "kanda-jinja": "Kanda Shrine (Kanda Myojin)",
+    "otori-taisha": "Otori Taisha",
+    "hinokuma-kunikakasu-jingu": "Hinokuma Jingu and Kunikakasu Jingu",
+    "taga-jinja": "Taga Shrine"
+  }
+}
