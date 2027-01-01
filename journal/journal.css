@@ -959,3 +959,37 @@ header:has(> .language-switch) > .journal-mobile-link {
 }
 .terrain { touch-action:pan-y }
 .pins span { position:absolute; pointer-events:none; transform:translateX(-50%); max-width:176px; padding:2px 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:white; background:#161324e6; border-radius:4px; font-size:13px }
+
+/* Let only the map view use the whole window. Keep reading widths intact. */
+.journal-main:has(> .atlas:not([hidden])) {
+  width:calc(100% - clamp(28px,5vw,112px));
+  padding:clamp(16px,2.5vh,32px) 0 18px;
+}
+.journal-main:has(> .atlas:not([hidden])) .view-bar h1 { font-size:clamp(25px,2.4vw,38px) }
+.journal-main:has(> .atlas:not([hidden])) .journal-filters { margin:14px 0; gap:8px }
+.atlas .city-key:not([hidden]) { display:flex; gap:10px; flex-wrap:wrap; color:#dbd4ed; font-size:13px; margin:8px 0 }
+.atlas .city-key span::before { display:inline-block; content:''; width:18px; margin:0 5px 3px 0; border-top:2px solid #9486b4 }
+.atlas .city-key .rail::before { border-top:3px dashed #ffcb83 }
+.atlas .city-key .water::before { border-top:6px solid #377096 }
+.atlas details { font-size:12px; margin-top:7px; color:#b9b3cf }
+.atlas summary { cursor:pointer; width:fit-content }
+.atlas details p { max-width:78ch; margin:6px 0 }
+.pins span { pointer-events:none; z-index:2 }
+@media(min-width:721px) {
+  .journal-main > .atlas .atlas-grid, .expanded .atlas-grid {
+    grid-template-columns:minmax(0,1fr) clamp(250px,23vw,420px);
+  }
+  .journal-main > .atlas:not(.expanded) .atlas-grid {
+    height:max(455px,calc(100dvh - 313px));
+  }
+  .journal-main > .atlas .place-info { overflow:auto; padding:clamp(14px,1.2vw,24px); font-size:clamp(15px,1vw,18px) }
+  .journal-main > .atlas .place-card img { height:clamp(152px,24vh,310px) }
+  .journal-main > .atlas .place-card strong { font-size:clamp(20px,1.5vw,28px) }
+  .journal-article .atlas:not(.expanded) .terrain { min-height:clamp(360px,52vh,540px) }
+}
+@media(max-width:720px) {
+  .journal-main > .atlas:not(.expanded) .atlas-grid { grid-template-rows:clamp(330px,51svh,620px) auto }
+  .journal-main:has(> .atlas:not([hidden])) .journal-filters button { padding:0 9px; font-size:14px }
+  .atlas-top { margin-bottom:10px }
+  .atlas .city-key { font-size:12px }
+}

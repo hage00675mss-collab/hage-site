@@ -18,6 +18,104 @@ const cities = [
   [140.87,38.27,'Sendai'], [127.68,26.21,'Naha'], [126.98,37.56,'Seoul']
 ];
 
+const regions = [["wakayama", 1350550, -365720, 1353300, -363483], ["osaka", 1353250, -371305, 1356350, -367477], ["kansai", 1351600, -367477, 1354200, -365781], ["tokyo", 1395850, -383924, 1399100, -380785], ["ise", 1365900, -368812, 1368700, -366568], ["narita", 1402700, -384479, 1405000, -382261], ["ako", 1342900, -371731, 1345350, -370271], ["miyajima", 1322000, -366810, 1324250, -364329], ["shimonoseki", 1308100, -362577, 1310800, -359985]];
+const cache = new Map();
+function cityLayers(cx, cy, scale, width, height, redraw) {
+  if (scale < 1150) return [];
+  const visible = [];
+  const dx = width*5000/scale, dy = height*5000/scale;
+  for (const [key,w,n,e,s] of regions) {
+    if (cx*10000+dx<w || cx*10000-dx>e || cy*10000+dy<n || cy*10000-dy>s) continue;
+    if (!cache.has(key)) {
+      cache.set(key,null);
+      json('/journal/city/'+key+'.json').then(data=>{
+        data.paths = data.paths.map(path=>new Path2D(path));
+        cache.set(key,data);
+        redraw();
+      }).catch(error=>{
+        cache.delete(key);
+        console.error(error);
+      });
+    }
+    if (cache.get(key)) visible.push(cache.get(key));
+  }
+  return visible;
+}
+
+function drawCity(ctx, layers, groups, selected, cx, cy, scale, width, height) {
+  const unit = scale/10000;
+  const left = width/2-cx*scale, top = height/2-cy*scale;
+  ctx.save();
+  ctx.translate(left,top);
+  ctx.scale(unit,unit);
+  ctx.lineJoin = 'round';
+  for (const {paths} of layers) {
+    for (let i=0; i<3; i++) {
+      ctx.fillStyle = ['#39344f','#403958','#275776'][i];
+      ctx.fill(paths[i],'evenodd');
+      if (scale>2100) {
+        ctx.strokeStyle = i===2 ? '#487d9e' : '#796e94';
+        ctx.lineWidth = Math.min(1.3,scale/9500)/unit;
+        ctx.stroke(paths[i]);
+      }
+    }
+  }
+  for (const {paths} of layers) {
+    ctx.lineWidth = (scale>4800?4:2.5)/unit;
+    ctx.strokeStyle = '#201d30';
+    ctx.stroke(paths[3]);
+    ctx.lineWidth = (scale>4800?2:1.3)/unit;
+    ctx.strokeStyle = '#edb877';
+    ctx.stroke(paths[3]);
+    ctx.setLineDash([2/unit,6/unit]);
+    ctx.strokeStyle = '#624830';
+    ctx.stroke(paths[3]);
+    ctx.setLineDash([]);
+  }
+  ctx.restore();
+
+  const occupied = [[width-193,height-62,width,height],[0,height-44,96,height]];
+  for (const {x,y,members} of groups) {
+    occupied.push([x-25,y-25,x+25,y+25]);
+    if (members[0] === selected) occupied.push([x-98,y-58,x+98,y-21]);
+  }
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 3;
+  for (const kind of ['stations','towns']) {
+    const station = kind==='stations';
+    if (!station && scale<3600) continue;
+    const margin = scale<4500?36:14;
+    ctx.font = station ? 'bold 14px sans-serif' : '13px sans-serif';
+    for (const layer of layers) {
+      for (const [u,v,name] of layer[kind]) {
+        const x = left+u*unit, y = top+v*unit;
+        if (x<0 || y<0 || x>width || y>height) continue;
+        if (station && scale>2300) {
+          ctx.beginPath();
+          ctx.arc(x,y,4,0,Math.PI*2);
+          ctx.strokeStyle='#282338';
+          ctx.stroke();
+          ctx.fillStyle='#ffe0a6';
+          ctx.fill();
+        }
+        const label = station ? name+' Sta.' : name;
+        const half = ctx.measureText(label).width/2+4;
+        const baseline = y+(station?-10:4);
+        if (x<half || x>width-half || baseline<17 || baseline>height-5) continue;
+        if (occupied.some(([l,t,r,b])=>x+half>l && x-half<r && baseline+5>t && baseline-16<b)) continue;
+        ctx.strokeStyle='#252238';
+        ctx.fillStyle=station?'#ffdb9f':'#e3dff4';
+        ctx.strokeText(label,x,baseline);
+        ctx.fillText(label,x,baseline);
+        occupied.push([x-half-margin,baseline-19-margin/2,x+half+margin,baseline+9+margin/2]);
+      }
+    }
+  }
+  ctx.restore();
+}
+
 export async function mount(root) {
   const [land, {places, titles}] = await Promise.all([
     json('/journal/land.json'), json(prefix + '/journal/visits.json')
@@ -46,9 +144,15 @@ export async function mount(root) {
         <div class="place-card" aria-live="polite"></div>
       </div>
     </div>
+    <div class="city-key" hidden><span>Neighborhood boundaries</span><span class="rail">Railways and stations</span><span class="water">Water</span></div>
+    <details><summary>Map data and credits</summary>
+    <p>Neighborhoods and water areas are derived from the Statistics Bureau of Japan, 2020 Population Census small-area boundaries (<a href="https://www.e-stat.go.jp/">e-Stat</a>, <a href="https://github.com/geolonia/e-stat-boundary-2020">Geolonia</a>), cropped and simplified.</p>
+    <p>Railways and stations adapted from Japan's MLIT National Land Numerical Information, railway sections (<a href="https://github.com/takumi-dev/jp-rail-map/blob/main/NOTICE.md">2025 · takumi-dev</a>) and stations (<a href="https://github.com/antfu/mlit-json">2024 · antfu</a>). <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </details>
     <small><a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html">Global Map Japan (GSI)</a> · <a href="https://github.com/dataofjapan/land">dataofjapan/land</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> ｜ Adapted</small>`;
   if (more) root.append(more);
   const get = s => root.querySelector(s);
+  const legend = get('.city-key');
   const terrain = get('.terrain'), canvas = get('canvas'), ctx = canvas.getContext('2d');
   const pins = get('.pins'), year = get('.atlas-top select'), picker = get('.place-info select');
   const buttons = get('.zoom').children;
@@ -65,7 +169,7 @@ export async function mount(root) {
     const dx = Math.max(...xs)-Math.min(...xs), dy = Math.max(...ys)-Math.min(...ys);
     cx = Math.min(...xs)+dx/2;
     cy = Math.min(...ys)+dy/2;
-    scale = Math.max(1, Math.min((width-90)/Math.max(dx,.001), (height-110)/Math.max(dy,.001), items.length > 1 ? 22000 : 1500));
+    scale = Math.max(1, Math.min((width-90)/Math.max(dx,.001), (height-110)/Math.max(dy,.001), items.length > 1 ? 22000 : 9000));
     cy += 17/scale;
     autoFit = items === shown;
     draw();
@@ -76,6 +180,7 @@ export async function mount(root) {
     frame = requestAnimationFrame(paint);
   }
   function paint() {
+    if (!width || !height || !terrain.clientWidth) return;
     const ratio = canvas.width/width;
     ctx.setTransform(ratio,0,0,ratio,0,0);
     ctx.clearRect(0,0,width,height);
@@ -91,41 +196,31 @@ export async function mount(root) {
       ctx.stroke(path);
     }
     ctx.restore();
-    if (scale > 300) {
-
-      const step = 10 ** Math.ceil(Math.log10(48/scale));
-      const spacing = scale*step/(scale*step>220 ? 2 : 1);
-      const [x0,y0] = screen(0,0);
-      ctx.beginPath();
-      for (let x=x0%spacing; x<width; x+=spacing) {
-        ctx.moveTo(x,0);
-        ctx.lineTo(x,height);
-      }
-      for (let y=y0%spacing; y<height; y+=spacing) {
-        ctx.moveTo(0,y);
-        ctx.lineTo(width,y);
-      }
-      ctx.strokeStyle = '#dfc8ff26';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.font = '12px monospace';
-      ctx.fillStyle = '#eee2ff';
-      const lat = Math.atan(Math.sinh(-cy*Math.PI/180))*180/Math.PI;
-      ctx.fillText(Math.abs(lat).toFixed(3)+'°'+(lat<0?'S':'N')+'  '+Math.abs(cx).toFixed(3)+'°'+(cx<0?'W':'E'),12,20);
+    const layers = cityLayers(cx,cy,scale,width,height,draw);
+    legend.hidden = !layers.length;
+    const onScreen = place => {
+      const [x,y] = screen(place.lon,place.lat);
+      return x>=0 && x<=width && y>=0 && y<=height;
+    };
+    if (selected && !onScreen(selected)) {
+      const visible = shown.find(onScreen);
+      if (visible) return choose(visible);
     }
     const groups = [];
     for (const place of selected && shown.includes(selected) ? [selected,...shown.filter(p=>p!==selected)] : shown) {
       const [x,y] = screen(place.lon,place.lat);
+      if (x<0 || x>width || y<0 || y>height) continue;
       const group = groups.find(g => Math.hypot(g.x-x,g.y-y)<42);
       if (group) group.members.push(place);
       else groups.push({x,y,members:[place]});
     }
-    ctx.font = 'bold 12px sans-serif';
+    if (layers.length) drawCity(ctx,layers,groups,selected,cx,cy,scale,width,height);
+    ctx.font = 'bold 14px sans-serif';
     ctx.fillStyle = '#e2dfee';
     ctx.strokeStyle = '#161527';
     ctx.lineWidth = 3;
     const labels = [];
-    for (const [lon,lat,name] of cities) {
+    for (const [lon,lat,name] of layers.length && scale>2400 ? [] : cities) {
       const [x,y] = screen(lon,lat);
       const size = ctx.measureText(name).width;
       if (x<0 || x+size>width || y<12 || y>height) continue;
@@ -158,11 +253,12 @@ export async function mount(root) {
       if (members.length>1) button.textContent = members.length;
       else button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${({shrine:torii, music, coffee})[first.icon] || camera}</svg>`;
       button.onclick = () => {
-        if (members.length===1) choose(first);
+        if (members.length===1) choose(first,scale<4500);
         else {
           const old = scale;
           fit(members);
-          if (scale <= old) {
+          if (scale > old) choose(first);
+          else {
             scale = old;
             choose(members[(members.indexOf(selected)+1)%members.length]);
           }
@@ -223,7 +319,7 @@ export async function mount(root) {
         const [x,y] = project(other.lon,other.lat);
         return Math.hypot(x-cx,y-cy);
       });
-      scale = Math.min(30000, Math.max(1500, 50/Math.min(...distances)));
+      scale = Math.min(30000, Math.max(9000, 50/Math.min(...distances)));
     }
     draw();
   }
