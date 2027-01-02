@@ -1032,3 +1032,6 @@ header:has(> .language-switch) > .journal-mobile-link {
   .journal-article .coffee-image img { aspect-ratio: 4/3; }
   .coffee-summary { font-size: 13px; }
 }
+.coffee-credit { margin: 10px 0 0; color: #d2cbdc; font-size: 13px; }
+.coffee-credit a { color: #d0b7ed; text-underline-offset: .2em; }
+.coffee-image img[src$="/kilimanjaro.jpg"] { object-position: center 72%; }
