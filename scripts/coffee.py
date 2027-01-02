@@ -11,8 +11,12 @@ RECORDS = [
          origin="インドネシア", roast="深煎り", cafe="山口県・TAKADA COFFEE",
          note="苦味がすっきりしている。パッときてすぐ引く感じ。最初の苦味もそれほど強く感じない。"),
     dict(slug="mandheling-french", name="マンデリンフレンチ", purchase="カルディで粉を購入",
+         origin="インドネシア", photo="lake-toba.jpg", alt="スマトラ島のトバ湖",
+         author="Jan Kranendonk", source="https://commons.wikimedia.org/wiki/File:Toba_lake.jpg",
          note="苦味が好み。仕事中や目を覚ましたいときに合う。"),
     dict(slug="kilimanjaro", name="キリマンジャロ", purchase="カルディで粉を購入",
+         origin="タンザニア", photo="kilimanjaro.jpg", alt="モシから望むキリマンジャロ山",
+         author="Ganeshpednekar", source="https://commons.wikimedia.org/wiki/File:Mount_Kilimanjaro_from_Moshi.jpg",
          note="マンデリンフレンチより軽く、朝にちょうどよい。"),
 ]
 
@@ -35,6 +39,13 @@ def render(root, index):
         photo = '/images/journal/' + item.get('photo', 'coffee.svg')
         alt = item.get('alt', '')
         badge = '' if 'photo' in item else '<small>イメージ</small>'
+        credit = ''
+        if 'source' in item:
+            badge = '<small>生産国の風景</small>'
+            credit = (f'<p class="coffee-credit">{alt} · '
+                      f'<a href="{item["source"]}">{item["author"]} / Wikimedia Commons</a> · '
+                      '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'
+                      '（表示用にトリミング）</p>')
         rows.append(f"""      <li data-category="coffee">
         <a class="journal-row" data-visit-status="none" href="/journal/{slug}/">
           <span class="coffee-image"><img src="{photo}" alt="" loading="lazy">{badge}</span>
@@ -54,7 +65,7 @@ def render(root, index):
       <a class="journal-back" href="/journal/#coffee">← 記録一覧へ</a>
       <h1>{name}</h1>
       <p class="journal-date">{meta}</p>
-      <div class="coffee-image"><img src="{photo}" alt="{alt}">{badge}</div>
+      <div class="coffee-image"><img src="{photo}" alt="{alt}">{badge}</div>{credit}
       {details}
       <section class="coffee-note">
         <h2>飲んだ感想</h2>
