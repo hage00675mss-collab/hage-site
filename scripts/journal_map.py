@@ -9,7 +9,7 @@ def build(root, expected, rows, translate):
     places = json.loads((root / 'journal/places.json').read_text())
     articles = {}
     for row in rows:
-        if 'data-visit-status="planned"' in row:
+        if 'data-visit-status="planned"' in row or 'data-visit-status="none"' in row:
             continue
         slug = re.search(r'href="/journal/([a-z0-9-]+)/"', row)[1]
         page = expected[root / 'journal' / slug / 'index.html']

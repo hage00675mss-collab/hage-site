@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import re
 import journal_map
+import coffee
 
 ROOT = Path(__file__).resolve().parents[1]
 DICTIONARY = Path(__file__).with_name("english-copy.tsv")
@@ -36,8 +37,10 @@ def generate(root, check):
     pages = sorted(path for path in root.rglob("index.html")
                    if not any(part.startswith(".") for part in path.relative_to(root).parts)
                    and path.relative_to(root).parts[0] != "en")
+    generated = coffee.render(root, (root / "journal/index.html").read_text())
+    pages = sorted(set(pages) | generated.keys())
     routes = {"/" + path.relative_to(root).as_posix().removesuffix("index.html") for path in pages}
-    journal_rows = JOURNAL_ROW.findall((root / "journal/index.html").read_text())
+    journal_rows = JOURNAL_ROW.findall(generated[root / "journal/index.html"])
     dated_rows = []
     for row in journal_rows:
         if 'data-visit-status="planned"' in row.partition(">")[0]:
@@ -59,7 +62,7 @@ def generate(root, check):
     for path in pages:
         relative = path.relative_to(root)
         route = "/" + relative.as_posix().removesuffix("index.html")
-        source = SWITCH.sub("", path.read_text())
+        source = SWITCH.sub("", generated[path] if path in generated else path.read_text())
         if relative == Path("index.html"):
             source, updated = HOME_JOURNAL.subn(lambda _: latest_journal, source)
             if updated != 1:

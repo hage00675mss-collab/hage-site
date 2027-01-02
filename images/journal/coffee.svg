@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <defs>
+    <linearGradient id="wood" x2=".85" y2="1">
+      <stop stop-color="#f2d9b6"/><stop offset="1" stop-color="#a36c50"/>
+    </linearGradient>
+    <linearGradient id="cup">
+      <stop stop-color="#e4c8ad"/><stop offset=".27" stop-color="#fff9eb"/><stop offset=".65" stop-color="#f4e3cf"/><stop offset="1" stop-color="#b99278"/>
+    </linearGradient>
+    <radialGradient id="brew">
+      <stop stop-color="#24110c"/><stop offset=".88" stop-color="#482014"/><stop offset="1" stop-color="#b46c3a"/>
+    </radialGradient>
+    <g id="bean">
+      <ellipse rx="26" ry="16" fill="#50291c"/>
+      <path d="M-25 0C-3 11 4 -10 25 0" stroke="#c78151" stroke-width="3" fill="none"/>
+    </g>
+  </defs>
+  <path fill="url(#wood)" d="M0 0h1000v500H0z"/>
+  <path d="M0 0H410L190 500H0" fill="#473847"/>
+  <path d="M370 0L150 500M355 0L135 500" stroke="#ceb6ab" stroke-width="4"/>
+  <ellipse cx="546" cy="351" rx="208" ry="77" fill="#502916" opacity=".26"/>
+  <ellipse cx="490" cy="330" rx="191" ry="75" fill="#ceb098"/>
+  <ellipse cx="490" cy="322" rx="191" ry="75" fill="#fff5e4"/>
+  <ellipse cx="490" cy="321" rx="147" ry="51" fill="#dfc5ad"/>
+  <path d="M600 187C745 105 704 300 579 283" fill="none" stroke="#f4e7d4" stroke-width="26"/>
+  <path d="M347 167Q350 355 490 355T633 167" fill="url(#cup)"/>
+  <ellipse cx="490" cy="167" rx="143" ry="66" fill="#fff8ee"/>
+  <ellipse cx="490" cy="168" rx="132" ry="56" fill="#d6b99d"/>
+  <ellipse cx="490" cy="178" rx="128" ry="47" fill="url(#brew)"/>
+  <path d="M385 170Q409 148 458 147" fill="none" stroke="#fff4df" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <use href="#bean" transform="translate(252 244) rotate(35)"/>
+  <use href="#bean" transform="translate(270 290) rotate(-32)"/>
+  <use href="#bean" transform="translate(738 340) rotate(-46)"/>
+  <use href="#bean" transform="translate(780 370) rotate(24)"/>
+  <use href="#bean" transform="translate(803 313) rotate(72)"/>
+</svg>

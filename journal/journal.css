@@ -1000,3 +1000,35 @@ header:has(> .language-switch) > .journal-mobile-link {
 .place-card a:first-of-type::after { content:""; position:absolute; inset:0; z-index:1 }
 .place-card a:not(:first-of-type) { position:relative; z-index:2 }
 .place-card:has(a:first-of-type:is(:hover,:focus-visible)) strong { color:#e0bbff; text-decoration:underline; text-underline-offset:.18em }
+
+.coffee-image { display: block; position: relative; }
+.coffee-image small {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 2px 6px;
+  color: white;
+  background: #180f09cc;
+  border-radius: 4px;
+  font: 11px/1.5 sans-serif;
+}
+.coffee-summary { color: #dddbe6; font-size: 14px; line-height: 1.55; }
+.journal-article .coffee-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.journal-article .coffee-image small { right: 12px; bottom: 12px; font-size: 13px; }
+.coffee-facts { display: flex; flex-wrap: wrap; gap: 20px; margin: 24px 0; }
+.coffee-facts div { flex: 1 1 auto; padding-left: 14px; border-left: 1px solid #765296; }
+.coffee-facts dt { color: #d0b7ed; font-size: 14px; }
+.coffee-facts dd { margin: 0; font-weight: 700; font-size: 18px; }
+.coffee-note { padding: clamp(16px, 3vw, 28px); background: #201e2c; border: 1px solid #494259; border-radius: 10px; }
+.coffee-note h2 { margin: 0 0 8px; font-size: 20px; }
+.coffee-note p { margin: 0; line-height: 1.9; }
+@media (max-width: 600px) {
+  .journal-article .coffee-image img { aspect-ratio: 4/3; }
+  .coffee-summary { font-size: 13px; }
+}
