@@ -119,8 +119,9 @@ function drawCity(ctx, layers, groups, selected, cx, cy, scale, width, height) {
 
 const CITY_SCALE = 9000;
 const PIN_GAP = 42;
+const DOT_RADIUS = 4;
 
-function spreadPins(groups, screen, width, height) {
+function spreadPins(groups, screen, width, height, selected) {
   const result = groups.filter(g => g.members.length === 1);
   const clamp = (v,min,max) => Math.max(min, Math.min(v,max));
   const controls = (x,y) => y>height-78 && x>width-200;
@@ -157,18 +158,31 @@ function spreadPins(groups, screen, width, height) {
       result.push({...best, members:[members[i]], origin:[u,v]});
     });
   }
+  if (!result.some(p=>p.origin)) return result;
   const boxes = result.map(({x,y})=>[x-23,y-23,x+23,y+23]);
   boxes.push([width-181,height-60,width,height],[0,height-43,94,height]);
+
+  const pad = DOT_RADIUS+8+1;
+  for (const {x,y,origin} of result) {
+    if (!origin) continue;
+    const [u,v] = origin;
+    boxes.push([Math.min(x-2,u-pad), Math.min(y-2,v-pad),
+                Math.max(x+2,u+pad), Math.max(y+2,v+pad)]);
+  }
   for (const pin of result) {
-    if (!pin.origin) continue;
-    const {x,y}=pin;
-    const above=y<height/2;
-    for (const top of above?[y-56,y+26]:[y+26,y-56]) {
-      if (top<0 || top+28>height) continue;
-      const mid=clamp(x,95,width-95);
-      if (boxes.some(([l,t,r,b])=>mid+94>l && mid-94<r && top+28>t && top<b)) continue;
-      pin.label=[mid,top];
-      boxes.push([mid-94,top,mid+94,top+28]);
+    const {x,y,origin}=pin;
+    if (!origin && pin.members[0]!==selected) continue;
+    const mid=clamp(x,95,width-95);
+    const above=[mid,y-56], below=[mid,y+26];
+    const left=[x-120,y-14], right=[x+120,y-14];
+    const vertical=y<(origin?.[1] ?? height/2) ? [above,below] : [below,above];
+    const horizontal=x<(origin?.[0] ?? width/2) ? [left,right] : [right,left];
+    const farther = [[mid,y-72],[mid,y+42],[mid,y-88],[mid,y+58]];
+    for (const [cx,top] of [...vertical,...horizontal,...farther]) {
+      if (cx<94 || cx+94>width || top<0 || top+28>height) continue;
+      if (boxes.some(([l,t,r,b])=>cx+94>l && cx-94<r && top+28>t && top<b)) continue;
+      pin.label=[cx,top];
+      boxes.push([cx-94,top,cx+94,top+28]);
       break;
     }
   }
@@ -188,7 +202,7 @@ function drawLeaders(ctx, groups) {
     ctx.lineTo(x,y);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(u,v,4,0,2*Math.PI);
+    ctx.arc(u,v,DOT_RADIUS,0,2*Math.PI);
     ctx.fill();
   }
   ctx.restore();
@@ -294,7 +308,7 @@ export async function mount(root) {
       if (group) group.members.push(place);
       else groups.push({x,y,members:[place]});
     }
-    if (scale>=CITY_SCALE) groups = spreadPins(groups, screen, width, height);
+    if (scale>=CITY_SCALE) groups = spreadPins(groups, screen, width, height, selected);
     if (layers.length) drawCity(ctx,layers,groups,selected,cx,cy,scale,width,height);
     ctx.font = 'bold 14px sans-serif';
     ctx.fillStyle = '#e2dfee';
@@ -321,6 +335,7 @@ export async function mount(root) {
         ctx.fillText(length >= 1 ? length+' km' : length*1000+' m',12,height-23);
       }
     }
+    const hasSpread = groups.some(g=>g.origin);
     drawLeaders(ctx,groups);
     const focusedPin = pins.contains(document.activeElement) && document.activeElement.dataset.place;
     pins.replaceChildren();
@@ -360,7 +375,7 @@ export async function mount(root) {
       pins.append(button);
       if (focusedPin===first.id) button.focus({preventScroll:true});
       if (origin) button.dataset.spread = '';
-      if (caption || (!origin && members[0] === selected && scale > 300)) {
+      if (caption || (!hasSpread && members[0] === selected && scale > 300)) {
         const label = document.createElement('span');
         label.textContent = first.name;
         label.style.left = (caption ? caption[0] : Math.max(94,Math.min(width-94,x)))+'px';
