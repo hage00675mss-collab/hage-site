@@ -76,9 +76,10 @@ function drawCity(ctx, layers, groups, selected, cx, cy, scale, width, height) {
   ctx.restore();
 
   const occupied = [[width-193,height-62,width,height],[0,height-44,96,height]];
-  for (const {x,y,members} of groups) {
+  for (const {x,y,members,label:caption} of groups) {
     occupied.push([x-25,y-25,x+25,y+25]);
-    if (members[0] === selected) occupied.push([x-98,y-58,x+98,y-21]);
+    if (caption) occupied.push([caption[0]-94, caption[1], caption[0]+94, caption[1]+28]);
+    else if (members[0] === selected) occupied.push([x-98,y-58,x+98,y-21]);
   }
   ctx.save();
   ctx.textAlign = 'center';
@@ -113,6 +114,84 @@ function drawCity(ctx, layers, groups, selected, cx, cy, scale, width, height) {
         occupied.push([x-half-margin,baseline-19-margin/2,x+half+margin,baseline+9+margin/2]);
       }
     }
+  }
+  ctx.restore();
+}
+
+// Work in CSS pixels. Keep geographic coordinates fixed and offset only controls.
+const CITY_SCALE = 9000;
+const PIN_GAP = 42;
+
+function spreadPins(groups, screen, width, height) {
+  const result = groups.filter(g => g.members.length === 1);
+  const clamp = (v,min,max) => Math.max(min, Math.min(v,max));
+  const controls = (x,y) => y>height-78 && x>width-200;
+  for (const {members} of groups) {
+    if (members.length < 2) continue;
+    const points = members.map(p => screen(p.lon,p.lat));
+    const mean = i => points.reduce((sum,p)=>sum+p[i],0)/points.length;
+    const cx = mean(0), cy = mean(1);
+    const ring = Math.max(64, members.length*11);
+    const ox = clamp(cx,ring+26,width-ring-26);
+    const oy = clamp(cy,ring+60,height-ring-116);
+    const angles = points.map(([x,y],i)=>({i,angle:Math.atan2(y-cy,x-cx)}))
+      .sort((a,b)=>a.angle-b.angle);
+    const start = members.length===2 ? -Math.PI*0.75 : -Math.PI/2;
+    // Match the order around the ring to the original locations.
+    const step = 2*Math.PI/members.length;
+    const cost = a => angles.reduce((s,p,j)=>s-Math.cos(p.angle-a-j*step),0);
+    const first = angles.map((_,i)=>start+i*step).sort((a,b)=>cost(a)-cost(b))[0];
+    angles.forEach(({i},j)=>{
+      const [u,v] = points[i];
+      let best;
+      for (const radius of [ring,ring+48,ring+96,ring+144]) {
+        for (let k=0;k<16;k++) {
+          const a = first+j*step+Math.ceil(k/2)*(k%2?1:-1)*Math.PI/8;
+          const x = clamp(ox+radius*Math.cos(a),23,width-23);
+          const y = clamp(oy+radius*Math.sin(a),24,height-25);
+          if (controls(x,y)) continue;
+          const gap = result.reduce((d,g)=>Math.min(d,Math.hypot(x-g.x,y-g.y)),Infinity);
+          if (!best || gap>best.gap) best = {x,y,gap};
+          if (gap>=PIN_GAP+6) break;
+        }
+        if (best && best.gap>=PIN_GAP+6) break;
+      }
+      result.push({...best, members:[members[i]], origin:[u,v]});
+    });
+  }
+  const boxes = result.map(({x,y})=>[x-23,y-23,x+23,y+23]);
+  boxes.push([width-181,height-60,width,height],[0,height-43,94,height]);
+  for (const pin of result) {
+    if (!pin.origin) continue;
+    const {x,y}=pin;
+    const above=y<height/2;
+    for (const top of above?[y-56,y+26]:[y+26,y-56]) {
+      if (top<0 || top+28>height) continue;
+      const mid=clamp(x,95,width-95);
+      if (boxes.some(([l,t,r,b])=>mid+94>l && mid-94<r && top+28>t && top<b)) continue;
+      pin.label=[mid,top];
+      boxes.push([mid-94,top,mid+94,top+28]);
+      break;
+    }
+  }
+  return result;
+}
+
+function drawLeaders(ctx, groups) {
+  ctx.save();
+  ctx.strokeStyle='#e4b1ff';
+  ctx.fillStyle='#fff';
+  ctx.lineWidth=2;
+  for (const {x,y,origin} of groups) {
+    if (!origin) continue;
+    const [u,v]=origin;
+    ctx.beginPath();
+    ctx.moveTo(u,v);
+    ctx.lineTo(x,y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(u,v,4,0,2*Math.PI);
+    ctx.fill();
   }
   ctx.restore();
 }
@@ -172,7 +251,7 @@ export async function mount(root) {
     const dx = Math.max(...xs)-Math.min(...xs), dy = Math.max(...ys)-Math.min(...ys);
     cx = Math.min(...xs)+dx/2;
     cy = Math.min(...ys)+dy/2;
-    scale = Math.max(1, Math.min((width-90)/Math.max(dx,.001), (height-110)/Math.max(dy,.001), items.length > 1 ? 22000 : 9000));
+    scale = Math.max(1, Math.min((width-90)/Math.max(dx,.001), (height-110)/Math.max(dy,.001), items.length > 1 ? 22000 : CITY_SCALE));
     cy += 17/scale;
     autoFit = items === shown;
     draw();
@@ -209,14 +288,15 @@ export async function mount(root) {
       const visible = shown.find(onScreen);
       if (visible) return choose(visible);
     }
-    const groups = [];
-    for (const place of selected && shown.includes(selected) ? [selected,...shown.filter(p=>p!==selected)] : shown) {
+    let groups = [];
+    for (const place of scale<CITY_SCALE && selected && shown.includes(selected) ? [selected,...shown.filter(p=>p!==selected)] : shown) {
       const [x,y] = screen(place.lon,place.lat);
       if (x<0 || x>width || y<0 || y>height) continue;
-      const group = groups.find(g => Math.hypot(g.x-x,g.y-y)<42);
+      const group = groups.find(g => Math.hypot(g.x-x,g.y-y)<PIN_GAP);
       if (group) group.members.push(place);
       else groups.push({x,y,members:[place]});
     }
+    if (scale>=CITY_SCALE) groups = spreadPins(groups, screen, width, height);
     if (layers.length) drawCity(ctx,layers,groups,selected,cx,cy,scale,width,height);
     ctx.font = 'bold 14px sans-serif';
     ctx.fillStyle = '#e2dfee';
@@ -243,9 +323,10 @@ export async function mount(root) {
         ctx.fillText(length >= 1 ? length+' km' : length*1000+' m',12,height-23);
       }
     }
+    drawLeaders(ctx,groups);
     const focusedPin = pins.contains(document.activeElement) && document.activeElement.dataset.place;
     pins.replaceChildren();
-    for (const {x,y,members} of groups) {
+    for (const {x,y,members,origin,label:caption} of groups) {
       if (x<0 || x>width || y<0 || y>height) continue;
       const button = document.createElement('button');
       const first = members[0];
@@ -280,11 +361,12 @@ export async function mount(root) {
       };
       pins.append(button);
       if (focusedPin===first.id) button.focus({preventScroll:true});
-      if (members[0] === selected && scale > 300) {
+      if (origin) button.dataset.spread = '';
+      if (caption || (!origin && members[0] === selected && scale > 300)) {
         const label = document.createElement('span');
         label.textContent = first.name;
-        label.style.left = Math.max(94,Math.min(width-94,x))+'px';
-        label.style.top = (y > 60 ? y-54 : y+24)+'px';
+        label.style.left = (caption ? caption[0] : Math.max(94,Math.min(width-94,x)))+'px';
+        label.style.top = (caption ? caption[1] : y > 60 ? y-54 : y+24)+'px';
         pins.append(label);
       }
     }
@@ -342,7 +424,7 @@ export async function mount(root) {
         const [x,y] = project(other.lon,other.lat);
         return Math.hypot(x-cx,y-cy);
       });
-      scale = Math.min(30000, Math.max(9000, 50/Math.min(...distances)));
+      scale = Math.min(30000, Math.max(CITY_SCALE, 50/Math.min(...distances)));
     }
     draw();
   }
