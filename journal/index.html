@@ -36,6 +36,7 @@
       <button type="button" data-filter="goshuin" aria-pressed="false">神社・御朱印</button>
       <button type="button" data-filter="travel" aria-pressed="false">旅行</button>
       <button type="button" data-filter="fandom" aria-pressed="false">オタ活</button>
+      <button type="button" data-filter="coffee" aria-pressed="false">コーヒー</button>
     </div>
     <section class="atlas" aria-label="訪問マップ" hidden></section>
     <script defer src="/journal/map-loader.js"></script>
@@ -46,6 +47,17 @@
           <span class="journal-row-copy">
             <span class="journal-meta">神社・御朱印 <span aria-hidden="true">·</span> <time datetime="2026-12-30">2026.12.30</time></span>
             <strong>亀山八幡宮</strong>
+          </span>
+          <span class="journal-chevron" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li data-category="coffee">
+        <a class="journal-row" data-visit-status="none" href="/journal/coffee-lintong/">
+          <span class="coffee-image"><img src="/images/journal/coffee.svg" alt="" loading="lazy"><small>イメージ</small></span>
+          <span class="journal-row-copy">
+            <span class="journal-meta">コーヒー <span aria-hidden="true">·</span> <time datetime="2026-12-30">2026.12.30</time></span>
+            <strong>インドネシア・リントン</strong>
+            <span class="coffee-summary">苦味がすっきりしている。</span>
           </span>
           <span class="journal-chevron" aria-hidden="true">›</span>
         </a>
@@ -170,6 +182,28 @@
           <span class="journal-chevron" aria-hidden="true">›</span>
         </a>
       </li>
+      <li data-category="coffee">
+        <a class="journal-row" data-visit-status="none" href="/journal/coffee-mandheling-french/">
+          <span class="coffee-image"><img src="/images/journal/coffee.svg" alt="" loading="lazy"><small>イメージ</small></span>
+          <span class="journal-row-copy">
+            <span class="journal-meta">コーヒー</span>
+            <strong>マンデリンフレンチ</strong>
+            <span class="coffee-summary">苦味が好み。</span>
+          </span>
+          <span class="journal-chevron" aria-hidden="true">›</span>
+        </a>
+      </li>
+      <li data-category="coffee">
+        <a class="journal-row" data-visit-status="none" href="/journal/coffee-kilimanjaro/">
+          <span class="coffee-image"><img src="/images/journal/coffee.svg" alt="" loading="lazy"><small>イメージ</small></span>
+          <span class="journal-row-copy">
+            <span class="journal-meta">コーヒー</span>
+            <strong>キリマンジャロ</strong>
+            <span class="coffee-summary">マンデリンフレンチより軽く、朝にちょうどよい。</span>
+          </span>
+          <span class="journal-chevron" aria-hidden="true">›</span>
+        </a>
+      </li>
     </ul>
     <script>
       const filters = document.querySelector('.journal-filters');
@@ -182,11 +216,17 @@
         if (!selected) return;
 
         const category = selected.dataset.filter;
+        if (!location.hash.startsWith('#map')) {
+          history.replaceState(null, '', category === 'coffee' ? '#coffee' : location.pathname);
+          const link = document.querySelector('.language-switch');
+          link.hash = location.hash;
+        }
         buttons.forEach((button) => button.setAttribute('aria-pressed', button === selected));
         entries.forEach((entry) => {
           entry.hidden = category !== 'all' && !entry.dataset.category.split(/\s+/).includes(category);
         });
       });
+      if (location.hash === '#coffee') filters.querySelector('[data-filter="coffee"]').click();
     </script>
   </main>
 </body>
