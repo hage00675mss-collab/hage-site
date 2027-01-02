@@ -9,6 +9,9 @@ import re
 RECORDS = [
     dict(slug="lintong", name="インドネシア・リントン", day="2026-12-30",
          origin="インドネシア", roast="深煎り", cafe="山口県・TAKADA COFFEE",
+         photo="sipinsur.jpg", alt="シピンスルから望むトバ湖", author="Eunike25",
+         source="https://commons.wikimedia.org/wiki/File:Pemandangan_Danau_Toba_dari_Geosite_Sipinsur.jpg",
+         license="by",
          note="苦味がすっきりしている。パッときてすぐ引く感じ。最初の苦味もそれほど強く感じない。"),
     dict(slug="mandheling-french", name="マンデリンフレンチ", purchase="カルディで粉を購入",
          origin="インドネシア", photo="lake-toba.jpg", alt="スマトラ島のトバ湖",
@@ -42,9 +45,10 @@ def render(root, index):
         credit = ''
         if 'source' in item:
             badge = '<small>生産国の風景</small>'
+            license_id = item.get('license', 'by-sa')
             credit = (f'<p class="coffee-credit">{alt} · '
                       f'<a href="{item["source"]}">{item["author"]} / Wikimedia Commons</a> · '
-                      '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'
+                      f'<a href="https://creativecommons.org/licenses/{license_id}/4.0/">CC {license_id.upper()} 4.0</a>'
                       '（表示用にトリミング）</p>')
         rows.append(f"""      <li data-category="coffee">
         <a class="journal-row" data-visit-status="none" href="/journal/{slug}/">
