@@ -993,3 +993,10 @@ header:has(> .language-switch) > .journal-mobile-link {
   .atlas-top { margin-bottom:10px }
   .atlas .city-key { font-size:12px }
 }
+
+/* Make the photo and heading part of the primary article link.
+   Keep additional articles independently clickable above it. */
+.place-card { position:relative; isolation:isolate }
+.place-card a:first-of-type::after { content:""; position:absolute; inset:0; z-index:1 }
+.place-card a:not(:first-of-type) { position:relative; z-index:2 }
+.place-card:has(a:first-of-type:is(:hover,:focus-visible)) strong { color:#e0bbff; text-decoration:underline; text-underline-offset:.18em }
