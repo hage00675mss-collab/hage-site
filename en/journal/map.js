@@ -157,6 +157,8 @@ export async function mount(root) {
   const pins = get('.pins'), year = get('.atlas-top select'), picker = get('.place-info select');
   const buttons = get('.zoom').children;
   for (const y of years) year.add(new Option(y, y));
+
+  let previewPin = null;
   let shown, selected, width, height, cx, cy, scale, autoFit = true;
   const screen = (lon,lat) => {
     const [x,y] = project(lon,lat);
@@ -240,6 +242,7 @@ export async function mount(root) {
         ctx.fillText(length >= 1 ? length+' km' : length*1000+' m',12,height-23);
       }
     }
+    const focusedPin = pins.contains(document.activeElement) && document.activeElement.dataset.place;
     pins.replaceChildren();
     for (const {x,y,members} of groups) {
       if (x<0 || x>width || y<0 || y>height) continue;
@@ -249,12 +252,22 @@ export async function mount(root) {
       button.style.left = x+'px';
       button.style.top = y+'px';
       button.title = members.map(p => p.name).join(' / ');
+      button.dataset.place = first.id;
+      if (members.length===1 && previewPin===first) {
+        button.title += ' · '+get('.place-card a').textContent;
+      }
       button.setAttribute('aria-label',button.title);
       if (members.length>1) button.textContent = members.length;
       else button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${({shrine:torii, music, coffee})[first.icon] || camera}</svg>`;
       button.onclick = () => {
-        if (members.length===1) choose(first,scale<4500);
-        else {
+        if (members.length===1) {
+          if (previewPin===first) {
+            get('.place-card a').click();
+            return;
+          }
+          choose(first,scale<4500);
+          previewPin = first;
+        } else {
           const old = scale;
           fit(members);
           if (scale > old) choose(first);
@@ -265,6 +278,7 @@ export async function mount(root) {
         }
       };
       pins.append(button);
+      if (focusedPin===first.id) button.focus({preventScroll:true});
       if (members[0] === selected && scale > 300) {
         const label = document.createElement('span');
         label.textContent = first.name;
@@ -275,6 +289,7 @@ export async function mount(root) {
     }
   }
   function choose(p, center=false) {
+    previewPin = null;
     selected = p;
     const card = get('.place-card');
     card.replaceChildren();
@@ -308,6 +323,13 @@ export async function mount(root) {
         link.textContent = (links.length>1 ? titles[slug] : 'Read article')+' →';
         copy.append(link);
       }
+    }
+    if (!copy.querySelector('a')) {
+      const top = document.createElement('a');
+      top.href = '#top';
+      top.textContent = 'Back to article ↑';
+      top.onclick = () => expand(false);
+      copy.append(top);
     }
     card.append(img,copy);
     if (more) more.href = prefix+'/journal/#map-'+p.id;
@@ -364,7 +386,7 @@ export async function mount(root) {
   }
   buttons[0].onclick = () => zoom(2);
   buttons[1].onclick = () => zoom(.5);
-  buttons[2].onclick = () => fit(shown);
+  buttons[2].onclick = () => { previewPin = null; fit(shown); };
   function expand(on) {
     root.classList.toggle('expanded',on);
     document.body.classList.toggle('atlas-open',on);
